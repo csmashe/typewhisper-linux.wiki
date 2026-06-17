@@ -2,7 +2,7 @@
 
 Snippets let you expand short triggers into longer text, with placeholders that fill in dynamic values like the current date or your clipboard contents. They can be scoped per profile and triggered in different ways.
 
-> 📸 **Screenshot needed:** The Snippets page listing several snippets, with one open for editing showing its trigger, body text, trigger mode, and profile scope.
+![The Snippets page: the placeholder reference, Import / Export / New, the tag filter, and a snippet entry with its trigger mode and usage count](images/snippets.png)
 
 ## Placeholders
 
@@ -28,13 +28,13 @@ Each snippet uses one of two trigger modes:
 | Anywhere | The trigger fires when it appears anywhere in the dictated text. |
 | Exact Phrase | The trigger fires only on an exact phrase match. |
 
-> 📸 **Screenshot needed:** The trigger-mode selector showing the Anywhere and Exact Phrase options.
+![The snippet editor: trigger and replacement fields, the trigger-mode dropdown (Anywhere / Exact Phrase), the Profile IDs scope field, a Case-sensitive toggle, and a live preview](images/snippets-editor.png)
 
 ## Per-profile scoping
 
 Snippets can be scoped per profile by profile id, so a snippet only applies within the profile you assign it to. Leave a snippet unscoped to keep it available more broadly, or tie it to a specific profile to keep context-specific expansions separate. See [[Profiles]] for how profiles match the active application or URL.
 
-> 📸 **Screenshot needed:** The per-profile scope control on a snippet, showing it bound to a specific profile.
+_Per-profile scoping is the **Profile IDs** field in the snippet editor shown above — enter one or more profile ids to limit the snippet to those profiles._
 
 ## Related pages
 
@@ -47,3 +47,4 @@ Snippets can be scoped per profile by profile id, so a snippet only applies with
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Snippets list and editor screenshots. |

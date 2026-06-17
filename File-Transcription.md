@@ -2,7 +2,7 @@
 
 The File transcription page lets you import audio files, run them through the active transcription engine, queue many files at once, and have folders transcribed automatically. It can also export subtitles when the engine returns segment timing.
 
-> 📸 **Screenshot needed:** The File transcription page with one completed transcription shown, the import/drop area visible, and the batch queue panel populated with a couple of files.
+![The File transcription page: the import drop zone with supported formats, and the batch transcription queue](images/file-transcription.png)
 
 ## Importing and transcribing files
 
@@ -29,7 +29,7 @@ Watch folders transcribe new audio automatically as files arrive. Each watch fol
 | Auto-start on launch | Begin watching this folder automatically when the app starts. |
 | Delete source after export | Optionally remove the original audio file once its transcription has been exported. |
 
-> 📸 **Screenshot needed:** The watch folder configuration showing the export format selector, language override, auto-start toggle, and delete-source-after-export toggle.
+![A watch folder with its export format, optional output folder, language override, and the auto-start and delete-source-after-export toggles](images/file-transcription-watch.png)
 
 ## Subtitle export (SRT and WebVTT)
 
@@ -50,3 +50,4 @@ When the active engine returns segment timing, you can export subtitles to SRT a
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added import and watch-folder screenshots. |

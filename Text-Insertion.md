@@ -2,7 +2,7 @@
 
 Text insertion controls how transcribed text reaches the application you are dictating into. TypeWhisper lets you pick a strategy per application and includes a Smart Auto mode that adapts to browsers, terminals, and Wayland sessions.
 
-> 📸 **Screenshot needed:** The Text-insertion settings panel showing the per-app strategy list and the current backend chain.
+![The Text insertion panel: session detection (GNOME / Wayland / wl-clipboard), the backend chain status (xdotool, wtype, ydotool), and the ydotool integration setup](images/text-insertion.png)
 
 ## Per-app strategies
 
@@ -17,7 +17,7 @@ You set an insertion strategy per application, keyed by process name:
 
 Auto-paste includes retry handling and clipboard preservation so your existing clipboard contents are restored after a paste.
 
-> 📸 **Screenshot needed:** The per-app strategy editor with a process name and one of Auto / Clipboard Paste / Direct Typing / Copy Only selected.
+_The per-app strategy editor (process name → Auto / Clipboard Paste / Direct Typing / Copy Only) lives in the **App insertion strategies** row on the [[Dictation]] settings page._
 
 ## Smart Auto behavior
 
@@ -29,7 +29,7 @@ When a target uses the **Auto** strategy, TypeWhisper picks per-target:
 
 ## Backend chain and setup
 
-> 📸 **Screenshot needed:** The Text-insertion panel showing the resolved backend chain for the current session and the one-click ydotool/input-group setup button.
+_The resolved backend chain and the one-click `ydotool` / `input`-group setup are shown in the screenshot at the top of this page._
 
 The Text-insertion settings panel surfaces the current backend chain for your session and offers a one-click setup flow for the `ydotool` daemon and `input`-group membership when those are needed.
 
@@ -58,3 +58,4 @@ The right typing backend is selected per session. See [[Wayland notes|Wayland-No
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Text insertion screenshot. |

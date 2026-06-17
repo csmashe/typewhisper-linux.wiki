@@ -2,7 +2,7 @@
 
 The Recorder page is for capturing longer sessions to WAV and transcribing them after recording stops. It can write a transcript sidecar text file and pause media playback while you record.
 
-> 📸 **Screenshot needed:** The Recorder page with a recording in progress, showing the record/stop control and elapsed capture state.
+![The Recorder page: the recording session control (Record button, elapsed timer, input-level meter) and the saved-recordings list](images/recorder.png)
 
 ## Recording and transcribing
 
@@ -36,3 +36,4 @@ Session audio files are cleaned up on startup and shutdown, so history retention
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Recorder screenshot. |

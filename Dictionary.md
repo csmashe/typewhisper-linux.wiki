@@ -2,7 +2,7 @@
 
 The Dictionary holds corrections and terms that TypeWhisper applies to your transcriptions, plus built-in term packs you can toggle on and off. Dictionary corrections and vocabulary boosting run as part of the dictation post-processing pipeline.
 
-> 📸 **Screenshot needed:** The Dictionary page showing a list of entries with their stats, alongside the built-in term packs and their enable/disable toggles.
+![The Dictionary page: the vocabulary-boosting toggle, the All / Terms / Corrections / Packs tabs, search, and the add-entry row (Correction / Term)](images/dictionary.png)
 
 ## Dictionary entries
 
@@ -24,7 +24,7 @@ Entries sourced from `CorrectionSuggestion` and `AutoLearned` come from edits yo
 
 TypeWhisper ships built-in term packs that you can enable or disable with toggles. Turn on the packs relevant to your vocabulary to improve recognition of those terms.
 
-> 📸 **Screenshot needed:** The built-in term packs list with several packs toggled on and others off.
+![The built-in term packs (Web Development, .NET / C#, DevOps & Cloud, Data & AI, Design, Game Development, Mobile, Cybersecurity, and more), each with a term count and an enable/disable toggle](images/dictionary-packs.png)
 
 ## Vocabulary boosting
 
@@ -42,3 +42,4 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Dictionary and term-packs screenshots. |

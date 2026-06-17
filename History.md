@@ -2,11 +2,13 @@
 
 The History page keeps a searchable record of your recent transcriptions and the text TypeWhisper has produced. It also turns the edits you make into correction suggestions that can feed your dictionary.
 
-> 📸 **Screenshot needed:** The History page with a list of recent transcriptions and the search box, one entry selected to show its full text.
+![The History page: search box, app filter, Export / Clear all, the entry counter, and the timeline of recent transcriptions](images/history.png)
 
 ## Searchable history and recent transcriptions
 
 History stores your transcriptions so you can search and review recent results. You can search across past entries to find a specific transcription.
+
+![An expanded history entry showing its full text, metadata (date, word count, language), and per-entry actions: Edit, Copy, Add term, Play, and Delete](images/history-entry.png)
 
 > 📸 **Screenshot needed:** The History search box with a query entered and matching results filtered below it.
 
@@ -36,3 +38,4 @@ When auto-learning is enabled, accepted corrections flow into the [[Dictionary]]
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added History list and entry-detail screenshots. |

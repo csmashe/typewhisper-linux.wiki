@@ -2,7 +2,7 @@
 
 Profiles let TypeWhisper apply different settings automatically based on the active application or the URL pattern of the focused browser tab. When a profile's rules match the context you are dictating into, its overrides take effect for that dictation.
 
-> 📸 **Screenshot needed:** The Profiles page in full, showing the profile list, the enable/disable toggles, the rule-matching fields, and the live-context view.
+![The Profiles page: the profile list with enable toggles, the Enable browser URL detection banner, and the rule-matching fields (Apps and URL patterns)](images/profiles.png)
 
 ## What profiles do
 
@@ -17,7 +17,7 @@ In the Linux branch, profiles support:
 - Overrides for language, task, translation, model, whisper mode, and prompt action
 - A live-context view for checking what app context TypeWhisper sees
 
-> 📸 **Screenshot needed:** The profile editor open on a single profile, showing the process/app match field, URL pattern field, priority field, and the override controls (language, task, translation, model, whisper mode, prompt action).
+![The profile override controls: Task, Translation, Model, Prompt Action, Whisper Mode, and Style Preset](images/profiles-overrides.png)
 
 ## Matching rules
 
@@ -40,11 +40,13 @@ When a profile matches, it can override any of these for the dictation:
 | Whisper mode | Optimize for quiet/whispered speech in this context. |
 | Prompt action | Run a specific [[Prompts & AI actions|Prompts]] action against the captured text. |
 
+![Additional per-profile controls: Cleanup Override, Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
+
 ## Live-context view
 
 The Profiles page includes a live-context view that shows what app context TypeWhisper currently sees — the focused process and, where available, the detected URL. Use it to confirm that your matching rules will fire against the apps you care about before you rely on them.
 
-> 📸 **Screenshot needed:** The live-context view showing the currently focused process name and detected URL.
+![The Live Context dialog: the matched profile (or "No active match"), the Current App, the Current Domain / detected URL, and a "Use current app" button](images/profiles-live-context.png)
 
 ## Example uses
 
@@ -103,3 +105,4 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Profiles screenshots (list, overrides, advanced, live context). |
