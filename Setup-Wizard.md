@@ -15,6 +15,8 @@ The wizard walks through six steps:
 5. **First-dictation check** — a quick try-it step that confirms dictation works end to end.
 6. **Done** — finishes onboarding.
 
+![Wizard step 2 of 6 — Extensions: enable the transcription engines, LLM providers, and other plugins you want (cloud ones need an API key added later from the Plugins tab)](images/setup-wizard-plugins.png)
+
 ## The setup checklist
 
 Step 4 is the heart of the wizard on Linux. It runs a set of setup tasks that each **self-gate on your detected desktop and session**, so the same wizard configures GNOME/Wayland, KDE, Hyprland, Sway, and X11 without you having to pick your environment. The tasks cover:
@@ -24,6 +26,8 @@ Step 4 is the heart of the wizard on Linux. It runs a set of setup tasks that ea
 - **Global-hotkey registration** — registering your dictation hotkey so it fires from any window. See [[Global hotkeys|Global-Hotkeys]].
 - **Active-window detection** — the compositor-native provider (or the GNOME *Window Calls* extension) used for profile matching. See [[Profiles]] and [[Wayland notes|Wayland-Notes]].
 - **`ffmpeg`** — for importing audio/video formats on the [[File transcription|File-Transcription]] page.
+
+![Wizard step 4 of 6 — the setup checklist: clipboard helper, automatic paste, global dictation shortcut, active-window detection, and audio conversion (ffmpeg) all verified, plus an optional CUDA check and a Re-check button](images/setup-wizard-checklist.png)
 
 **Required tasks gate the Finish button** — you cannot finish until they report ready, though you can **Skip** to bypass the gate and finish anyway. Tasks that do not apply to your session are skipped automatically.
 
@@ -46,3 +50,4 @@ The wizard appears on first launch and marks onboarding complete once you finish
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Setup Wizard screenshot. |
+| 2026-06-17 | Added wizard plugins (step 2) and setup-checklist (step 4) screenshots. |
