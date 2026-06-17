@@ -21,7 +21,7 @@ Every release format bundles the self-contained .NET runtime and the Linux plugi
 
 Optional desktop helpers (`pactl`, `playerctl`, `wtype` / `ydotool` / `xdotool`, `wl-copy` / `xclip`, `canberra-gtk-play`, `espeak-ng`) are not bundled — install them through your distribution. See [[Requirements]] for what each helper enables.
 
-> 📸 **Screenshot needed:** TypeWhisper's main window on first launch, showing the dashboard/dictation view.
+![TypeWhisper's main window on first launch — the Dashboard view](images/dashboard.png)
 
 ## Build from source
 
@@ -81,3 +81,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added main-window screenshot. |

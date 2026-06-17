@@ -2,7 +2,7 @@
 
 Get from a fresh install to your first dictation in a few steps: pick a transcription model, set your hotkey, and start talking into whatever app has focus.
 
-> 📸 **Screenshot needed:** TypeWhisper's main window right after first launch, on the Dashboard or Dictation page.
+![TypeWhisper's main window — the Dashboard with your usage at a glance](images/dashboard.png)
 
 ## 1. Launch the app
 
@@ -14,13 +14,13 @@ Open the [[Dictation]] page and choose a transcription engine and model. Models 
 
 The Dictation page reports the model state as `Ready`, `Loading`, `Downloading <percent>`, or `Error`. If you select a model that has not been downloaded yet and the plugin supports downloads, selecting it triggers the download.
 
-> 📸 **Screenshot needed:** The Dictation page with the model dropdown open, showing the model selection list.
+![The Dictation page Engine section, where you pick the transcription model (here Local whisper.cpp / Large V3 Turbo) and see its status](images/dictation-engine.png)
 
 ## 3. Set the global dictation hotkey
 
 Go to the Shortcuts settings panel and set your main global dictation hotkey. This is the key you press to start and stop recording from anywhere. See [[Global hotkeys|Global-Hotkeys]] for details, and [[Wayland notes|Wayland-Notes]] if you are on a Wayland session.
 
-> 📸 **Screenshot needed:** The Shortcuts panel with the global dictation hotkey field focused / being captured.
+![The Shortcuts panel with the main dictation hotkey (Ctrl+Shift+Space) and the activation-mode selector](images/global-hotkeys.png)
 
 ## 4. Do your first dictation
 
@@ -33,7 +33,7 @@ With the default **Toggle** activation mode:
 
 You can cancel an in-flight dictation with the `Escape` key during recording, transcription, or post-processing.
 
-> 📸 **Screenshot needed:** The recording overlay visible on screen while dictating.
+![The recording overlay while dictating — level bars, status text, and the elapsed timer](images/overlay-recording.png)
 
 > 📸 **Screenshot needed:** Transcribed text appearing inside another application (e.g. a text editor) after dictation.
 
@@ -60,3 +60,4 @@ Cleanup is optional. TypeWhisper can run an optional transcription cleanup pipel
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Quick Start screenshots (reused). |

@@ -2,7 +2,7 @@
 
 Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, and have clean, punctuated text land in whatever app you're in.
 
-> 📸 **Screenshot needed:** the main TypeWhisper window (Dashboard or Dictation page) as a hero image.
+![The TypeWhisper Dashboard, showing usage tiles, insights, and top apps](images/dashboard.png)
 
 TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
 
@@ -42,3 +42,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Dashboard hero screenshot. |
