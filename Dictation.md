@@ -48,6 +48,7 @@ The Linux UI exposes these dictation settings:
 | Audio ducking | Lowers other audio while you record. |
 | Media pause | Pauses media playback during recording. |
 | Aggressive short-clip transcription | Transcribes short, quiet utterances that would otherwise be discarded as silence. |
+| Auto-learn approved history corrections | Saves clear phrase-level corrections from your [[History]] edits into the [[Dictionary]]. **Off by default** — turn it on if you want history edits to build dictionary corrections. |
 
 ![Dictation settings: auto-paste, per-app insertion strategies, auto-cleanup, Whisper Mode, Sound Feedback, short-clip handling, and silence auto-stop](images/dictation-settings.png)
 
@@ -88,3 +89,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Engine, settings, and System audio screenshots. |
 | 2026-06-17 | Added recording-overlay screenshot. |
+| 2026-06-17 | Documented the Auto-learn approved history corrections setting. |

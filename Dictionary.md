@@ -16,9 +16,9 @@ Dictionary entries cover corrections and terms that the transcription pipeline a
 | Times applied | How many times the entry has been applied to transcriptions. |
 | Times corrected | How many times the entry has been corrected. |
 
-Entries sourced from `CorrectionSuggestion` and `AutoLearned` come from edits you make in [[History]], where correction suggestions are generated and optionally auto-learned into the dictionary.
+Entries sourced from `CorrectionSuggestion` and `AutoLearned` come from edits you make in [[History]]. **They are only saved here when _Auto-learn approved history corrections_ is enabled on the [[Dictation]] settings page** — that toggle is **off by default**, so without it your history edits do not create dictionary entries.
 
-> 📸 **Screenshot needed:** A single dictionary entry expanded to show starring, priority, source label, and the times-applied / times-corrected counters.
+![A learned dictionary entry — "app → application" — showing its Correction source label, priority, times-applied counter, star, and enable toggle](images/dictionary-entry.png)
 
 ## Built-in term packs
 
@@ -43,3 +43,4 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Dictionary and term-packs screenshots. |
+| 2026-06-17 | Added correction entry-detail screenshot; documented the auto-learn requirement. |

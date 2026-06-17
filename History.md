@@ -22,9 +22,9 @@ History retention is configured on the Advanced page, with modes `Duration` (def
 
 TypeWhisper generates correction suggestions from the edits you make to entries in history. These suggestions can optionally be auto-learned into your dictionary, and they carry confidence scoring so you can judge how reliable a suggested correction is.
 
-When auto-learning is enabled, accepted corrections flow into the [[Dictionary]] as entries — where they are tracked with a `CorrectionSuggestion` or `AutoLearned` source — so future transcriptions apply the correction automatically.
+**To have corrections saved to your dictionary, you must turn on _Auto-learn approved history corrections_ on the [[Dictation]] settings page** — it is **off by default**. With it on, clear phrase-level corrections from your history edits flow into the [[Dictionary]] as entries (tracked with a `CorrectionSuggestion` or `AutoLearned` source) so future transcriptions apply the correction automatically. With it off, your edits are kept in history but no dictionary entry is created.
 
-> 📸 **Screenshot needed:** A correction suggestion derived from an edited history entry, showing its confidence score and the option to learn it into the dictionary.
+_Once a correction is learned, it appears in the [[Dictionary]] as a `Correction`-sourced entry — see the entry screenshot on the [[Dictionary]] page._
 
 ## Related pages
 
@@ -39,3 +39,4 @@ When auto-learning is enabled, accepted corrections flow into the [[Dictionary]]
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added History list and entry-detail screenshots. |
+| 2026-06-17 | Documented the Auto-learn approved history corrections requirement. |
