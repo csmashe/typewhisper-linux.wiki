@@ -2,7 +2,7 @@
 
 Prompt actions run your dictated or selected text through a configured LLM provider for AI-driven text processing. They power the cleanup workflow and can be bound to profiles or triggered from a palette.
 
-> 📸 **Screenshot needed:** The Prompts page in full, showing the list of prompt actions with their provider and action-plugin routing options.
+![The Prompts page: the seeded prompt actions (Clean up email, Clean up text, Auto Clean Up Text), each with an enable toggle and Edit button](images/prompts.png)
 
 ## Prompt actions
 
@@ -14,7 +14,7 @@ In the Linux branch, prompt actions support:
 - Provider overrides — point an action at a specific [[LLM providers|LLM-Providers]] rather than the default
 - Action plugin routing — send the result to an action plugin
 
-> 📸 **Screenshot needed:** A single prompt action open for editing, showing the provider override selector and the action-plugin routing option.
+![The prompt editor: the name and system-prompt fields, plus the provider override, action-plugin routing, and hotkey options](images/prompts-editor.png)
 
 ## Provider overrides
 
@@ -53,3 +53,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Prompts list and editor screenshots. |

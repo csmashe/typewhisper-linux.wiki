@@ -2,6 +2,8 @@
 
 Transcription engines are the speech-to-text plugins that turn your audio into text. TypeWhisper for Linux bundles both local engines that run on your machine and cloud engines that send audio to an external provider.
 
+![The Transcription Engines section of the Plugins page, listing the bundled local and cloud engines with enable toggles](images/plugins-installed.png)
+
 ## Local engines
 
 Local engines run on your own hardware and do not require an API key.
@@ -57,3 +59,4 @@ Streaming is enabled per session from the dictation settings and falls back to t
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Transcription Engines screenshot. |

@@ -2,11 +2,11 @@
 
 The Appearance page controls how TypeWhisper looks and how the dictation overlay is laid out while you record.
 
-> 📸 **Screenshot needed:** The Appearance page in full, showing the theme/appearance options and the dictation-overlay widget selectors (Indicator, Waveform, Text).
+![The Appearance page: overlay layout controls (Position, Left content, Right content, Auto-hide delay, Window position) and a live Preview of the recording overlay bubble](images/appearance.png)
 
 ## Theme and appearance
 
-> 📸 **Screenshot needed:** The theme/appearance options on the Appearance page.
+_The current Linux build's Appearance page centers on the dictation-overlay layout shown above (Position and the Left/Right content widget selectors), plus the live Preview._
 
 Choose the theme and appearance options for the TypeWhisper UI here.
 
@@ -37,3 +37,4 @@ For how these widgets behave during a recording — including live partial trans
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Appearance / overlay screenshot. |

@@ -2,7 +2,7 @@
 
 The General page is where you turn on the local HTTP API, choose its port, set an optional bearer token, and install the `typewhisper` CLI client.
 
-> 📸 **Screenshot needed:** The General page in full, showing the Enable local API toggle, the Port field (default 9876), the optional bearer token field, and the CLI install control.
+![The General page: Language (Interface Language not yet implemented), Startup, Window (close-to-tray), and the Services section](images/general-settings.png)
 
 ## Local API
 
@@ -16,7 +16,7 @@ The Linux app includes a local HTTP API for integrations and desktop automation.
 
 When enabled, TypeWhisper listens on `http://localhost:<port>/`. The API binds to `localhost` only.
 
-> 📸 **Screenshot needed:** The Enable local API toggle in the on state with the Port field showing 9876 and a bearer token entered.
+![The Services section: Enable local API, Port (9876), the optional Bearer token field, and the API examples with curl commands](images/general-api.png)
 
 See [[HTTP API|HTTP-API]] for the full list of endpoints and request options.
 
@@ -48,3 +48,4 @@ See [[CLI]] for the full command and option reference.
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added General settings and API screenshots. |

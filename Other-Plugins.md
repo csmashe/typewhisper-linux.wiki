@@ -2,6 +2,8 @@
 
 Beyond transcription engines and LLM providers, TypeWhisper for Linux bundles plugins that run actions, post-process text, store memory, and provide companion behavior. This page covers those four categories.
 
+![The Actions and Memory categories on the Plugins page: Linear, Obsidian, Script Runner, Webhook, File Memory, and OpenAI Vector Memory](images/plugins-other.png)
+
 ## Action plugins
 
 Action plugins run custom actions from transcriptions or prompt results.
@@ -56,3 +58,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Actions / Memory plugins screenshot. |

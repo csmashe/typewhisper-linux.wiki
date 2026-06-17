@@ -2,7 +2,7 @@
 
 This is the flagship Wispr-Flow-style workflow: press a key, talk, and have clean, punctuated text land in whatever app you are in. Text cleanup turns raw dictation into polished output through a layered pipeline of deterministic and LLM-driven steps.
 
-> 📸 **Screenshot needed:** The cleanup settings in full, showing the cleanup-level selector (Light / Medium / High) and the per-profile style preset picker.
+![The Auto cleanup level control (None / Light / Medium / High) on the Dictation settings — Medium and High route through your LLM provider](images/dictation-settings.png)
 
 ## Cleanup pipeline levels
 
@@ -33,7 +33,7 @@ Style presets bundle a cleanup level plus formatting choices per profile, so eac
 
 Each preset can also carry optional cleanup and developer-formatting overrides, so you can fine-tune a preset's level or developer behavior on a per-profile basis.
 
-> 📸 **Screenshot needed:** The style preset picker expanded, showing Raw, Clean, Concise, Formal Email, Casual Message, Developer, Terminal Safe, and Meeting Notes, with the optional cleanup and developer-formatting overrides.
+![A profile's Style Preset selector (here set to Formal email), which bundles a cleanup level and formatting choices per profile](images/profiles-overrides.png)
 
 ## Developer-safe formatting
 
@@ -83,7 +83,7 @@ The seeded **Auto Clean Up Text** system prompt steers a general-purpose LLM to 
 
 The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefaults.cs` (`AutoCleanupSystemPrompt`), mirrored in `docs/prompts/auto-clean-up-text.md`.
 
-> 📸 **Screenshot needed:** The Auto Clean Up Text prompt action open for editing, showing its system prompt text.
+![The Auto Clean Up Text prompt action open in the editor, showing its system prompt](images/prompts-editor.png)
 
 ## Related pages
 
@@ -98,3 +98,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added cleanup, style-preset, and system-prompt screenshots. |

@@ -14,6 +14,8 @@ Configure the API on the General page:
 
 When enabled, TypeWhisper listens on `http://localhost:<port>/`. The API binds to `localhost` only, so it is not reachable from other machines.
 
+![The local API settings on the General page (Enable, Port 9876, Bearer token) with curl examples for the endpoints](images/general-api.png)
+
 ## Endpoints
 
 | Endpoint | Method | Description |
@@ -73,3 +75,4 @@ When `response_format=verbose_json`, the response additionally includes per-segm
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added local API screenshot. |

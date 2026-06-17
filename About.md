@@ -2,11 +2,11 @@
 
 The About page shows version information, lets you check for updates, and exposes the Error Log used for diagnosing issues.
 
-> 📸 **Screenshot needed:** The About page in full, showing the version info, the Check for Updates button, and the Error Log section.
+![The About page: version (0.8.0), Check for Updates, the GPL-3.0 / copyright line, the Settings Backup card, and the Error Log](images/about.png)
 
 ## Version info
 
-> 📸 **Screenshot needed:** The version-info area of the About page.
+_The version, license, and copyright are shown at the top of the About page screenshot above._
 
 The About page reports the installed version of TypeWhisper.
 
@@ -17,7 +17,7 @@ The app checks GitHub Releases for a newer version. There are two ways an update
 - The **Check for Updates** button on the About page.
 - A once-per-day check at startup that surfaces a non-obtrusive banner when an update is available.
 
-> 📸 **Screenshot needed:** The Check for Updates button and the non-obtrusive update banner shown when a newer GitHub release is available.
+_The **Check for Updates** button is shown above (reporting "You're on the latest version"); the non-obtrusive banner appears only when a newer GitHub release is available._
 
 > **Note:** Installing an update is still a manual download. In-place self-update (downloading and applying a new build automatically) is not implemented in this Linux branch. See [[Roadmap]] for what is planned.
 
@@ -25,7 +25,7 @@ The app checks GitHub Releases for a newer version. There are two ways an update
 
 The About page includes an **Error Log** section. Among other entries, it records a per-window AT-SPI walk diagnostic used for diagnosing Wayland URL-detection issues.
 
-> 📸 **Screenshot needed:** The Error Log section on the About page, showing an AT-SPI URL walk diagnostic entry.
+_The **Error Log** is shown at the bottom of the About page screenshot above (empty — "No errors recorded" — on a healthy system)._
 
 Look for one-line entries such as:
 
@@ -48,3 +48,4 @@ In those entries, `matched-app=none` means the browser is not exposing AT-SPI, a
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added About page screenshot. |
