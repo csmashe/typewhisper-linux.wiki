@@ -1,0 +1,83 @@
+# Installation
+
+TypeWhisper for Linux ships as four prebuilt release formats and can also be built from source or installed as a user-level desktop app. Pick the format that fits your distribution and root preference.
+
+> 📸 **Screenshot needed:** The installed TypeWhisper desktop launcher/icon showing in the application menu or dock.
+
+## Prebuilt releases
+
+Tagged releases on [GitHub Releases](https://github.com/csmashe/typewhisper-linux/releases) ship four formats for `linux-x64`. All four bundle the self-contained .NET runtime and the Linux plugins.
+
+| Format | Filename | Where it installs | Install command / notes |
+| --- | --- | --- | --- |
+| AppImage | `TypeWhisper-<version>-x86_64.AppImage` | Anywhere — run the file directly | Portable, no install step. `chmod +x` and double-click or run from a terminal. |
+| Debian / Ubuntu `.deb` | `typewhisper_<version>_amd64.deb` | `/opt/typewhisper` with a `/usr/bin/typewhisper` wrapper | `sudo apt install ./typewhisper_<version>_amd64.deb`. Recommends `libpulse0`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
+| Fedora / RHEL `.rpm` | `typewhisper-<version>-1.x86_64.rpm` | `/opt/typewhisper` with a `/usr/bin/typewhisper` wrapper | `sudo dnf install ./typewhisper-<version>-1.x86_64.rpm`. Recommends `pulseaudio-libs`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
+| Tarball | `typewhisper-linux-x64-<version>.tar.gz` | User-local: `~/.local/share/TypeWhisper` + `~/.local/bin/typewhisper` symlink | No root required. Extract, then `./install.sh` (or `./install.sh --uninstall` to remove). |
+
+### What each bundle includes
+
+Every release format bundles the self-contained .NET runtime and the Linux plugins, so you do not need .NET installed to run TypeWhisper. The **.NET 10 SDK is only needed if you are building from source.**
+
+Optional desktop helpers (`pactl`, `playerctl`, `wtype` / `ydotool` / `xdotool`, `wl-copy` / `xclip`, `canberra-gtk-play`, `espeak-ng`) are not bundled — install them through your distribution. See [[Requirements]] for what each helper enables.
+
+> 📸 **Screenshot needed:** TypeWhisper's main window on first launch, showing the dashboard/dictation view.
+
+## Build from source
+
+You need the .NET 10 SDK to build from source. See [[Requirements]] for the full list.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/csmashe/typewhisper-linux.git
+   cd typewhisper-linux
+   ```
+
+2. Build:
+   ```bash
+   dotnet build
+   ```
+
+3. Run from source:
+   ```bash
+   dotnet run --project src/TypeWhisper.Linux
+   ```
+
+## Install as a desktop app
+
+To install a clickable launcher with an icon for the current user, run:
+
+```bash
+./scripts/install-linux-app.sh
+```
+
+This script:
+
+- publishes `src/TypeWhisper.Linux` as a self-contained Linux app
+- bundles Linux plugins into the published output
+- installs the app into `~/.local/share/TypeWhisper`
+- creates `~/.local/share/applications/typewhisper.desktop`
+- registers the application icon under the user icon theme
+
+To remove that user-level install:
+
+```bash
+./scripts/uninstall-linux-app.sh
+```
+
+## After installing
+
+Regardless of which package format you choose, two pieces still need per-distro setup steps:
+
+- The **Wayland typing backend** — `ydotool` on GNOME/KDE Wayland, `wtype` on wlroots compositors.
+- **Wayland global hotkeys** — `input`-group membership for the evdev backend.
+
+See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotkeys|Global-Hotkeys]] for hotkey setup. Once installed, head to the [[Quick Start|Quick-Start]] for a first-run walkthrough.
+
+---
+
+## Changelog
+
+| Date | Change |
+| --- | --- |
+| 2026-06-17 | Initial version. |

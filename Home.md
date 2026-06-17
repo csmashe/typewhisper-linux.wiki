@@ -1,1 +1,44 @@
-Welcome to the typewhisper-linux wiki!
+# TypeWhisper for Linux
+
+Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, and have clean, punctuated text land in whatever app you're in.
+
+> 📸 **Screenshot needed:** the main TypeWhisper window (Dashboard or Dictation page) as a hero image.
+
+TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
+
+## New here? Start with these
+
+- **[[Installation]]** — AppImage, `.deb`, `.rpm`, tarball, or build from source.
+- **[[Quick Start|Quick-Start]]** — your first dictation in a few minutes.
+- **[[Requirements]]** — system requirements and optional desktop helpers.
+- **On Wayland?** Read **[[Wayland Notes|Wayland-Notes]]** — hotkeys, typing backends, window/URL detection.
+
+## What it does
+
+- **Global dictation** with Toggle, Push-to-talk, and Hybrid activation modes — see [[Dictation]] and [[Global Hotkeys|Global-Hotkeys]].
+- **Per-app text insertion** with smart Auto, clipboard paste, and direct typing — see [[Text Insertion|Text-Insertion]].
+- **AI text cleanup & formatting** in the Wispr-Flow style, driven by your own LLM — see [[Text Cleanup & Formatting|Text-Cleanup]] and [[Prompts & AI Actions|Prompts]].
+- **File transcription** and a **recorder**, with batch queues, watch folders, and subtitle export — see [[File Transcription|File-Transcription]] and [[Recorder]].
+- **Personalization** via [[History]], [[Dictionary]], [[Snippets]], and [[Profiles]].
+- **Plugins** for transcription engines, LLM providers, actions, post-processing, memory, and notifications — see [[Plugins]].
+- **Automation** through a local [[HTTP API|HTTP-API]] and the [[CLI]].
+
+## Map of the wiki
+
+| Section | Pages |
+| --- | --- |
+| Getting Started | [[Installation]] · [[Quick Start\|Quick-Start]] · [[Requirements]] |
+| Using TypeWhisper | [[Dashboard]] · [[Dictation]] · [[Global Hotkeys\|Global-Hotkeys]] · [[Text Insertion\|Text-Insertion]] · [[File Transcription\|File-Transcription]] · [[Recorder]] · [[History]] · [[Dictionary]] · [[Snippets]] · [[Profiles]] · [[Prompts\|Prompts]] · [[Text Cleanup\|Text-Cleanup]] · [[Memory]] |
+| Settings | [[General Settings\|General-Settings]] · [[Appearance]] · [[Advanced Settings\|Advanced-Settings]] · [[About]] · [[Backup & Restore\|Backup-and-Restore]] |
+| Plugins | [[Plugins]] · [[Transcription Engines\|Transcription-Engines]] · [[LLM Providers\|LLM-Providers]] · [[Other Plugins\|Other-Plugins]] · [[Plugin SDK\|Plugin-SDK]] |
+| Automation | [[HTTP API\|HTTP-API]] · [[CLI]] |
+| Platform & Troubleshooting | [[Wayland Notes\|Wayland-Notes]] · [[GPU & CUDA\|GPU-and-CUDA]] · [[Desktop Integration\|Desktop-Integration]] · [[Tested Configurations\|Tested-Configurations]] · [[Troubleshooting]] |
+| Project | [[Data & File Paths\|Data-and-File-Paths]] · [[Roadmap]] · [[Contributing]] · [[License]] |
+
+---
+
+## Changelog
+
+| Date | Change |
+| --- | --- |
+| 2026-06-17 | Initial version. |

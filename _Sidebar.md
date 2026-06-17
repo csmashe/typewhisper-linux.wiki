@@ -1,0 +1,53 @@
+### TypeWhisper for Linux
+
+**Getting Started**
+- [[Home]]
+- [[Installation]]
+- [[Quick Start|Quick-Start]]
+- [[Requirements]]
+
+**Using TypeWhisper**
+- [[Dashboard]]
+- [[Dictation]]
+- [[Global Hotkeys|Global-Hotkeys]]
+- [[Text Insertion|Text-Insertion]]
+- [[File Transcription|File-Transcription]]
+- [[Recorder]]
+- [[History]]
+- [[Dictionary & Term Packs|Dictionary]]
+- [[Snippets]]
+- [[Profiles]]
+- [[Prompts & AI Actions|Prompts]]
+- [[Text Cleanup & Formatting|Text-Cleanup]]
+- [[Long-term Memory|Memory]]
+
+**Settings**
+- [[General Settings|General-Settings]]
+- [[Appearance & Overlay|Appearance]]
+- [[Advanced Settings|Advanced-Settings]]
+- [[About & Updates|About]]
+- [[Backup & Restore|Backup-and-Restore]]
+
+**Plugins**
+- [[Plugins Overview|Plugins]]
+- [[Transcription Engines|Transcription-Engines]]
+- [[LLM Providers|LLM-Providers]]
+- [[Action & Other Plugins|Other-Plugins]]
+- [[Plugin SDK|Plugin-SDK]]
+
+**Automation**
+- [[HTTP API|HTTP-API]]
+- [[CLI]]
+
+**Platform & Troubleshooting**
+- [[Wayland Notes|Wayland-Notes]]
+- [[GPU & CUDA|GPU-and-CUDA]]
+- [[Desktop Integration|Desktop-Integration]]
+- [[Tested Configurations|Tested-Configurations]]
+- [[Troubleshooting & FAQ|Troubleshooting]]
+
+**Project**
+- [[Data & File Paths|Data-and-File-Paths]]
+- [[Roadmap & Known Gaps|Roadmap]]
+- [[Contributing]]
+- [[License & Trademark|License]]
