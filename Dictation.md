@@ -14,8 +14,6 @@ You choose how the main global dictation hotkey behaves:
 | Push to talk | Hold the key to record; release to stop. |
 | Hybrid | Starts on press. A short tap keeps recording (toggle-style); holding past ~600 ms stops on release (push-to-talk-style). |
 
-> 📸 **Screenshot needed:** The activation-mode selector with Toggle, Push to talk, and Hybrid options visible.
-
 See [[Global hotkeys|Global-Hotkeys]] for assigning and registering the dictation hotkey.
 
 ## Cancel in flight
@@ -31,8 +29,6 @@ Turn on auto-paste to have transcribed text inserted automatically after transcr
 ![The dictation overlay during an active recording: level-bar indicator, "Recording… press the hotkey again to stop" text, and the elapsed timer](images/overlay-recording.png)
 
 While you dictate, TypeWhisper shows a live microphone preview and a recording overlay. When a streaming-capable transcription engine is active, live partial-transcript text appears in the overlay as you speak. LLM responses stream into the overlay and the prompt palette token by token.
-
-> 📸 **Screenshot needed:** The overlay showing live partial-transcript text appearing during streaming transcription.
 
 You can configure which overlay widgets show (Indicator, Waveform, Text) on the [[Appearance]] page. Streaming behavior depends on the engine — see [[Transcription engines|Transcription-Engines]].
 
@@ -57,8 +53,6 @@ The Linux UI exposes these dictation settings:
 ### Short-speech policy
 
 A short-speech policy uses peak-level and duration thresholds so that accidental taps and silent clips are dropped before they reach the transcription engine. The aggressive short-clip transcription option works in the opposite direction, keeping short quiet utterances that would otherwise be discarded.
-
-> 📸 **Screenshot needed:** A dictation setting in its disabled state with the inline explanation of a missing external tool (for example, sound feedback disabled because `canberra-gtk-play` is not installed).
 
 ## External-tool dependencies
 
@@ -90,3 +84,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | 2026-06-17 | Added Engine, settings, and System audio screenshots. |
 | 2026-06-17 | Added recording-overlay screenshot. |
 | 2026-06-17 | Documented the Auto-learn approved history corrections setting. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

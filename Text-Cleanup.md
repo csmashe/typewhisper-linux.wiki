@@ -58,8 +58,6 @@ Spoken file references such as "at file dot ts" are mapped to file tags for edit
 
 This mirrors the maintainer's daily-driver setup, tuned to feel as close to Wispr Flow as possible on Linux.
 
-> 📸 **Screenshot needed:** The Auto Format profile and Auto Clean Up Text prompt action shown enabled and bound together, with the Ctrl+Alt+E hotkey visible.
-
 | Piece | What to use |
 | --- | --- |
 | LLM server | An OpenAI-compatible LLM server (Ollama). |
@@ -99,3 +97,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added cleanup, style-preset, and system-prompt screenshots. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

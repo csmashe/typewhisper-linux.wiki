@@ -10,13 +10,9 @@ Bring an audio file into TypeWhisper by dragging and dropping it onto the File t
 
 For formats beyond what the engine supports directly, TypeWhisper uses an `ffmpeg`-based importer to convert the audio before transcription. Install `ffmpeg` through your distribution if you need to import formats that are not handled directly.
 
-> 📸 **Screenshot needed:** A file being dragged onto the File transcription drop area, mid-drop.
-
 ## Batch file transcription queue
 
 You can queue multiple files for transcription at once. The batch queue tracks per-file status so you can see which files are pending, in progress, completed, or errored as the queue works through them.
-
-> 📸 **Screenshot needed:** The batch queue showing several files with mixed per-file statuses (pending, in progress, done).
 
 ## Watch folders
 
@@ -35,8 +31,6 @@ Watch folders transcribe new audio automatically as files arrive. Each watch fol
 
 When the active engine returns segment timing, you can export subtitles to SRT and WebVTT directly from the File transcription page. If the engine does not provide segment timing, subtitle export is not available for that transcription. See [[Transcription engines|Transcription-Engines]] for which engines provide timing.
 
-> 📸 **Screenshot needed:** The subtitle export controls (SRT / WebVTT) on the File transcription page after a transcription with segment timing.
-
 ## Related pages
 
 - [[Recorder]] — record longer WAV sessions and transcribe them after recording stops.
@@ -51,3 +45,4 @@ When the active engine returns segment timing, you can export subtitles to SRT a
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added import and watch-folder screenshots. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

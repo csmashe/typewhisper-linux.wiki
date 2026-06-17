@@ -8,13 +8,9 @@ The Recorder page is for capturing longer sessions to WAV and transcribing them 
 
 Use the Recorder to save a longer WAV capture. When you stop recording, the capture is transcribed using the same selected transcription model that the rest of the app uses, so a recorded session goes through the same engine as your dictation and [[File transcription|File-Transcription]] workflows.
 
-> 📸 **Screenshot needed:** The Recorder page after a recording has stopped, showing the resulting transcript text.
-
 ## Transcript sidecar files
 
 You can optionally have the Recorder write a transcript sidecar text file alongside the captured WAV, so the recording and its text live together.
-
-> 📸 **Screenshot needed:** The Recorder option that enables writing a transcript sidecar text file.
 
 ## Media pause during recording
 
@@ -37,3 +33,4 @@ Session audio files are cleaned up on startup and shutdown, so history retention
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Recorder screenshot. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

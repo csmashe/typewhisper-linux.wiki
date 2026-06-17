@@ -76,13 +76,9 @@ On GNOME, the Profiles section has an **Install Window Calls extension** button 
 
 URL-pattern rules need browser-side AT-SPI accessibility enabled. The Profiles section has an **Enable browser URL detection** button that patches the relevant launchers and writes the environment file. Firefox additionally needs the `accessibility.force_disabled` flip in `about:config` (set it from `0` to `-1`, then restart Firefox). See [[Wayland notes|Wayland-Notes]] for the complete walkthrough.
 
-> 📸 **Screenshot needed:** The Profiles section showing the **Install Window Calls extension** and **Enable browser URL detection** buttons.
-
 ## Diagnostics
 
 When window detection or URL detection fails repeatedly, the Profiles section shows live diagnostic banners explaining what is missing, with a one-click remediation button for the missing piece.
-
-> 📸 **Screenshot needed:** A live diagnostic banner on the Profiles page reporting failed window or URL detection, with its one-click remediation button.
 
 The Error Log on the [[About]] page records a per-state walk diagnostic that pinpoints exactly which step failed. For URL detection, look for entries like:
 
@@ -106,3 +102,4 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Profiles screenshots (list, overrides, advanced, live context). |
+| 2026-06-17 | Removed unused screenshot placeholders. |

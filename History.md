@@ -10,8 +10,6 @@ History stores your transcriptions so you can search and review recent results. 
 
 ![An expanded history entry showing its full text, metadata (date, word count, language), and per-entry actions: Edit, Copy, Add term, Play, and Delete](images/history-entry.png)
 
-> 📸 **Screenshot needed:** The History search box with a query entered and matching results filtered below it.
-
 > **Note:** History can contain personal or sensitive transcribed text. Treat it like any other record of what you have dictated, and use the retention controls below if you do not want transcriptions stored indefinitely.
 
 ## Retention
@@ -40,3 +38,4 @@ _Once a correction is learned, it appears in the [[Dictionary]] as a `Correction
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added History list and entry-detail screenshots. |
 | 2026-06-17 | Documented the Auto-learn approved history corrections requirement. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

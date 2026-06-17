@@ -24,8 +24,6 @@ See [[HTTP API|HTTP-API]] for the full list of endpoints and request options.
 
 The Linux build ships a `typewhisper` CLI client that talks to the local API. You can install it directly from this page. It lands in `~/.local/bin/typewhisper`.
 
-> 📸 **Screenshot needed:** The CLI install control on the General page.
-
 Once installed, you can run commands like:
 
 ```bash
@@ -49,3 +47,4 @@ See [[CLI]] for the full command and option reference.
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added General settings and API screenshots. |
+| 2026-06-17 | Removed unused screenshot placeholders. |

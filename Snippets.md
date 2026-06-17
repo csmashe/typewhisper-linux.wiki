@@ -17,8 +17,6 @@ Snippet bodies support placeholders that are replaced when the snippet expands:
 | `{day}` | The current day. |
 | `{year}` | The current year. |
 
-> 📸 **Screenshot needed:** A snippet body that uses placeholders such as `{date}` and `{clipboard}`, shown in the editor.
-
 ## Trigger modes
 
 Each snippet uses one of two trigger modes:
@@ -48,3 +46,4 @@ _Per-profile scoping is the **Profile IDs** field in the snippet editor shown ab
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Snippets list and editor screenshots. |
+| 2026-06-17 | Removed unused screenshot placeholders. |
