@@ -2,7 +2,7 @@
 
 Dictation is the core TypeWhisper workflow: press your hotkey, talk, and have transcribed text land in whatever application you are using. This page covers the activation modes and the dictation settings exposed in the Linux UI.
 
-> 📸 **Screenshot needed:** The Dictation page in full, showing the model state, activation-mode selector, and the list of dictation settings (whisper mode, silence auto-stop, sound feedback, audio ducking, media pause, etc.).
+![The Engine section of the Dictation page: model selection, engine, model status, and local model acceleration (NVIDIA CUDA)](images/dictation-engine.png)
 
 ## Activation modes
 
@@ -49,6 +49,10 @@ The Linux UI exposes these dictation settings:
 | Media pause | Pauses media playback during recording. |
 | Aggressive short-clip transcription | Transcribes short, quiet utterances that would otherwise be discarded as silence. |
 
+![Dictation settings: auto-paste, per-app insertion strategies, auto-cleanup, Whisper Mode, Sound Feedback, short-clip handling, and silence auto-stop](images/dictation-settings.png)
+
+![Streaming live-preview options and the System audio controls — reduce other audio while recording (ducking) and pause media playback](images/dictation-system-audio.png)
+
 ### Short-speech policy
 
 A short-speech policy uses peak-level and duration thresholds so that accidental taps and silent clips are dropped before they reach the transcription engine. The aggressive short-clip transcription option works in the opposite direction, keeping short quiet utterances that would otherwise be discarded.
@@ -82,3 +86,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Engine, settings, and System audio screenshots. |

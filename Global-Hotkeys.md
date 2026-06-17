@@ -2,7 +2,7 @@
 
 Global hotkeys let you trigger TypeWhisper from any application without bringing the app to the foreground. This page covers the available hotkeys, the Shortcuts settings panel, and how global hotkey detection works on Wayland.
 
-> 📸 **Screenshot needed:** The Shortcuts settings panel showing the configured hotkeys and the per-desktop auto-setup controls.
+![The Shortcuts panel: evdev backend status, the global-on-Wayland toggle, the main dictation hotkey, activation mode, and the prompt palette shortcut](images/global-hotkeys.png)
 
 ## Available hotkeys
 
@@ -18,7 +18,7 @@ See [[Dictation]] for how the main hotkey behaves in Toggle, Push to talk, and H
 
 ## Shortcuts settings panel
 
-> 📸 **Screenshot needed:** The Shortcuts panel with the one-click auto-setup flow, showing the active desktop environment being detected.
+![The GNOME auto-setup flow: the gsettings binding preview, the Set up automatically and Remove integration buttons, and the manual command to copy](images/global-hotkeys-autosetup.png)
 
 The Shortcuts settings panel includes per-desktop shortcut writers for **GNOME**, **KDE**, **Hyprland**, and **Sway**, with a one-click auto-setup flow. This registers your configured TypeWhisper hotkey with the active desktop environment so you do not have to hand-edit config files.
 
@@ -31,7 +31,7 @@ On Wayland, TypeWhisper detects global hotkeys through an evdev backend that rea
 - **Fallback chain:** if the evdev path is unavailable, it falls back to the XDG portal, then to focused-only SharpHook.
 - **Can be turned off** from Settings → Shortcuts to keep focused-only behavior.
 
-> 📸 **Screenshot needed:** The Settings → Shortcuts toggle that enables/disables the Wayland evdev global hotkey backend.
+_The **Read keyboard events globally on Wayland** toggle is shown in the Shortcuts panel screenshot at the top of this page._
 
 For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Notes]].
 
@@ -49,3 +49,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Shortcuts panel and auto-setup screenshots. |

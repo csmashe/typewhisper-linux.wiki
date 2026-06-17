@@ -2,7 +2,7 @@
 
 The Dashboard gives you an at-a-glance summary of your dictation activity. It combines the upstream usage tiles with Linux-specific additions that surface how reliably your text is landing and how your individual dictations break down.
 
-> 📸 **Screenshot needed:** The full Dashboard page showing all metric tiles populated with real data (words-per-minute, top apps, time-saved, insertion reliability, and per-dictation averages).
+![The Dashboard showing the Words, WPM, Apps, and Time-saved tiles](images/dashboard.png)
 
 ## Tiles
 
@@ -17,7 +17,7 @@ The Dashboard is built from the upstream tiles plus the Linux branch additions d
 | Average words | The average number of words per dictation. | Linux branch |
 | Average duration | The average length of a single dictation. | Linux branch |
 
-> 📸 **Screenshot needed:** Close-up of the Linux-specific tiles — insertion reliability and the per-dictation averages (average words and average duration) — so the additions are clearly visible.
+![Insights, insertion reliability, top apps, and writing-assist counters](images/dashboard-stats.png)
 
 ## Upstream usage tiles
 
@@ -47,3 +47,4 @@ The Linux branch adds three tiles on top of the upstream set:
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Dashboard screenshots. |

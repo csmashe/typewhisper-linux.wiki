@@ -2,6 +2,8 @@
 
 TypeWhisper for Linux uses the shared plugin model from the TypeWhisper codebase. Plugins add transcription engines, LLM providers, actions, post-processing, memory storage, and companion behavior to the app.
 
+![The Plugins page listing installed extensions (32 installed, 4 enabled), grouped by category](images/plugins-installed.png)
+
 ## Plugin categories
 
 This branch uses the following plugin categories:
@@ -63,3 +65,4 @@ Keeping the collections here means their entries survive plugin reinstalls, and 
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Plugins page screenshot. |
