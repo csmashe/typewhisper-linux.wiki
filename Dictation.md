@@ -28,7 +28,7 @@ Turn on auto-paste to have transcribed text inserted automatically after transcr
 
 ## The recording overlay
 
-> 📸 **Screenshot needed:** The dictation overlay during an active recording, showing the live microphone preview / waveform.
+![The dictation overlay during an active recording: level-bar indicator, "Recording… press the hotkey again to stop" text, and the elapsed timer](images/overlay-recording.png)
 
 While you dictate, TypeWhisper shows a live microphone preview and a recording overlay. When a streaming-capable transcription engine is active, live partial-transcript text appears in the overlay as you speak. LLM responses stream into the overlay and the prompt palette token by token.
 
@@ -87,3 +87,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Engine, settings, and System audio screenshots. |
+| 2026-06-17 | Added recording-overlay screenshot. |

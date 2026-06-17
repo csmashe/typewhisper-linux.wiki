@@ -16,6 +16,8 @@ Global hotkeys let you trigger TypeWhisper from any application without bringing
 
 See [[Dictation]] for how the main hotkey behaves in Toggle, Push to talk, and Hybrid activation modes.
 
+![The recent-transcriptions palette, opened with its hotkey: a searchable list of your recent transcriptions](images/recent-palette.png)
+
 ## Shortcuts settings panel
 
 ![The GNOME auto-setup flow: the gsettings binding preview, the Set up automatically and Remove integration buttons, and the manual command to copy](images/global-hotkeys-autosetup.png)
@@ -50,3 +52,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Shortcuts panel and auto-setup screenshots. |
+| 2026-06-17 | Added recent-transcriptions palette screenshot. |

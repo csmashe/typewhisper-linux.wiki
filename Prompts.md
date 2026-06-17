@@ -28,7 +28,7 @@ A prompt action can route its result to an action plugin. See [[Other plugins|Ot
 
 An optional prompt palette hotkey lets you trigger prompt actions on demand. Assign it on the shortcuts panel — see [[Global hotkeys|Global-Hotkeys]].
 
-> 📸 **Screenshot needed:** The prompt palette open, showing prompt actions ready to run and streaming LLM output.
+![The prompt palette: a search box holding the selected text, and the available prompt actions (Clean up email, Clean up text, Auto Clean Up Text) ready to run](images/prompt-palette.png)
 
 ## Relationship to the cleanup pipeline
 
@@ -54,3 +54,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Prompts list and editor screenshots. |
+| 2026-06-17 | Added prompt-palette screenshot. |

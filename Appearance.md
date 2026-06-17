@@ -20,7 +20,7 @@ The dictation overlay is configurable. You select which widgets appear while you
 | Waveform | A live audio-level waveform visualization driven by your microphone input. |
 | Text | Transcribed text, including live partial-transcript text when a streaming-capable engine is active. |
 
-> 📸 **Screenshot needed:** The dictation overlay during an active recording, showing the Indicator, the live audio-level Waveform, and the Text widget together.
+![The dictation overlay during an active recording, showing the indicator level bars, status text, and timer](images/overlay-recording.png)
 
 The live audio-level waveform reacts to your speech as you record, so you can confirm the microphone is picking you up.
 
@@ -38,3 +38,4 @@ For how these widgets behave during a recording — including live partial trans
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Appearance / overlay screenshot. |
+| 2026-06-17 | Added recording-overlay screenshot. |
