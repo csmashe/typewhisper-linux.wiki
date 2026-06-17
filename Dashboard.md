@@ -8,14 +8,14 @@ The Dashboard gives you an at-a-glance summary of your dictation activity. It co
 
 The Dashboard is built from the upstream tiles plus the Linux branch additions described in the project README.
 
-| Tile | What it means | Origin |
-| --- | --- | --- |
-| Words per minute | Your dictation throughput — how many words you produce per minute of speaking. | Upstream |
-| Top apps | The applications you dictate into most often. | Upstream |
-| Time saved | An estimate of the time saved by dictating instead of typing. | Upstream |
-| Insertion reliability | How reliably transcribed text was inserted into the target application. A Linux addition that reflects the per-app text-insertion strategy in use. | Linux branch |
-| Average words | The average number of words per dictation. | Linux branch |
-| Average duration | The average length of a single dictation. | Linux branch |
+| Tile | What it means |
+| --- | --- |
+| Words per minute | Your dictation throughput — how many words you produce per minute of speaking. |
+| Top apps | The applications you dictate into most often. |
+| Time saved | An estimate of the time saved by dictating instead of typing. |
+| Insertion reliability | How reliably transcribed text was inserted into the target application. A Linux addition that reflects the per-app text-insertion strategy in use. |
+| Average words | The average number of words per dictation. |
+| Average duration | The average length of a single dictation. |
 
 ![Insights, insertion reliability, top apps, and writing-assist counters](images/dashboard-stats.png)
 
@@ -48,3 +48,4 @@ The Linux branch adds three tiles on top of the upstream set:
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Dashboard screenshots. |
+| 2026-06-17 | Removed the Origin column from the tiles table. |
