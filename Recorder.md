@@ -1,24 +1,28 @@
 # Recorder
 
-The Recorder page is for capturing longer sessions to WAV and transcribing them after recording stops. It can write a transcript sidecar text file and pause media playback while you record.
+The Recorder page is for capturing longer sessions to WAV and transcribing them after recording stops. It writes a transcript sidecar text file alongside each recording and keeps a list of your saved recordings.
 
 ![The Recorder page: the recording session control (Record button, elapsed timer, input-level meter) and the saved-recordings list](images/recorder.png)
 
 ## Recording and transcribing
 
-Use the Recorder to save a longer WAV capture. When you stop recording, the capture is transcribed using the same selected transcription model that the rest of the app uses, so a recorded session goes through the same engine as your dictation and [[File transcription|File-Transcription]] workflows.
+Use the Recorder to save a longer WAV capture. While recording, the page shows a live elapsed timer and an input-level meter so you can confirm audio is coming through. When you stop recording, the capture is transcribed using the same selected transcription model that the rest of the app uses, so a recorded session goes through the same engine as your dictation and [[File transcription|File-Transcription]] workflows.
+
+If no microphone is available when you press Record, the page reports "No microphone available" and nothing is captured.
 
 ## Transcript sidecar files
 
-You can optionally have the Recorder write a transcript sidecar text file alongside the captured WAV, so the recording and its text live together.
+Whenever transcription returns text, the Recorder writes a transcript sidecar `.txt` file alongside the captured WAV, so the recording and its text live together. If no model is loaded (or transcription fails), the recording is still saved and the status reads "Saved (no model loaded)" — only the WAV is kept in that case.
+
+## Saved recordings
+
+The Recorder keeps a list of your saved recordings, reloaded each time the app launches. Each entry shows the file name, a preview of its transcript, and a timestamp, with **Copy** (enabled when a transcript exists) and **Delete** actions. Deleting a recording removes both its WAV and its `.txt` sidecar.
+
+Unlike dictation captures (`dictation-*.wav`), which are deleted automatically on startup and shutdown, recordings (`recording-*.wav`) persist on disk until you delete them. For where audio and other data live on disk, see [[Data and file paths|Data-and-File-Paths]].
 
 ## Media pause during recording
 
-The Recorder can pause currently playing media while you record, using `playerctl`. If `playerctl` is not installed, this control is disabled and the UI explains why. See [[Requirements]] for installing the optional desktop helpers.
-
-## Audio cleanup
-
-Session audio files are cleaned up on startup and shutdown, so history retention preserves the transcribed text without indefinitely keeping the WAV captures around. For where audio and other data live on disk, see [[Data and file paths|Data-and-File-Paths]].
+> Pausing media playback while you record is a **dictation** setting, not a Recorder control — see [[Dictation]].
 
 ## Related pages
 
@@ -34,3 +38,4 @@ Session audio files are cleaned up on startup and shutdown, so history retention
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Recorder screenshot. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
+| 2026-06-17 | Corrected sidecar (always written) and audio-cleanup (recordings persist) claims; moved media-pause note to Dictation; documented saved-recordings list, timer/level meter, and no-mic / no-model behaviors. |

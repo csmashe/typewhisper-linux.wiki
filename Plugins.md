@@ -16,8 +16,11 @@ This branch uses the following plugin categories:
 | Post-processing plugins | Transform text after transcription. | Script |
 | Memory storage plugins | Persist and recall extracted memory entries. | FileMemory, OpenAiVectorMemory |
 | Companion plugins | Observe app/plugin events and react. | Webhook |
+| TTS providers | Add spoken-feedback voices that read text back. | Supertonic TTS (local), OpenAI, xAI |
 
-See [[Action, post-processing, memory & companion plugins|Other-Plugins]] for details on the action, post-processing, memory, and companion plugins.
+See [[Action, post-processing, memory & companion plugins|Other-Plugins]] for details on the action, post-processing, memory, companion, and TTS plugins.
+
+The manifest `category` values are `transcription`, `llm`, `memory`, `action`, `utility`, and `tts`; the "Companion" and "Post-processing" groups above are host UI groupings rather than distinct manifest categories.
 
 ## Where plugins are loaded from
 
@@ -66,3 +69,4 @@ Keeping the collections here means their entries survive plugin reinstalls, and 
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Plugins page screenshot. |
+| 2026-06-17 | Added TTS provider category row; noted manifest category values vs. host UI groupings. |

@@ -16,7 +16,7 @@ Each helper enables a specific feature. When one is missing, the Linux UI disabl
 | --- | --- |
 | `pactl` | Audio ducking |
 | `playerctl` | Media pause during recording |
-| `canberra-gtk-play` | Sound feedback |
+| `pw-play` (PipeWire) / `paplay` (PulseAudio) / `aplay` (ALSA) | Sound feedback |
 | `espeak-ng`, `espeak`, or `spd-say` | Spoken feedback |
 | `xclip` (X11) | Clipboard for clipboard-backed auto-paste |
 | `wl-copy` / `wl-paste` (Wayland) | Clipboard for clipboard-backed auto-paste |
@@ -48,3 +48,4 @@ See [[GPU & CUDA|GPU-and-CUDA]] for details.
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Corrected sound-feedback helper to `pw-play` / `paplay` / `aplay`. |

@@ -18,11 +18,60 @@ See [[Dictation]] for how the main hotkey behaves in Toggle, Push to talk, and H
 
 ![The recent-transcriptions palette, opened with its hotkey: a searchable list of your recent transcriptions](images/recent-palette.png)
 
+## Status block
+
+The top of the Shortcuts panel reports what the active hotkey backend can actually do, so you know whether your hotkey fires globally before you rely on it:
+
+| Field | What it shows |
+| --- | --- |
+| Active | The active backend's display name. |
+| Display server | Your session type (`wayland`, `x11`, …). |
+| Capture scope | **Global (works in any focused window)** or **Focused only (TypeWhisper window)**. |
+| Press/release support | Whether the backend can deliver key-release events (needed by Push to talk and Hybrid). |
+
+### Input-group banner
+
+On Wayland, if your user is not in the `input` group, a banner explains that TypeWhisper needs read access to `/dev/input/event*` and shows a copyable command:
+
+```
+sudo usermod -aG input $USER
+```
+
+Run it, then **log out and back in** for the group change to take effect. See [[Wayland notes|Wayland-Notes]].
+
+### Capability-mismatch warning
+
+If the active backend can only deliver key presses (no releases) while your activation mode is **Push to talk** or **Hybrid** — both of which need release events — a warning appears suggesting you switch to **Toggle** or enable a backend that supports press+release.
+
 ## Shortcuts settings panel
 
 ![The GNOME auto-setup flow: the gsettings binding preview, the Set up automatically and Remove integration buttons, and the manual command to copy](images/global-hotkeys-autosetup.png)
 
-The Shortcuts settings panel includes per-desktop shortcut writers for **GNOME**, **KDE**, **Hyprland**, and **Sway**, with a one-click auto-setup flow. This registers your configured TypeWhisper hotkey with the active desktop environment so you do not have to hand-edit config files.
+### Auto-setup
+
+The Shortcuts settings panel includes per-desktop shortcut writers with a one-click auto-setup flow. This registers your configured TypeWhisper hotkey with the active desktop environment so you do not have to hand-edit config files. A preview shows exactly which lines will be added — **your existing shortcuts are preserved** — and a **Remove integration** button undoes the binding. Auto-setup is offered only when a writer matches your detected desktop.
+
+### Bind a custom shortcut manually
+
+For desktops without auto-setup (or if you prefer), bind any key combination to the copyable command:
+
+```
+typewhisper
+```
+
+When TypeWhisper is already running, invoking this command toggles dictation in the existing instance rather than launching a second copy. The panel shows per-desktop instructions for **GNOME**, **KDE**, **Hyprland**, **Sway**, **XFCE**, **Cinnamon**, and **MATE** (falling back to generic guidance otherwise).
+
+On **Hyprland** and **Sway**, which support separate press/release binds, the panel additionally offers a true push-to-talk pair (copyable individually or together):
+
+```
+# Hyprland
+bind  = CTRL SHIFT, SPACE, exec, typewhisper record start
+bindr = CTRL SHIFT, SPACE, exec, typewhisper record stop
+
+# Sway
+bindsym --no-repeat $mod+space exec typewhisper record start
+bindsym --release   $mod+space exec typewhisper record stop
+```
 
 ## Wayland global hotkey detection
 
@@ -53,3 +102,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Shortcuts panel and auto-setup screenshots. |
 | 2026-06-17 | Added recent-transcriptions palette screenshot. |
+| 2026-06-17 | Documented the Status block (backend/display server/scope/press-release), the input-group banner and command, the capability-mismatch warning, the manual custom-shortcut flow (incl. XFCE/Cinnamon/MATE and Hyprland/Sway push-to-talk binds), and the auto-setup preview and Remove-integration action. |

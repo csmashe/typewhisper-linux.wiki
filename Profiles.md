@@ -14,7 +14,8 @@ In the Linux branch, profiles support:
 - Process/app matching fields
 - URL pattern fields
 - Priority
-- Overrides for language, task, translation, model, whisper mode, and prompt action
+- Overrides for language, task, translation, model, whisper mode, prompt action, style preset, cleanup level, and developer formatting
+- A per-profile hotkey with a Start dictation / Process selected text behavior
 - A live-context view for checking what app context TypeWhisper sees
 
 ![The profile override controls: Task, Translation, Model, Prompt Action, Whisper Mode, and Style Preset](images/profiles-overrides.png)
@@ -39,8 +40,20 @@ When a profile matches, it can override any of these for the dictation:
 | Model | Use a different transcription model for this app. |
 | Whisper mode | Optimize for quiet/whispered speech in this context. |
 | Prompt action | Run a specific [[Prompts & AI actions|Prompts]] action against the captured text. |
+| Style preset | Pick a [[Text cleanup|Text-Cleanup]] style preset (Raw, Clean, Concise, Formal email, Casual message, Developer, Terminal-safe, Meeting notes) that bundles a cleanup level plus formatting choices for this context. |
+| Cleanup override | Force a specific cleanup level (None / Light / Medium / High) for this profile, independent of the preset's level. Leave unset to use the preset's level. |
+| Developer formatting override | Force developer-safe formatting on or off for this profile. Leave unset to use the preset's choice. |
 
 ![Additional per-profile controls: Cleanup Override, Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
+
+## Hotkey behavior
+
+A profile can carry its own hotkey, and what that hotkey does is set by the profile's **Hotkey behavior**:
+
+| Behavior | What the profile hotkey does |
+| --- | --- |
+| Start dictation | Starts dictation forced to this profile, overriding the usual window/URL context matching. |
+| Process selected text | Runs the profile's linked [[Prompts & AI actions|Prompts]] action against the current selection, without dictating. |
 
 ## Live-context view
 
@@ -103,3 +116,4 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Profiles screenshots (list, overrides, advanced, live context). |
 | 2026-06-17 | Removed unused screenshot placeholders. |
+| 2026-06-17 | Documented per-profile Hotkey behavior (Start dictation / Process selected text) and folded Style preset, Cleanup override, and Developer formatting override into Overrides. |

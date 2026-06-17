@@ -10,34 +10,51 @@ The optional transcription cleanup pipeline has three levels:
 
 | Level | Behavior |
 | --- | --- |
-| Light | Deterministic cleanup, applied locally. |
-| Medium | Routes through the configured LLM provider; degrades to Light when no provider is available. |
-| High | Routes through the configured LLM provider; degrades to Light when no provider is available. |
+| Light | Deterministic cleanup, applied locally — no LLM. |
+| Medium | Runs the Light pass first, then sends the result to the configured LLM provider with a built-in readability prompt. |
+| High | Runs the Light pass first, then sends the result to the configured LLM provider with a built-in concise-prose prompt. |
 
-Medium and High send the text to your configured [[LLM providers|LLM-Providers]] for cleanup. If no provider is available, both fall back to the deterministic Light behavior so cleanup never blocks dictation.
+Medium and High always run the deterministic Light pass first, then send that lightened text to your configured [[LLM providers|LLM-Providers]] for the LLM pass. They use **built-in system prompts** baked into the cleanup service — Medium improves readability while preserving meaning, facts, tone, and terminology; High rewrites the text as concise, polished prose. If no provider is available, or the LLM call errors, both fall back to the deterministic Light result so cleanup never blocks dictation.
+
+These built-in cleanup prompts are distinct from the seeded **Auto Clean Up Text** [[Prompts & AI actions|Prompts]] action — that action is a separate, user-editable prompt; the Medium/High prompts are fixed in code.
+
+### What the deterministic Light pass does
+
+The Light pass (`CleanupService.CleanLight`) is the local, no-LLM stage that Light always uses and Medium/High run first. It handles:
+
+- Filler removal ("um", "uh", "er", "you know") and abandoned leading/trailing noise.
+- "Scratch that" / self-correction backtracks ("X actually Y", "I mean") applied in place.
+- Spoken punctuation ("comma", "period" / "full stop", "question mark", "exclamation mark/point", "colon", "semicolon"), applied only where the surrounding word context fits.
+- Spoken numbers and bulleted / numbered list formatting when clearly signalled.
+- Basic sentence casing and whitespace tidy-up.
 
 ## Profile style presets
 
-Style presets bundle a cleanup level plus formatting choices per profile, so each [[Profiles]] context can dictate-and-format differently. The presets are:
+Style presets bundle a cleanup level plus formatting flags per profile, so each [[Profiles]] context can dictate-and-format differently. Each preset resolves to a cleanup level plus a **smart formatting** flag (enables the spoken-punctuation / spoken-number / list formatting in the Light pass), a **developer formatting** flag, and a **terminal-safe** flag:
 
-| Preset | Use |
-| --- | --- |
-| Raw | Unprocessed dictation. |
-| Clean | General tidy-up. |
-| Concise | Tighter, trimmed output. |
-| Formal Email | Email-style formatting. |
-| Casual Message | Message-style formatting. |
-| Developer | Code-friendly output. |
-| Terminal Safe | Output safe to drop into a terminal. |
-| Meeting Notes | Notes-style formatting. |
+| Preset | Cleanup level | Flags |
+| --- | --- | --- |
+| Raw | None | — |
+| Clean | Light | smart formatting |
+| Concise | High | smart formatting |
+| Formal email | Medium | smart formatting |
+| Casual message | Light | smart formatting |
+| Developer | None | developer formatting |
+| Terminal-safe | None | developer formatting + terminal-safe |
+| Meeting notes | Medium | smart formatting |
 
-Each preset can also carry optional cleanup and developer-formatting overrides, so you can fine-tune a preset's level or developer behavior on a per-profile basis.
+Each preset can also carry optional cleanup-level and developer-formatting overrides on a per-profile basis, letting you force a different level or developer behavior than the preset's default. See [[Profiles]] for the per-profile override controls.
 
 ![A profile's Style Preset selector (here set to Formal email), which bundles a cleanup level and formatting choices per profile](images/profiles-overrides.png)
 
 ## Developer-safe formatting
 
-Developer-safe formatting converts spoken punctuation and casing commands into code-friendly output. For example, "dash dash", "open paren", and "snake case" become the corresponding code-friendly text. This makes dictation usable in editors and terminals where literal symbols and specific casing matter.
+Developer-safe formatting (`DeveloperFormattingService`) converts spoken symbols, casing commands, and code tokens into code-friendly output, so dictation is usable in editors and terminals where literal symbols and specific casing matter. It covers:
+
+- **Casing commands** — `camel case ...`, `snake case ...`, `kebab case ...` rewrite the following words as `camelCase`, `snake_case`, or `kebab-case`.
+- **Spoken email addresses** — "x at y dot com" becomes `x@y.com`.
+- **Dotted code tokens** — "foo dot bar" becomes `foo.bar` (and numeric "two plus two" / "five minus one" become `2+2` / `5-1`).
+- **Symbol map** — pipe `|`, slash `/`, backslash `\`, brackets `[ ]`, braces `{ }`, parentheses `( )`, single/double quotes `' "`, at `@`, hash `#`, dollar `$`, ampersand `&`, star `*`, colon `:`, semicolon `;`, comma `,`, underscore `_`, equals `=`, and "dash dash" → `--`.
 
 ## Voice command suffixes
 
@@ -98,3 +115,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added cleanup, style-preset, and system-prompt screenshots. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
+| 2026-06-17 | Added style-preset resolution table and smart-formatting flag, documented the built-in Medium/High prompts and Light-first/fallback behavior, attributed deterministic formatting to the Light pass, and expanded developer-safe formatting (casing, emails, code tokens, symbol map). |

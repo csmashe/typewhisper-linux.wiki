@@ -1,14 +1,12 @@
-# License & Trademark
+# License
 
-TypeWhisper for Linux is open source under the GPL, offered with an optional commercial license, and protected by a trademark policy. This page summarizes each; the authoritative texts live in the repository files linked below.
+TypeWhisper for Linux is open source under the GPLv3. This page summarizes the license and the project's attribution and copyright terms; the authoritative texts live in the repository files linked below.
 
 ## Open-source license: GPLv3
 
 TypeWhisper for Linux is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). The full license text is in the repository's [`LICENSE`](https://github.com/csmashe/typewhisper-linux/blob/linux/LICENSE) file.
 
 If you contribute to, fork, or redistribute the project as open source in compliance with GPLv3, no separate commercial license is required.
-
-
 
 ## Attribution & copyright
 
@@ -28,3 +26,4 @@ The Linux edition began as, and remains, a derivative work that incorporates ups
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Revised intro to describe the page's actual scope (GPLv3 + attribution/copyright). |

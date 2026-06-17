@@ -10,7 +10,7 @@ Linux-specific checks disable unavailable controls and explain the missing tool.
 | --- | --- |
 | `pactl` | Audio ducking |
 | `playerctl` | Media pause during recording |
-| `canberra-gtk-play` | Sound feedback |
+| `pw-play` / `paplay` / `aplay` | Sound feedback (PipeWire / PulseAudio / ALSA) |
 | CUDA 12 libraries | The GPU backend (`libcudart.so.12`, `libcublas.so.12`) |
 
 Install the named tool through your distribution, then revisit the setting.
@@ -80,3 +80,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Corrected the Sound feedback tool to pw-play / paplay / aplay (not canberra-gtk-play). |

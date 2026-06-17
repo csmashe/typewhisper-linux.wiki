@@ -11,10 +11,38 @@ A prompt action is an LLM-driven text-processing step. You define what the actio
 In the Linux branch, prompt actions support:
 
 - LLM-driven text processing
-- Provider overrides — point an action at a specific [[LLM providers|LLM-Providers]] rather than the default
+- Provider overrides — point an action at a specific [[LLM providers|LLM-Providers]] provider and model rather than the default
 - Action plugin routing — send the result to an action plugin
+- A per-action hotkey, and a manual-only flag
 
 ![The prompt editor: the name and system-prompt fields, plus the provider override, action-plugin routing, and hotkey options](images/prompts-editor.png)
+
+## Seeded prompt actions
+
+On a fresh install, TypeWhisper seeds these preset actions (all enabled):
+
+| Action | What it does |
+| --- | --- |
+| Translate to English | Translate the text to English, returning only the translation. |
+| Write Email | Rewrite the text as a polished, professional email body. |
+| Format as List | Convert the text into a clean bullet-point list. |
+| Action Items | Extract action items and tasks as a numbered list. |
+| Reply | Write a concise, professional reply matching the original tone. |
+
+A separate **Auto Clean Up Text** action is also seeded, but **disabled** — it drives the flagship cleanup workflow. See [[Text cleanup|Text-Cleanup]].
+
+> The Prompts screenshot above shows the maintainer's own renamed prompts and differs from these shipped defaults.
+
+## Per-action options
+
+Each prompt action carries these options in the editor:
+
+| Option | Effect |
+| --- | --- |
+| Provider override | Run the action against a specific [[LLM providers|LLM-Providers]] provider and model (a single `provider / model` selection) instead of the default. |
+| Action plugin | Route the result to an action plugin instead of inserting it normally. See [[Other plugins|Other-Plugins]]. |
+| Hotkey | A per-action hotkey that triggers the action directly. Assign it in the editor. |
+| Manual only | When on, the action runs only when invoked manually (from the palette or its hotkey); it is hidden from the profile prompt-action picker and is never auto-applied by a profile during dictation. |
 
 ## Provider overrides
 
@@ -55,3 +83,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Prompts list and editor screenshots. |
 | 2026-06-17 | Added prompt-palette screenshot. |
+| 2026-06-17 | Documented the seeded preset actions and disabled Auto Clean Up Text, noted the screenshot shows renamed prompts, and added per-action provider/model override, hotkey, and manual-only options. |

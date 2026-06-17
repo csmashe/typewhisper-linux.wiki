@@ -19,7 +19,7 @@ Tagged releases on [GitHub Releases](https://github.com/csmashe/typewhisper-linu
 
 Every release format bundles the self-contained .NET runtime and the Linux plugins, so you do not need .NET installed to run TypeWhisper. The **.NET 10 SDK is only needed if you are building from source.**
 
-Optional desktop helpers (`pactl`, `playerctl`, `wtype` / `ydotool` / `xdotool`, `wl-copy` / `xclip`, `canberra-gtk-play`, `espeak-ng`) are not bundled — install them through your distribution. See [[Requirements]] for what each helper enables.
+Optional desktop helpers (`pactl`, `playerctl`, `wtype` / `ydotool` / `xdotool`, `wl-copy` / `xclip`, `pw-play` / `paplay` / `aplay`, `espeak-ng`) are not bundled — install them through your distribution. See [[Requirements]] for what each helper enables.
 
 ![TypeWhisper's main window on first launch — the Dashboard view](images/dashboard.png)
 
@@ -86,3 +86,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-17 | Added main-window screenshot. |
 | 2026-06-17 | Added application-icon image. |
 | 2026-06-17 | Linked the Setup Wizard page. |
+| 2026-06-17 | Corrected sound-feedback helpers to `pw-play` / `paplay` / `aplay`. |

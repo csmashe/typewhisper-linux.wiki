@@ -4,25 +4,36 @@ The Appearance page controls how TypeWhisper looks and how the dictation overlay
 
 ![The Appearance page: overlay layout controls (Position, Left content, Right content, Auto-hide delay, Window position) and a live Preview of the recording overlay bubble](images/appearance.png)
 
-## Theme and appearance
+## Overlay layout
 
-_The current Linux build's Appearance page centers on the dictation-overlay layout shown above (Position and the Left/Right content widget selectors), plus the live Preview._
+The current Linux build's Appearance page centers on the dictation-overlay layout shown above, plus a live Preview. There is no theme selector and no separate "Text" widget on this page.
 
-Choose the theme and appearance options for the TypeWhisper UI here.
+| Control | What it does |
+| --- | --- |
+| Position | Where the overlay sits — **Top** or **Bottom** (default **Bottom**). |
+| Left content | Widget shown on the left side of the overlay bubble (default **Waveform**). |
+| Right content | Widget shown on the right side (default **Timer**). |
+| Auto-hide delay | How long the post-dictation feedback bubble stays visible. Slider from 0–5 s; **0** hides the bubble entirely (default **1.5 s**). |
+| Window position | Drag the overlay anywhere to move it; **Reset to default** restores the Top/Bottom placement. |
 
-## Dictation overlay
+### Overlay widgets
 
-The dictation overlay is configurable. You select which widgets appear while you dictate:
+Each content slot picks from a fixed set of widgets:
 
 | Widget | What it shows |
 | --- | --- |
-| Indicator | A recording indicator while dictation is active. |
-| Waveform | A live audio-level waveform visualization driven by your microphone input. |
-| Text | Transcribed text, including live partial-transcript text when a streaming-capable engine is active. |
+| None | Nothing in that slot. |
+| Indicator | A recording indicator dot while dictation is active. |
+| Timer | Elapsed recording time. |
+| Waveform | A live audio-level waveform driven by your microphone input. |
+| Clock | The current time of day. |
+| Profile | The active profile name. |
+| Hotkey mode | The current recording mode (Toggle / Push to talk / Hybrid). |
+| App name | The name of the app you are dictating into. |
 
 ![The dictation overlay during an active recording, showing the indicator level bars, status text, and timer](images/overlay-recording.png)
 
-The live audio-level waveform reacts to your speech as you record, so you can confirm the microphone is picking you up.
+> **Tiling window managers:** on Hyprland, Sway, and similar, recording is shown as a desktop notification instead of the floating overlay, so the overlay layout controls above do not apply.
 
 For how these widgets behave during a recording — including live partial transcripts and token-by-token LLM streaming — see [[Dictation]].
 
@@ -39,3 +50,4 @@ For how these widgets behave during a recording — including live partial trans
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Appearance / overlay screenshot. |
 | 2026-06-17 | Added recording-overlay screenshot. |
+| 2026-06-17 | Replaced inaccurate widget list and theme reference with the real overlay options, Position/Left/Right/Auto-hide/Window controls, and the tiling-WM notification note. |

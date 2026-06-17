@@ -6,9 +6,13 @@ The History page keeps a searchable record of your recent transcriptions and the
 
 ## Searchable history and recent transcriptions
 
-History stores your transcriptions so you can search and review recent results. You can search across past entries to find a specific transcription.
+History stores your transcriptions so you can search and review recent results. The search box matches against the final text, the original raw transcription, and the source app name. An **App** filter narrows the timeline to entries from a single application (the filter list is built from the apps that appear in your history).
 
 ![An expanded history entry showing its full text, metadata (date, word count, language), and per-entry actions: Edit, Copy, Add term, Play, and Delete](images/history-entry.png)
+
+You can export the entries currently shown to **CSV**, **Markdown**, **JSON**, or **plain text**.
+
+> **Play caveat:** an entry's **Play** button only works while its session WAV still exists on disk. Because dictation WAVs are deleted on shutdown, this is generally limited to entries from the same session.
 
 > **Note:** History can contain personal or sensitive transcribed text. Treat it like any other record of what you have dictated, and use the retention controls below if you do not want transcriptions stored indefinitely.
 
@@ -20,9 +24,11 @@ History retention is configured on the Advanced page, with modes `Duration` (def
 
 TypeWhisper generates correction suggestions from the edits you make to entries in history. These suggestions can optionally be auto-learned into your dictionary, and they carry confidence scoring so you can judge how reliable a suggested correction is.
 
-**To have corrections saved to your dictionary, you must turn on _Auto-learn approved history corrections_ on the [[Dictation]] settings page** — it is **off by default**. With it on, clear phrase-level corrections from your history edits flow into the [[Dictionary]] as entries (tracked with a `CorrectionSuggestion` or `AutoLearned` source) so future transcriptions apply the correction automatically. With it off, your edits are kept in history but no dictionary entry is created.
+**To have corrections saved to your dictionary automatically, you must turn on _Auto-learn approved history corrections_ on the [[Dictation]] settings page** — it is **off by default**. With it on, clear phrase-level corrections from your history edits flow into the [[Dictionary]] as entries (tracked with a `CorrectionSuggestion` or `AutoLearned` source) so future transcriptions apply the correction automatically.
 
-_Once a correction is learned, it appears in the [[Dictionary]] as a `Correction`-sourced entry — see the entry screenshot on the [[Dictionary]] page._
+With it **off**, your edits still generate suggestions, but they are surfaced inline on the edited entry for review instead of being saved silently. Each suggested correction appears as a row with editable **Original** and **Replacement** fields, a checkbox to approve it, and a confidence label. Use **Save approved corrections** to write the checked rows into the [[Dictionary]], or **Dismiss** to discard them.
+
+_Once a correction is learned, it appears in the [[Dictionary]] with a `CorrectionSuggestion` source (`Correction` is the entry type, not its source) — see the entry screenshot on the [[Dictionary]] page._
 
 ## Related pages
 
@@ -38,4 +44,5 @@ _Once a correction is learned, it appears in the [[Dictionary]] as a `Correction
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added History list and entry-detail screenshots. |
 | 2026-06-17 | Documented the Auto-learn approved history corrections requirement. |
+| 2026-06-17 | Fixed the learned-correction source (`CorrectionSuggestion`, not `Correction`); added the App filter, search scope, export formats, Play/session-WAV caveat, and the inline correction-review UI shown when auto-learn is off. |
 | 2026-06-17 | Removed unused screenshot placeholders. |

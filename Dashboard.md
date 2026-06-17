@@ -4,34 +4,70 @@ The Dashboard gives you an at-a-glance summary of your dictation activity. It co
 
 ![The Dashboard showing the Words, WPM, Apps, and Time-saved tiles](images/dashboard.png)
 
-## Tiles
+## Time range
 
-The Dashboard is built from the upstream tiles plus the Linux branch additions described in the project README.
+A **Weekly / Month / All Time** selector at the top scopes every tile on the page. Weekly counts the last 7 days, Month the last 30, and All Time the full history. Your choice is remembered between sessions.
+
+## Headline tiles
+
+A row of four headline tiles sits below the selector:
 
 | Tile | What it means |
 | --- | --- |
-| Words per minute | Your dictation throughput — how many words you produce per minute of speaking. |
-| Top apps | The applications you dictate into most often. |
-| Time saved | An estimate of the time saved by dictating instead of typing. |
-| Insertion reliability | How reliably transcribed text was inserted into the target application. A Linux addition that reflects the per-app text-insertion strategy in use. |
-| Average words | The average number of words per dictation. |
-| Average duration | The average length of a single dictation. |
+| Words | Raw total word count across the selected period. |
+| Ø WPM | Your dictation throughput — words produced per minute of speaking, over the period. |
+| Apps | The number of distinct applications you dictated into. |
+| Saved | Estimated time saved versus typing the same text by hand. |
+
+**Time saved** is the estimated manual-typing time at 40 WPM minus the time you actually spent speaking, floored at 0.
 
 ![Insights, insertion reliability, top apps, and writing-assist counters](images/dashboard-stats.png)
 
-## Upstream usage tiles
+## Insights
 
-- **Words per minute** tracks how fast you dictate, measured across your transcriptions.
-- **Top apps** highlights where your dictation actually goes, which pairs well with [[Profiles]] and per-app [[Text insertion|Text-Insertion]] strategies.
-- **Time saved** estimates the productivity gain from speaking instead of typing.
+Below the headline tiles, the **Insights** panel breaks each dictation down further:
 
-## Linux additions
+- **Avg words / dictation** — the mean word count per dictation.
+- **Avg duration** — the mean length of a single dictation.
 
-The Linux branch adds three tiles on top of the upstream set:
+### Insertion reliability
 
-- **Insertion reliability** — a metric for how reliably your transcribed text reaches the target app. Because Linux insertion depends on the active session and tooling (see [[Text insertion|Text-Insertion]] and [[Wayland notes|Wayland-Notes]]), this tile helps you spot when text is failing to land.
-- **Average words** — the mean word count per dictation.
-- **Average duration** — the mean length of each dictation.
+Because Linux insertion depends on the active session and tooling (see [[Text insertion|Text-Insertion]] and [[Wayland notes|Wayland-Notes]]), this group helps you spot when text is failing to land. The headline **Inserted** percentage is the success rate:
+
+> (pasted + typed) ÷ (pasted + typed + clipboard-fallback + failed) × 100
+
+Four sub-metrics sit alongside it:
+
+| Metric | What it means |
+| --- | --- |
+| Inserted | Success rate (above) as a percentage. |
+| Clipboard fallback | Count of times text was left on the clipboard instead of inserted. |
+| Pasted / typed | Breakdown of successful insertions by strategy. |
+| Failed | Count of insertions that failed outright. |
+
+### Writing assists
+
+A set of counters tallies how often each post-processing feature ran in the period:
+
+| Counter | Counts |
+| --- | --- |
+| Cleanups | Transcripts that had a cleanup pass applied. |
+| Snippets | Transcripts where a snippet expanded. |
+| Corrections | Transcripts where a dictionary correction applied. |
+| Prompt actions | Transcripts where a prompt action ran. |
+| Translations | Transcripts that were translated. |
+
+### Top apps
+
+The applications you dictate into most often, each with its dictation and word counts. Pairs well with [[Profiles]] and per-app [[Text insertion|Text-Insertion]] strategies.
+
+## Activity
+
+A list of your most recent transcriptions in the period, each showing a preview, the time, and the target app.
+
+## Open Wizard
+
+A card at the bottom re-runs the [[Setup Wizard|Setup-Wizard]] to reconfigure your model, microphone, and hotkeys.
 
 ## Related pages
 
@@ -49,3 +85,4 @@ The Linux branch adds three tiles on top of the upstream set:
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Dashboard screenshots. |
 | 2026-06-17 | Removed the Origin column from the tiles table. |
+| 2026-06-17 | Corrected the insertion-reliability definition to the success-rate formula; documented the time-range selector, the Words headline tile, the four insertion sub-metrics, the writing-assist counters, the Activity list, the Open-Wizard card, and the 40-WPM time-saved calculation. |

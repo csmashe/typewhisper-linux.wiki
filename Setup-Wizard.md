@@ -8,11 +8,11 @@ The Setup Wizard is a guided, six-step onboarding flow that takes you from a fre
 
 The wizard walks through six steps:
 
-1. **Pick a transcription model** — choose your speech-to-text model, with a recommended default. If the model still needs downloading, the wizard downloads and loads it before you continue. See [[Transcription engines|Transcription-Engines]].
+1. **Pick a transcription model** — choose your speech-to-text model, with a recommended default. If the model still needs downloading, the wizard downloads and loads it before you continue. This step also has a **Writing focus** picker — **General**, **Real Estate**, **Architecture**, or **Legal** — that enables a matching industry vocabulary term pack when you finish. See [[Transcription engines|Transcription-Engines]].
 2. **Review extension plugins** — see the available plugins and their enable state, so you can turn on the transcription engines, LLM providers, and other extensions you want. See [[Plugins]].
 3. **Confirm hotkey and microphone** — set your main dictation hotkey and pick your input device. See [[Global hotkeys|Global-Hotkeys]].
 4. **Setup checklist** — a machine-driven checklist of setup tasks tailored to your desktop and session (see below).
-5. **First-dictation check** — a quick try-it step that confirms dictation works end to end.
+5. **First-dictation check** — a quick try-it step that confirms dictation works end to end. It includes a **microphone test** with a live input level meter, a **paste smoke test** (it types the known string `typewhisper paste test` into a field and verifies it landed), and a record-and-transcribe check.
 6. **Done** — finishes onboarding.
 
 ![Wizard step 2 of 6 — Extensions: enable the transcription engines, LLM providers, and other plugins you want (cloud ones need an API key added later from the Plugins tab)](images/setup-wizard-plugins.png)
@@ -26,10 +26,13 @@ Step 4 is the heart of the wizard on Linux. It runs a set of setup tasks that ea
 - **Global-hotkey registration** — registering your dictation hotkey so it fires from any window. See [[Global hotkeys|Global-Hotkeys]].
 - **Active-window detection** — the compositor-native provider (or the GNOME *Window Calls* extension) used for profile matching. See [[Profiles]] and [[Wayland notes|Wayland-Notes]].
 - **`ffmpeg`** — for importing audio/video formats on the [[File transcription|File-Transcription]] page.
+- **CUDA check (optional)** — only shown when an NVIDIA GPU is detected; runs a quick check to confirm GPU acceleration is usable. Machines without an NVIDIA GPU have nothing to check, so the button stays disabled.
 
 ![Wizard step 4 of 6 — the setup checklist: clipboard helper, automatic paste, global dictation shortcut, active-window detection, and audio conversion (ffmpeg) all verified, plus an optional CUDA check and a Re-check button](images/setup-wizard-checklist.png)
 
 **Required tasks gate the Finish button** — you cannot finish until they report ready, though you can **Skip** to bypass the gate and finish anyway. Tasks that do not apply to your session are skipped automatically.
+
+If the global-hotkey task adds you to the `input` group, the wizard shows a **re-login notice**: group membership only takes effect after you log out and back in, so the hotkey won't fire globally until then. See [[Wayland notes|Wayland-Notes]].
 
 ## Reopening the wizard
 
@@ -51,3 +54,4 @@ The wizard appears on first launch and marks onboarding complete once you finish
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Setup Wizard screenshot. |
 | 2026-06-17 | Added wizard plugins (step 2) and setup-checklist (step 4) screenshots. |
+| 2026-06-17 | Documented the step 1 Writing-focus vocabulary picker, the step 5 mic test and paste smoke test, the optional CUDA check, and the input-group re-login notice. |

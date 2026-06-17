@@ -1,6 +1,6 @@
 # Action, Post-processing, Memory & Companion Plugins
 
-Beyond transcription engines and LLM providers, TypeWhisper for Linux bundles plugins that run actions, post-process text, store memory, and provide companion behavior. This page covers those four categories.
+Beyond transcription engines and LLM providers, TypeWhisper for Linux bundles plugins that run actions, post-process text, store memory, provide companion behavior, and speak text back. This page covers those categories.
 
 ![The Actions and Memory categories on the Plugins page: Linear, Obsidian, Script Runner, Webhook, File Memory, and OpenAI Vector Memory](images/plugins-other.png)
 
@@ -10,8 +10,8 @@ Action plugins run custom actions from transcriptions or prompt results.
 
 | Plugin | Description |
 | --- | --- |
-| `Linear` | Action plugin. |
-| `Obsidian` | Action plugin. |
+| `Linear` | Creates a Linear issue from the transcription via a Linear API key, using a configured default team (and optional default project). |
+| `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. |
 
 ## Post-processing plugins
 
@@ -19,7 +19,7 @@ Post-processing plugins transform text after transcription.
 
 | Plugin | Description |
 | --- | --- |
-| `Script` | Run a shell command against the transcription. |
+| `Script` | Runs a user-editable list of scripts through a selectable shell (`bash`/`sh`/`pwsh`, default `bash`), feeding the text on stdin and using each script's stdout as the new text, with a 5-second per-script timeout. |
 
 ## Memory storage plugins
 
@@ -36,7 +36,17 @@ Companion plugins observe app/plugin events and react.
 
 | Plugin | Description |
 | --- | --- |
-| `Webhook` | Notifications. |
+| `Webhook` | POSTs (or PUTs) the transcription-completed event to one or more configured webhook URLs — each with its own custom headers and optional profile filter — and keeps a recent delivery log. |
+
+## TTS providers
+
+TTS provider plugins add spoken-feedback voices that read text back. They implement `ITtsProviderPlugin` and expose a set of selectable voices.
+
+| Plugin | Description |
+| --- | --- |
+| `Supertonic TTS` | Local, on-device synthesis. Downloads its model assets on demand and runs with ONNX Runtime — no API key. |
+| `OpenAI` | Cloud TTS via the OpenAI API (the same plugin that provides OpenAI transcription and ChatGPT prompts). |
+| `xAI` | Cloud TTS via the xAI Grok APIs (the same plugin that provides xAI transcription and LLM prompts). |
 
 ## Per-plugin collection settings
 
@@ -59,3 +69,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Actions / Memory plugins screenshot. |
+| 2026-06-17 | Replaced one-line plugin descriptions with source-verified behavior (Linear, Obsidian, Script, Webhook); added TTS providers section. |

@@ -163,7 +163,7 @@ For OpenAI-compatible providers, the SDK ships shared helpers so you don't reimp
 | `ActionResult(Success, Message?, Url?, Icon?, DisplayDuration)` | Returned by an action. |
 | `PostProcessingContext` | `SourceLanguage`, `ActiveAppName`, `ActiveAppProcessName`, `ProfileName`, `AudioDurationSeconds`. |
 | `PluginVoiceInfo` / `TtsSpeakRequest` | TTS voices and speak requests. |
-| `PluginEvents` | Base type for events published on the `IPluginEventBus`. |
+| `PluginEvent` | Base type for events published on the `IPluginEventBus` (in `Models/PluginEvents.cs`). |
 
 ## Minimal example
 
@@ -224,3 +224,4 @@ with a `manifest.json` beside the built DLL:
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Expanded: lifecycle, manifest, capability and optional interfaces, host services, settings UI, localization, helpers, model types, and a minimal example. |
+| 2026-06-17 | Corrected events base type name to `PluginEvent` (singular). |

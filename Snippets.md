@@ -8,14 +8,16 @@ Snippets let you expand short triggers into longer text, with placeholders that 
 
 Snippet bodies support placeholders that are replaced when the snippet expands:
 
-| Placeholder | Expands to |
-| --- | --- |
-| `{date}` | The current date. |
-| `{time}` | The current time. |
-| `{datetime}` | The current date and time. |
-| `{clipboard}` | The current clipboard contents. |
-| `{day}` | The current day. |
-| `{year}` | The current year. |
+| Placeholder | Expands to | Default format |
+| --- | --- | --- |
+| `{date}` | The current date. | `yyyy-MM-dd` |
+| `{time}` | The current time. | `HH:mm` |
+| `{datetime}` | The current date and time. | `yyyy-MM-dd HH:mm` |
+| `{clipboard}` | The current clipboard contents. | — |
+| `{day}` | The current day name. | — |
+| `{year}` | The current year. | — |
+
+`{date}`, `{time}`, and `{datetime}` accept an optional .NET format string as `{name:format}`. For example, `{date:dddd}` expands to the full weekday name, and `{time:hh:mm tt}` to a 12-hour clock time.
 
 ## Trigger modes
 
@@ -27,6 +29,23 @@ Each snippet uses one of two trigger modes:
 | Exact Phrase | The trigger fires only on an exact phrase match. |
 
 ![The snippet editor: trigger and replacement fields, the trigger-mode dropdown (Anywhere / Exact Phrase), the Profile IDs scope field, a Case-sensitive toggle, and a live preview](images/snippets-editor.png)
+
+## Editor and snippet management
+
+The editor offers a few additional aids and per-snippet controls:
+
+- **Live preview** — shows the replacement with its placeholders expanded as you type.
+- **Conflict warning** — if a snippet's trigger matches an enabled dictionary term or correction, the editor warns you so the two do not collide.
+- **Enable toggle** — each snippet can be individually enabled or disabled; disabled snippets are not expanded.
+- **Usage count** — each snippet tracks how many times it has been applied.
+
+## Tags
+
+Snippets can carry tags. The tag filter on the Snippets page lets you narrow the list to snippets that have a given tag.
+
+## Importing and exporting
+
+Snippets can be exported to and imported from JSON, so you can back them up or share them between machines (duplicate snippets are skipped on import).
 
 ## Per-profile scoping
 
@@ -46,4 +65,5 @@ _Per-profile scoping is the **Profile IDs** field in the snippet editor shown ab
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Snippets list and editor screenshots. |
+| 2026-06-17 | Documented date/time/datetime format strings and defaults, tags and the tag filter, JSON import/export, the dictionary-conflict warning, and the per-snippet enable toggle, usage count, and live preview. |
 | 2026-06-17 | Removed unused screenshot placeholders. |

@@ -19,6 +19,7 @@ Everything below is relative to that base path unless otherwise noted.
 | `Logs/` | Application log files. |
 | `Plugins/` | Installed and bundled plugins. See [[Plugins]]. |
 | `Audio/` | Session audio captures (WAV). |
+| `Models/` | Downloaded local transcription models. Excluded from settings backup (re-downloadable). |
 | `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. |
 
 Plugins are loaded from the user plugin directory at `~/.local/share/TypeWhisper/Plugins/` on typical Linux setups. Plugins that own user-editable collections (for example Webhook and Script) keep their entries under `PluginData/<plugin-id>/` so those entries survive plugin reinstalls.
@@ -30,7 +31,7 @@ A few integration files live under your XDG config and runtime directories rathe
 | Path | Purpose |
 | --- | --- |
 | `~/.config/autostart/typewhisper.desktop` | XDG autostart entry that launches TypeWhisper on login. |
-| Control socket under `$XDG_RUNTIME_DIR` | Unix socket used for single-instance enforcement. When `XDG_RUNTIME_DIR` is unavailable, TypeWhisper falls back to a `0700` directory under `/tmp`. A second launch hands its CLI command off to the already-running instance over this socket instead of starting a new window. |
+| Control socket under `$XDG_RUNTIME_DIR` | Unix socket used for single-instance enforcement. When `XDG_RUNTIME_DIR` is unavailable, TypeWhisper falls back to a `0700` per-UID directory at `/tmp/typewhisper-$UID`. A second launch hands its CLI command off to the already-running instance over this socket instead of starting a new window. |
 | `~/.local/share/typewhisper/launcher-backups/` | Backups of any non-owned user `.desktop` launcher files that the browser URL-detection integration patches, so the integration can be removed cleanly without losing your customizations. |
 | `~/.config/environment.d/typewhisper-accessibility.conf` | Written by the **Enable browser URL detection** flow on Wayland; sets `MOZ_ENABLE_ACCESSIBILITY=1` and `GTK_MODULES=gail:atk-bridge` for Firefox-family browsers. |
 
@@ -51,3 +52,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added `Models/` row (backup-excluded); refined control-socket `/tmp` fallback to `/tmp/typewhisper-$UID`. |

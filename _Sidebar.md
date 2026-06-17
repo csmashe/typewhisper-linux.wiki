@@ -51,4 +51,4 @@
 - [[Data & File Paths|Data-and-File-Paths]]
 - [[Roadmap & Known Gaps|Roadmap]]
 - [[Contributing]]
-- [[License & Trademark|License]]
+- [[License]]
