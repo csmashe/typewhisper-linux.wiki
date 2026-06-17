@@ -10,6 +10,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 
 - **[[Installation]]** — AppImage, `.deb`, `.rpm`, tarball, or build from source.
 - **[[Quick Start|Quick-Start]]** — your first dictation in a few minutes.
+- **[[Setup Wizard|Setup-Wizard]]** — the guided first-run setup; reopenable anytime.
 - **[[Requirements]]** — system requirements and optional desktop helpers.
 - **On Wayland?** Read **[[Wayland Notes|Wayland-Notes]]** — hotkeys, typing backends, window/URL detection.
 
@@ -27,7 +28,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 
 | Section | Pages |
 | --- | --- |
-| Getting Started | [[Installation]] · [[Quick Start\|Quick-Start]] · [[Requirements]] |
+| Getting Started | [[Installation]] · [[Quick Start\|Quick-Start]] · [[Setup Wizard\|Setup-Wizard]] · [[Requirements]] |
 | Using TypeWhisper | [[Dashboard]] · [[Dictation]] · [[Global Hotkeys\|Global-Hotkeys]] · [[Text Insertion\|Text-Insertion]] · [[File Transcription\|File-Transcription]] · [[Recorder]] · [[History]] · [[Dictionary]] · [[Snippets]] · [[Profiles]] · [[Prompts\|Prompts]] · [[Text Cleanup\|Text-Cleanup]] · [[Memory]] |
 | Settings | [[General Settings\|General-Settings]] · [[Appearance]] · [[Advanced Settings\|Advanced-Settings]] · [[About]] · [[Backup & Restore\|Backup-and-Restore]] |
 | Plugins | [[Plugins]] · [[Transcription Engines\|Transcription-Engines]] · [[LLM Providers\|LLM-Providers]] · [[Other Plugins\|Other-Plugins]] · [[Plugin SDK\|Plugin-SDK]] |
@@ -43,3 +44,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Dashboard hero screenshot. |
+| 2026-06-17 | Linked the Setup Wizard page. |

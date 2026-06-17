@@ -72,6 +72,8 @@ Regardless of which package format you choose, two pieces still need per-distro 
 - The **Wayland typing backend** — `ydotool` on GNOME/KDE Wayland, `wtype` on wlroots compositors.
 - **Wayland global hotkeys** — `input`-group membership for the evdev backend.
 
+On first launch, the **[[Setup Wizard|Setup-Wizard]]** opens automatically and can run those per-session setup steps for you.
+
 See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotkeys|Global-Hotkeys]] for hotkey setup. Once installed, head to the [[Quick Start|Quick-Start]] for a first-run walkthrough.
 
 ---
@@ -83,3 +85,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added main-window screenshot. |
 | 2026-06-17 | Added application-icon image. |
+| 2026-06-17 | Linked the Setup Wizard page. |

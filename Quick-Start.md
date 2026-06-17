@@ -8,6 +8,8 @@ Get from a fresh install to your first dictation in a few steps: pick a transcri
 
 Start TypeWhisper from your application menu, or run it from a terminal if you installed the AppImage or built from source (see [[Installation]]). On first run, the bundled plugins are copied into your user plugin directory.
 
+The first time you launch, the **[[Setup Wizard|Setup-Wizard]]** opens automatically and walks you through the model, hotkey, and per-session setup below. You can follow it instead of these manual steps, and reopen it anytime from the **Open Wizard** button in the top-right.
+
 ## 2. Pick a transcription engine and model
 
 Open the [[Dictation]] page and choose a transcription engine and model. Models come from the bundled or installed transcription plugins — see [[Transcription engines|Transcription-Engines]] for the available engines (local engines like `WhisperCpp` and cloud engines like `OpenAi`, `Groq`, and `Deepgram`).
@@ -62,3 +64,4 @@ Cleanup is optional. TypeWhisper can run an optional transcription cleanup pipel
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Quick Start screenshots (reused). |
 | 2026-06-17 | Added inserted-text screenshot. |
+| 2026-06-17 | Linked the Setup Wizard page. |

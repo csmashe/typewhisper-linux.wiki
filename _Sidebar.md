@@ -4,6 +4,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Quick Start|Quick-Start]]
+- [[Setup Wizard|Setup-Wizard]]
 - [[Requirements]]
 
 **Using TypeWhisper**

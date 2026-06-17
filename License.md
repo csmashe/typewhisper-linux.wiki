@@ -8,31 +8,7 @@ TypeWhisper for Linux is licensed under the GNU General Public License v3.0 or l
 
 If you contribute to, fork, or redistribute the project as open source in compliance with GPLv3, no separate commercial license is required.
 
-## Commercial licensing
 
-TypeWhisper is offered under a dual-licensing model:
-
-- Open-source usage is licensed under GPL-3.0-or-later.
-- Commercial/proprietary usage requires a separate commercial license from the copyright holder.
-
-You need a commercial license to use TypeWhisper in a proprietary product, a closed-source distribution, or any use case that is not compliant with GPLv3 obligations. License inquiries go to **licensing@typewhisper.com**. See the repository's [`LICENSE-COMMERCIAL.md`](https://github.com/csmashe/typewhisper-linux/blob/linux/LICENSE-COMMERCIAL.md) for the full statement.
-
-## Trademark policy
-
-The source code is GPLv3, but trademark rights are not granted under the open-source license. "TypeWhisper", the TypeWhisper name, and associated logos/app icons are trademarks of the TypeWhisper project owner.
-
-**Allowed:**
-
-- Truthful references such as "based on TypeWhisper" or "fork of TypeWhisper".
-- Nominative use to describe compatibility or origin.
-
-**Not allowed without prior written permission:**
-
-- Using "TypeWhisper" as the name of a fork, distribution, product, or company.
-- Using the TypeWhisper logo or app icon in a way that suggests endorsement or official status.
-- Any branding that is confusingly similar to TypeWhisper.
-
-You may fork and modify the code under GPLv3 terms, but you must rename your fork and remove TypeWhisper trademarks (name, logo, app icon) unless you have explicit written permission. Trademark inquiries go to **licensing@typewhisper.com**. See [`TRADEMARK.md`](https://github.com/csmashe/typewhisper-linux/blob/linux/TRADEMARK.md) for the full policy.
 
 ## Attribution & copyright
 
