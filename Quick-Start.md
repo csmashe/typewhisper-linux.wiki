@@ -35,7 +35,7 @@ You can cancel an in-flight dictation with the `Escape` key during recording, tr
 
 ![The recording overlay while dictating — level bars, status text, and the elapsed timer](images/overlay-recording.png)
 
-> 📸 **Screenshot needed:** Transcribed text appearing inside another application (e.g. a text editor) after dictation.
+![Dictated text inserted into a text editor — "Typewhisperer is the best dictation app for Linux." — with TypeWhisper's confirmation toast](images/inserted-text.png)
 
 See [[Text insertion|Text-Insertion]] for how text gets delivered to the focused app and how to tune per-app strategies.
 
@@ -61,3 +61,4 @@ Cleanup is optional. TypeWhisper can run an optional transcription cleanup pipel
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Quick Start screenshots (reused). |
+| 2026-06-17 | Added inserted-text screenshot. |
