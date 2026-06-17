@@ -2,6 +2,8 @@
 
 The Setup Wizard is a guided, six-step onboarding flow that takes you from a fresh install to a working dictation setup. It runs automatically the first time you launch TypeWhisper, and you can reopen it any time from the **Open Wizard** button in the top-right of every page.
 
+![The Setup Wizard, step 1 of 6 — choosing a transcription model (the recommended local whisper.cpp model) with an optional writing-focus vocabulary pack, and the six-step progress dots](images/setup-wizard.png)
+
 ## What it does
 
 The wizard walks through six steps:
@@ -43,3 +45,4 @@ The wizard appears on first launch and marks onboarding complete once you finish
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-17 | Added Setup Wizard screenshot. |

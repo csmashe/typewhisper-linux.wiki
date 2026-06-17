@@ -70,7 +70,7 @@ Open a pull request against the `linux` branch. The PR template asks you to:
 
 ## Reporting security issues
 
-Do not open a public issue for security vulnerabilities. Email **security@typewhisper.com**, or use GitHub's private vulnerability reporting for the repository when available. You can expect acknowledgement within 48 hours and a fix targeted within 7 days for critical issues.
+Do not open a public issue for security vulnerabilities. Use GitHub's private vulnerability reporting for the repository. You can expect acknowledgement within 48 hours and a fix targeted within 7 days for critical issues.
 
 Include the affected version/commit/package, your distribution, desktop environment, display server, and CPU architecture, clear reproduction steps, the security impact and affected data or privileges, and any relevant logs or proof-of-concept details that avoid exposing secrets or personal data. Good-faith research is welcome; there is no paid bug bounty program. See [[License & Trademark|License]] for licensing terms.
 
