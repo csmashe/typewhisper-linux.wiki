@@ -2,7 +2,7 @@
 
 TypeWhisper for Linux ships as four prebuilt release formats and can also be built from source or installed as a user-level desktop app. Pick the format that fits your distribution and root preference.
 
-> 📸 **Screenshot needed:** The installed TypeWhisper desktop launcher/icon showing in the application menu or dock.
+![The TypeWhisper application icon, installed under the system icon theme and shown by your application menu / dock](images/app-icon.png)
 
 ## Prebuilt releases
 
@@ -82,3 +82,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added main-window screenshot. |
+| 2026-06-17 | Added application-icon image. |
