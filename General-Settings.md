@@ -2,13 +2,15 @@
 
 The General page covers interface language, startup and window behaviour, the local HTTP API and its port, the auto-generated bearer token, and installing the `typewhisper` CLI client.
 
-![The General page: Language (Interface Language not yet implemented), Startup, Window (close-to-tray), and the Services section](images/general-settings.png)
+![The General page: Language (Interface Language selector), Startup, Window (close-to-tray), and the Services section](images/general-settings.png)
 
 ## Language
 
 | Setting | What it does |
 | --- | --- |
-| Interface Language | Dropdown for the UI language. **Not implemented in the Linux build yet** — the control is disabled and a note says so. |
+| Interface Language | Dropdown for the UI language: **Auto (System)**, **English**, **Deutsch**, **Español**, or **Русский**. The change applies immediately — the whole interface (and bundled plugins' settings panels) re-renders in the chosen language, no restart needed. |
+
+**Auto (System)** follows your OS UI locale, captured once at startup, and falls back to English when the system language isn't one of the shipped translations. Any string a translation is missing also falls back to English.
 
 ## Startup
 
@@ -71,3 +73,4 @@ See [[CLI]] for the full command and option reference.
 | 2026-06-17 | Added General settings and API screenshots. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Corrected bearer token to auto-generated/read-only; added Language, Startup, Window sections, port range, Refresh button, and API/CLI visibility notes. |
+| 2026-06-19 | Interface Language now ships and live-switches (Auto/English/Deutsch/Español/Русский) — updated the Language section for v0.9.0. |

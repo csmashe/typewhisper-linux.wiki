@@ -6,10 +6,6 @@ This page lists the parts of TypeWhisper for Linux that are visible in the UI or
 
 ## Known gaps
 
-### Interface language switching
-
-The interface-language setting is visible, but the Linux UI does not currently live-switch translations. Changing it does not yet re-render the app in another language.
-
 ### In-place self-update
 
 Downloading and applying a new build from within the app is not implemented. TypeWhisper does check GitHub Releases for a newer version — the **Check for Updates** button on the [[About]] page, plus a once-per-day startup check, surface a non-obtrusive banner when an update is available — but installing the update is still a manual download from GitHub Releases. See [[Installation]] for the download formats.
@@ -47,3 +43,4 @@ The direction for this branch is a dependable local voice-writing layer for Linu
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-19 | Removed "Interface language switching" — shipped in v0.9.0 (live-switching UI language). See [[General Settings\|General-Settings]]. |

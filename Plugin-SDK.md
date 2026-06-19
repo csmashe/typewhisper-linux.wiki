@@ -129,7 +129,7 @@ Each `PluginSettingDefinition` has a `Key`, `Label`, optional `Placeholder`/`Des
 
 ## Localization
 
-Plugins localize their own UI. `IPluginLocalization` (from `host.Localization`) loads flat key-value JSON from a **`Localization/<lang>.json`** subdirectory (`en.json`, `de.json`, `ru.json`, …):
+Plugins localize their own UI. `IPluginLocalization` (from `host.Localization`) loads flat key-value JSON from a **`Localization/<lang>.json`** subdirectory (`en.json`, `de.json`, `es.json`, `ru.json`, …):
 
 ```json
 {
@@ -140,7 +140,9 @@ Plugins localize their own UI. `IPluginLocalization` (from `host.Localization`) 
 }
 ```
 
-`GetString(key)` (and `GetString(key, args)`) returns the string for the current language, **falling back to English, then to the key itself**. The host renders your setting definitions through this layer, so the same definitions display localized labels. `Manifest.Name` / `Manifest.Description` localize the plugin's name and description in the [[Plugins]] list.
+`GetString(key)` (and `GetString(key, args)`) returns the string for the current language, **falling back to English, then to the key itself**. The host renders your setting definitions through this layer, so the same definitions display localized labels. `Manifest.Name` / `Manifest.Description` localize the plugin's name and description in the [[Plugins]] list. The `loc.L(key)` / `loc.L(key, args)` extension helpers wrap `GetString` with a null-safe fallback so plugin code can resolve strings even before a catalog is attached.
+
+Implement the optional **`IPluginLocalizationAware`** interface (a single `SetLocalization(IPluginLocalization)` method) to receive the catalog **at load time, before — and independent of — activation**. This is what lets a *disabled* plugin's settings panel render localized labels instead of raw keys like `Settings.ApiKey`; without it, localization would only be available after activation, which only happens for enabled plugins. When the user switches [[interface language|General-Settings]], the host re-resolves these definitions, so plugin settings follow the rest of the app.
 
 ## Built-in helpers
 
@@ -225,3 +227,4 @@ with a `manifest.json` beside the built DLL:
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Expanded: lifecycle, manifest, capability and optional interfaces, host services, settings UI, localization, helpers, model types, and a minimal example. |
 | 2026-06-17 | Corrected events base type name to `PluginEvent` (singular). |
+| 2026-06-19 | v0.9.0: documented `IPluginLocalizationAware` (load-time catalog injection) and the `loc.L(...)` helpers; added `es.json` to the localization example. |

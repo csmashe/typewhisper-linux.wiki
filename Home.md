@@ -23,6 +23,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 - **Personalization** via [[History]], [[Dictionary]], [[Snippets]], and [[Profiles]].
 - **Plugins** for transcription engines, LLM providers, actions, post-processing, memory, and notifications — see [[Plugins]].
 - **Automation** through a local [[HTTP API|HTTP-API]] and the [[CLI]].
+- **A localized interface** — English, German, Spanish, or Russian, switched live from [[General Settings|General-Settings]] (or Auto, to follow your system locale).
 
 ## Map of the wiki
 
@@ -45,3 +46,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Dashboard hero screenshot. |
 | 2026-06-17 | Linked the Setup Wizard page. |
+| 2026-06-19 | Added the localized-interface highlight (v0.9.0). |
