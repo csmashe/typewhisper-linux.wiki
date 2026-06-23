@@ -17,6 +17,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 ## What it does
 
 - **Global dictation** with Toggle, Push-to-talk, and Hybrid activation modes — see [[Dictation]] and [[Global Hotkeys|Global-Hotkeys]].
+- **Local transcription** on CPU or optional NVIDIA GPU — CUDA acceleration (for the bundled whisper.cpp and sherpa-onnx engines) downloads its runtime on demand rather than bundling it. See [[Transcription Engines|Transcription-Engines]] and [[GPU & CUDA|GPU-and-CUDA]].
 - **Per-app text insertion** with smart Auto, clipboard paste, and direct typing — see [[Text Insertion|Text-Insertion]].
 - **AI text cleanup & formatting** in the Wispr-Flow style, driven by your own LLM — see [[Text Cleanup & Formatting|Text-Cleanup]] and [[Prompts & AI Actions|Prompts]].
 - **File transcription** and a **recorder**, with batch queues, watch folders, and subtitle export — see [[File Transcription|File-Transcription]] and [[Recorder]].
@@ -47,3 +48,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-06-17 | Added Dashboard hero screenshot. |
 | 2026-06-17 | Linked the Setup Wizard page. |
 | 2026-06-19 | Added the localized-interface highlight (v0.9.0). |
+| 2026-06-23 | Added the local GPU-acceleration highlight (v0.10.0: on-demand CUDA for whisper.cpp and sherpa-onnx). |

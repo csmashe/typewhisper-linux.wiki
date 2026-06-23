@@ -10,12 +10,12 @@ Local engines run on your own hardware and do not require an API key.
 
 | Engine | Notes |
 | --- | --- |
-| `WhisperCpp` | Bundled whisper.cpp engine. Has a configurable `noSpeechThreshold` for filtering silent segments to reduce hallucinated phrases. |
-| `SherpaOnnx` | Local engine. |
+| `WhisperCpp` | Bundled whisper.cpp engine. Catalog includes the Large V3 models — `large-v3` (f16, ~3.1 GB) and `large-v3-q5_0` (~1.1 GB) — alongside the `large-v3-turbo` variants; the full models run the 32-layer decoder (more accurate, heavier) versus turbo's distilled 4-layer decoder, a good fit when you have GPU headroom. Has a configurable `noSpeechThreshold` for filtering silent segments to reduce hallucinated phrases. CUDA-capable. |
+| `SherpaOnnx` | Local engine. Offers the Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. |
 | `Qwen3Stt` | Local engine. |
 | `Voxtral` | Local engine. |
 
-CUDA acceleration currently applies to the bundled whisper.cpp engine; other bundled local engines stay on CPU. See [[GPU & CUDA|GPU-and-CUDA]] for setup and requirements.
+CUDA acceleration applies to the bundled whisper.cpp and sherpa-onnx engines; other bundled local engines stay on CPU. See [[GPU & CUDA|GPU-and-CUDA]] for setup and requirements.
 
 ## Cloud engines
 
@@ -49,7 +49,7 @@ Streaming is enabled per session from the dictation settings and falls back to t
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
-- [[GPU & CUDA|GPU-and-CUDA]] — CUDA acceleration for the bundled whisper.cpp engine.
+- [[GPU & CUDA|GPU-and-CUDA]] — CUDA acceleration for the bundled whisper.cpp and sherpa-onnx engines.
 - [[Plugins]] — the plugin model these engines plug into.
 
 ---
@@ -60,3 +60,4 @@ Streaming is enabled per session from the dictation settings and falls back to t
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Transcription Engines screenshot. |
+| 2026-06-23 | v0.10.0: noted the whisper.cpp Large V3 models and the sherpa-onnx Parakeet/Canary models; extended CUDA acceleration to sherpa-onnx. |

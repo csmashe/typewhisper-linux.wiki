@@ -29,15 +29,11 @@ The top of the Shortcuts panel reports what the active hotkey backend can actual
 | Capture scope | **Global (works in any focused window)** or **Focused only (TypeWhisper window)**. |
 | Press/release support | Whether the backend can deliver key-release events (needed by Push to talk and Hybrid). |
 
-### Input-group banner
+### Keyboard-access banner
 
-On Wayland, if your user is not in the `input` group, a banner explains that TypeWhisper needs read access to `/dev/input/event*` and shows a copyable command:
+On Wayland, when TypeWhisper can't yet read keyboard event nodes, a banner explains that the evdev backend needs read access to `/dev/input/event*` and offers an **Enable keyboard access** action. Approving its single admin prompt installs a keyboard-scoped `uaccess` udev rule at `/etc/udev/rules.d/61-typewhisper-input.rules` that grants your **currently active session** read access to keyboard devices immediately — no logout, no reboot. The rule is narrower and more secure than joining the `input` group: it is scoped to keyboards (not mice/touchpads) and to your session.
 
-```
-sudo usermod -aG input $USER
-```
-
-Run it, then **log out and back in** for the group change to take effect. See [[Wayland notes|Wayland-Notes]].
+On init systems without systemd-logind (Devuan, Alpine without elogind) `uaccess` has no effect, so the rule's `GROUP="input"` fallback applies and setup adds you to the `input` group instead — that grant only takes effect after you **log out and back in**, and TypeWhisper tells you when a re-login is needed. See [[Wayland notes|Wayland-Notes]].
 
 ### Capability-mismatch warning
 
@@ -78,7 +74,7 @@ bindsym --release   $mod+space exec typewhisper record stop
 On Wayland, TypeWhisper detects global hotkeys through an evdev backend that reads `/dev/input/event*` directly. Because it reads input devices directly, the configured shortcut fires regardless of which window has focus.
 
 - **Enabled by default.**
-- **Requires** the current user to be in the `input` group.
+- **Requires** read access to keyboard event nodes, granted by the keyboard-scoped `uaccess` udev rule the first-run setup installs (applied to the active session immediately — no logout — with `GROUP="input"` as the fallback on init systems without logind).
 - **Fallback chain:** if the evdev path is unavailable, it falls back to the XDG portal, then to focused-only SharpHook.
 - **Can be turned off** from Settings → Shortcuts to keep focused-only behavior.
 
@@ -89,7 +85,7 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 ## Related pages
 
 - [[Dictation]] — activation modes for the main dictation hotkey.
-- [[Wayland notes|Wayland-Notes]] — evdev backend, `input` group, and portal fallbacks.
+- [[Wayland notes|Wayland-Notes]] — evdev backend, the keyboard `uaccess` rule, and portal fallbacks.
 - [[Desktop integration|Desktop-Integration]] — autostart and tray behavior.
 - [[Prompts]] — actions surfaced through the prompt palette.
 
@@ -103,3 +99,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-06-17 | Added Shortcuts panel and auto-setup screenshots. |
 | 2026-06-17 | Added recent-transcriptions palette screenshot. |
 | 2026-06-17 | Documented the Status block (backend/display server/scope/press-release), the input-group banner and command, the capability-mismatch warning, the manual custom-shortcut flow (incl. XFCE/Cinnamon/MATE and Hyprland/Sway push-to-talk binds), and the auto-setup preview and Remove-integration action. |
+| 2026-06-23 | v0.10.0: replaced the input-group banner with the **Enable keyboard access** flow — a keyboard-scoped `uaccess` udev rule that applies to the active session immediately (no logout), with `input`-group fallback only on non-logind systems. |

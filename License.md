@@ -6,8 +6,6 @@ TypeWhisper for Linux is open source under the GPLv3. This page summarizes the l
 
 TypeWhisper for Linux is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). The full license text is in the repository's [`LICENSE`](https://github.com/csmashe/typewhisper-linux/blob/linux/LICENSE) file.
 
-If you contribute to, fork, or redistribute the project as open source in compliance with GPLv3, no separate commercial license is required.
-
 ## Attribution & copyright
 
 TypeWhisper for Linux is © 2026 Excel on the Web, and it incorporates code from the upstream TypeWhisper project (which provides the macOS and Windows versions), © 2026 TypeWhisper. Both products are licensed under GPL-3.0-or-later.
@@ -27,3 +25,4 @@ The Linux edition began as, and remains, a derivative work that incorporates ups
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Revised intro to describe the page's actual scope (GPLv3 + attribution/copyright). |
+| 2026-06-23 | Removed the commercial/dual-licensing note — the project is GPLv3 only. |

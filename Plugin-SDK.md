@@ -65,8 +65,8 @@ A plugin class implements one or more of these roles. **A single class can fill 
 
 `ITranscriptionEnginePlugin` has rich optional (default-implemented) members so simple engines stay small while advanced ones opt in:
 
-- **Model management** — `SupportsModelDownload`, `IsModelDownloaded`, `DownloadModelAsync` (with `IProgress<double>`), `LoadModelAsync`, `UnloadModelAsync`, `DeleteModelAsync`.
-- **Acceleration** — `SupportedAccelerationBackends`, `AccelerationStatus`, `ConfigureComputeBackendAsync("cpu"|"cuda")`. The host resolves `Auto` to `Cpu`/`NvidiaCuda` before calling. See [[GPU & CUDA|GPU-and-CUDA]].
+- **Model management** — `SupportsModelDownload`, `IsModelDownloaded`, `DownloadModelAsync` (with `IProgress<double>`), `LoadModelAsync` (a `LoadModelAsync(modelId, IProgress<double>, ct)` overload reports provisioning progress, which the host surfaces as a downloading state), `UnloadModelAsync`, `DeleteModelAsync`.
+- **Acceleration** — `SupportedAccelerationBackends`, `AccelerationStatus`, `ConfigureComputeBackendAsync("cpu"|"cuda")`. The host resolves `Auto` to `Cpu`/`NvidiaCuda` before calling. An engine that downloads its own GPU runtime opts in with `ProvisionsCudaRuntimeOnDemand = true`, reports readiness via `IsCudaRuntimeProvisioned`, and fetches the missing libraries in `EnsureCudaRuntimeReadyAsync(progress, ct)`; for an explicit CUDA load on such an engine the host skips its system-CUDA preflight and lets the engine provision and fall back itself. See [[GPU & CUDA|GPU-and-CUDA]].
 - **Streaming** — set `SupportsStreaming = true` and implement `StartStreamingAsync(...)` returning an `IStreamingSession`; the host feeds it PCM16 audio for real-time partials. See [[Transcription engines|Transcription-Engines]].
 - **Translation** — `SupportsTranslation`, `SupportedLanguages`.
 
@@ -228,3 +228,4 @@ with a `manifest.json` beside the built DLL:
 | 2026-06-17 | Expanded: lifecycle, manifest, capability and optional interfaces, host services, settings UI, localization, helpers, model types, and a minimal example. |
 | 2026-06-17 | Corrected events base type name to `PluginEvent` (singular). |
 | 2026-06-19 | v0.9.0: documented `IPluginLocalizationAware` (load-time catalog injection) and the `loc.L(...)` helpers; added `es.json` to the localization example. |
+| 2026-06-23 | v0.10.0: documented the on-demand CUDA provisioning members (`ProvisionsCudaRuntimeOnDemand`, `IsCudaRuntimeProvisioned`, `EnsureCudaRuntimeReadyAsync`) and the progress-reporting `LoadModelAsync` overload. |

@@ -11,7 +11,7 @@ Linux-specific checks disable unavailable controls and explain the missing tool.
 | `pactl` | Audio ducking |
 | `playerctl` | Media pause during recording |
 | `pw-play` / `paplay` / `aplay` | Sound feedback (PipeWire / PulseAudio / ALSA) |
-| CUDA 12 libraries | The GPU backend (`libcudart.so.12`, `libcublas.so.12`) |
+| NVIDIA GPU + driver | The GPU backend — the CUDA 12 runtime libraries are downloaded on demand, so no toolkit install is needed |
 
 Install the named tool through your distribution, then revisit the setting.
 
@@ -28,7 +28,7 @@ If the enable command says the extension does not exist right after install, log
 
 ## The global hotkey doesn't fire on Wayland
 
-The evdev backend that makes the hotkey fire regardless of focus needs your user to be in the `input` group. Also confirm the backend is enabled in Settings → Shortcuts (it can be toggled off, which falls back to focused-only behavior). See [[Global hotkeys|Global-Hotkeys]] and [[Wayland notes|Wayland-Notes]].
+The evdev backend that makes the hotkey fire regardless of focus needs read access to keyboard event nodes. Use the **Enable keyboard access** action in Settings → Shortcuts (or the first-run setup) to install the keyboard `uaccess` udev rule — it applies to your active session immediately, no logout. On init systems without systemd-logind the rule falls back to `input`-group membership, which needs a re-login. Also confirm the backend is enabled in Settings → Shortcuts (it can be toggled off, which falls back to focused-only behavior). See [[Global hotkeys|Global-Hotkeys]] and [[Wayland notes|Wayland-Notes]].
 
 ## App-name / active-window matching isn't working
 
@@ -51,7 +51,7 @@ See [[Wayland notes|Wayland-Notes]].
 
 ## CUDA isn't loading
 
-The GPU backend needs CUDA 12 runtime/toolkit libraries providing `libcudart.so.12` and `libcublas.so.12`, plus an NVIDIA GPU and driver. CUDA currently applies only to the bundled whisper.cpp engine. See [[GPU & CUDA|GPU-and-CUDA]].
+The GPU backend needs an NVIDIA GPU and driver. The CUDA 12 runtime libraries (`libcudart.so.12`, `libcublas.so.12`, …) are downloaded on demand: when a GPU is present but the runtime isn't cached, use the **Download CUDA runtime** button on the Dictation page, then restart TypeWhisper. If the libraries already exist on disk but aren't visible, use **Fix CUDA path** instead. CUDA applies to the bundled whisper.cpp and sherpa-onnx engines. See [[GPU & CUDA|GPU-and-CUDA]].
 
 ## Short or quiet clips are being dropped
 
@@ -81,3 +81,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Corrected the Sound feedback tool to pw-play / paplay / aplay (not canberra-gtk-play). |
+| 2026-06-23 | v0.10.0: updated the hotkey FAQ for the keyboard `uaccess` rule and the CUDA FAQ for on-demand runtime download (Download CUDA runtime) plus sherpa-onnx support. |

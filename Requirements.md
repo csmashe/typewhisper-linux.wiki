@@ -30,9 +30,9 @@ Each helper enables a specific feature. When one is missing, the Linux UI disabl
 
 For GPU-accelerated transcription on compatible NVIDIA systems:
 
-- An NVIDIA GPU and driver.
-- CUDA 12 runtime/toolkit libraries providing `libcudart.so.12` and `libcublas.so.12`.
-- CUDA currently applies to the bundled whisper.cpp engine; other bundled local engines stay on CPU.
+- An NVIDIA GPU and driver — the only hard requirement.
+- The CUDA 12 runtime libraries (`libcudart.so.12`, `libcublas.so.12`, cuDNN, …) are **downloaded on demand** the first time you select NVIDIA CUDA and cached under `~/.local/share/TypeWhisper/Runtimes/` — only the libraries you are missing are fetched, and nothing GPU-related ships in the packages. You do not need to install a CUDA toolkit yourself.
+- CUDA applies to the bundled whisper.cpp and sherpa-onnx (Parakeet, Canary) engines; other bundled local engines stay on CPU.
 
 See [[GPU & CUDA|GPU-and-CUDA]] for details.
 
@@ -49,3 +49,4 @@ See [[GPU & CUDA|GPU-and-CUDA]] for details.
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Corrected sound-feedback helper to `pw-play` / `paplay` / `aplay`. |
+| 2026-06-23 | v0.10.0: CUDA runtime libraries are now downloaded on demand (GPU + driver is the only hard requirement); CUDA extended to the sherpa-onnx engine. |

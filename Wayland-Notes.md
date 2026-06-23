@@ -7,7 +7,7 @@ Wayland locks down the synthetic input and window introspection that desktop dic
 On Wayland the global dictation shortcut uses an **evdev backend** that reads `/dev/input/event*` directly, so the configured shortcut fires regardless of which window has focus.
 
 - It is **enabled by default**.
-- It **requires your user to be in the `input` group**.
+- It **needs read access to keyboard event nodes**. The first-run setup's **Enable keyboard access** action installs a keyboard-scoped `uaccess` udev rule (`/etc/udev/rules.d/61-typewhisper-input.rules`) that grants your active session that access immediately — one admin prompt, no logout or reboot. The rule is narrower than the `input` group (keyboards only, session-scoped). On init systems without systemd-logind, it falls back to adding you to the `input` group, which needs a re-login.
 - If the evdev path is unavailable, TypeWhisper falls back to the XDG portal, then to focused-only SharpHook.
 - You can turn it off in Settings → Shortcuts to keep focused-only behavior.
 
@@ -94,3 +94,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | Date | Change |
 | --- | --- |
 | 2026-06-17 | Initial version. |
+| 2026-06-23 | v0.10.0: global-hotkey keyboard access is now granted by a keyboard-scoped `uaccess` udev rule (immediate, no logout) instead of `input`-group membership. |

@@ -32,7 +32,7 @@ Step 4 is the heart of the wizard on Linux. It runs a set of setup tasks that ea
 
 **Required tasks gate the Finish button** — you cannot finish until they report ready, though you can **Skip** to bypass the gate and finish anyway. Tasks that do not apply to your session are skipped automatically.
 
-If the global-hotkey task adds you to the `input` group, the wizard shows a **re-login notice**: group membership only takes effect after you log out and back in, so the hotkey won't fire globally until then. See [[Wayland notes|Wayland-Notes]].
+The global-hotkey task installs the keyboard `uaccess` udev rule, which grants your active session keyboard access immediately — no logout needed. On init systems without systemd-logind it falls back to adding you to the `input` group instead; in that case the wizard shows a **re-login notice**, because group membership only takes effect after you log out and back in. See [[Wayland notes|Wayland-Notes]].
 
 ## Reopening the wizard
 
@@ -55,3 +55,4 @@ The wizard appears on first launch and marks onboarding complete once you finish
 | 2026-06-17 | Added Setup Wizard screenshot. |
 | 2026-06-17 | Added wizard plugins (step 2) and setup-checklist (step 4) screenshots. |
 | 2026-06-17 | Documented the step 1 Writing-focus vocabulary picker, the step 5 mic test and paste smoke test, the optional CUDA check, and the input-group re-login notice. |
+| 2026-06-23 | v0.10.0: the global-hotkey task now installs the keyboard `uaccess` rule (immediate, no logout); the re-login notice applies only to the non-logind `input`-group fallback. |

@@ -70,7 +70,7 @@ To remove that user-level install:
 Regardless of which package format you choose, two pieces still need per-distro setup steps:
 
 - The **Wayland typing backend** — `ydotool` on GNOME/KDE Wayland, `wtype` on wlroots compositors.
-- **Wayland global hotkeys** — `input`-group membership for the evdev backend.
+- **Wayland global hotkeys** — the keyboard `uaccess` udev rule for the evdev backend (one admin prompt, no logout; installed by the **Enable keyboard access** action).
 
 On first launch, the **[[Setup Wizard|Setup-Wizard]]** opens automatically and can run those per-session setup steps for you.
 
@@ -87,3 +87,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-17 | Added application-icon image. |
 | 2026-06-17 | Linked the Setup Wizard page. |
 | 2026-06-17 | Corrected sound-feedback helpers to `pw-play` / `paplay` / `aplay`. |
+| 2026-06-23 | v0.10.0: Wayland global hotkeys now use the keyboard `uaccess` udev rule instead of `input`-group membership. |
