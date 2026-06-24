@@ -51,7 +51,9 @@ See [[Wayland notes|Wayland-Notes]].
 
 ## CUDA isn't loading
 
-The GPU backend needs an NVIDIA GPU and driver. The CUDA 12 runtime libraries (`libcudart.so.12`, `libcublas.so.12`, …) are downloaded on demand: when a GPU is present but the runtime isn't cached, use the **Download CUDA runtime** button on the Dictation page, then restart TypeWhisper. If the libraries already exist on disk but aren't visible, use **Fix CUDA path** instead. CUDA applies to the bundled whisper.cpp and sherpa-onnx engines. See [[GPU & CUDA|GPU-and-CUDA]].
+The GPU backend needs an NVIDIA GPU and driver. The CUDA 12 runtime libraries (`libcudart.so.12`, `libcublas.so.12`, …) are downloaded on demand: when a GPU is present but the runtime isn't cached, use the **Download CUDA runtime** button on the Dictation page, then restart TypeWhisper. The download is resumable, so an interrupted fetch picks up where it left off. If the libraries already exist on disk but aren't visible, use **Fix CUDA path** instead. CUDA applies to the bundled whisper.cpp and sherpa-onnx engines. See [[GPU & CUDA|GPU-and-CUDA]].
+
+If CUDA was working and then stopped — the runtime fell back to CPU even though the libraries are cached — the cached runtime may be corrupt. A cached library is never re-verified once present, so use the **Clear GPU runtime** button on the Dictation page to delete it, then restart TypeWhisper to re-download a fresh copy. See [[GPU & CUDA|GPU-and-CUDA]].
 
 ## Short or quiet clips are being dropped
 
@@ -82,3 +84,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Corrected the Sound feedback tool to pw-play / paplay / aplay (not canberra-gtk-play). |
 | 2026-06-23 | v0.10.0: updated the hotkey FAQ for the keyboard `uaccess` rule and the CUDA FAQ for on-demand runtime download (Download CUDA runtime) plus sherpa-onnx support. |
+| 2026-06-24 | v0.11.0: added corrupt-cache recovery (Clear GPU runtime) to the CUDA FAQ and noted that runtime downloads are resumable. |

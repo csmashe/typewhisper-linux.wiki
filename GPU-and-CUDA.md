@@ -24,15 +24,21 @@ The [[Dictation]] section has an acceleration selector with three choices:
 
 ### Restart to switch
 
-The process is pinned to the first backend it loads. Switching between CPU and CUDA therefore takes effect only after an app restart: when the active backend differs from your selection, the status text reads **"Restart TypeWhisper to apply."**
+The process pins the native runtime it first loads. TypeWhisper distinguishes that pinned runtime from the compute backend actually in use, so the status text reads **"Restart TypeWhisper to apply"** only when a switch genuinely needs a fresh process — for example a CPU-only process moving to CUDA, or recovering from a failed native-library load. Toggling compute on a process that is already CUDA-capable (such as falling back to CPU after a GPU-context error) no longer asks for a restart it doesn't need.
 
 ### Download CUDA runtime
 
 When an NVIDIA GPU is present but the CUDA runtime isn't cached yet, the Dictation page shows a **Download CUDA runtime** button. Clicking it fetches only the libraries TypeWhisper is missing — with a download-progress indicator — into `~/.local/share/TypeWhisper/Runtimes/`, then asks you to restart TypeWhisper to load CUDA. The download only starts on a host that actually has an NVIDIA GPU, so a GPU-less machine never pulls the large runtime.
 
+These downloads are **resumable**: an interrupted fetch streams into a `.partial` staging file and picks up where it left off on the next attempt rather than starting over, and a stalled or half-open connection aborts within seconds instead of hanging. When two TypeWhisper processes share the cache, a cross-process lock keeps their downloads from colliding.
+
 ### Fix CUDA path
 
 When the CUDA 12 libraries already exist on disk (for example a system toolkit) but aren't visible to the running process, TypeWhisper shows a **Fix CUDA path** button instead. Clicking it preloads `libcudart.so.12` and `libcublas.so.12` into the process so the engine can find them without `LD_LIBRARY_PATH`. Restart TypeWhisper afterward to load CUDA.
+
+### Clear GPU runtime
+
+Once a runtime is cached, the Dictation page shows a **Clear GPU runtime** button (in place of **Download CUDA runtime**). A cached library is never re-verified or re-fetched once present, so if a cached runtime becomes corrupt the engine silently falls back to CPU with no automatic repair. Clearing the runtime deletes the cached libraries — both the engine's own GPU build and the shared CUDA math-library cache — so the next launch re-provisions them from scratch. A restart is required for the fresh download to take effect, because libraries already loaded this session are held until the process exits; after a successful clear, TypeWhisper waits until the next launch before offering the download again.
 
 ## Scope
 
@@ -53,3 +59,4 @@ CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canar
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added acceleration selector, restart-to-switch behavior, Fix CUDA path button, and clarified only two libs are required. |
 | 2026-06-23 | v0.10.0: CUDA runtime is now fetched on demand (no longer bundled) and cached under `Runtimes/`; added the Download CUDA runtime action; extended CUDA to the sherpa-onnx engine (Parakeet, Canary). |
+| 2026-06-24 | v0.11.0: added the **Clear GPU runtime** action for corrupt-cache recovery; runtime downloads are now resumable and watchdog-guarded; refined the restart-to-switch wording now that the pinned runtime is tracked separately from the compute backend. |

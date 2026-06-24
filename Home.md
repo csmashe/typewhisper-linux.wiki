@@ -49,3 +49,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-06-17 | Linked the Setup Wizard page. |
 | 2026-06-19 | Added the localized-interface highlight (v0.9.0). |
 | 2026-06-23 | Added the local GPU-acceleration highlight (v0.10.0: on-demand CUDA for whisper.cpp and sherpa-onnx). |
+| 2026-06-24 | v0.11.0: hardened the on-demand GPU runtime — corrupt-cache recovery (Clear GPU runtime), resumable downloads, and smarter CPU/GPU restart prompts. |

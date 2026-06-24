@@ -20,7 +20,7 @@ Everything below is relative to that base path unless otherwise noted.
 | `Plugins/` | Installed and bundled plugins. See [[Plugins]]. |
 | `Audio/` | Session audio captures (WAV). |
 | `Models/` | Downloaded local transcription models. Excluded from settings backup (re-downloadable). |
-| `Runtimes/` | NVIDIA CUDA runtime libraries fetched on demand the first time you use CUDA. Absent until then; re-downloadable, so safe to exclude from backups. See [[GPU & CUDA|GPU-and-CUDA]]. |
+| `Runtimes/` | NVIDIA CUDA runtime libraries fetched on demand the first time you use CUDA. Absent until then; re-downloadable, so safe to exclude from backups. The **Clear GPU runtime** action on the Dictation page deletes this cache to recover from a corrupt runtime. See [[GPU & CUDA|GPU-and-CUDA]]. |
 | `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. |
 
 Plugins are loaded from the user plugin directory at `~/.local/share/TypeWhisper/Plugins/` on typical Linux setups. Plugins that own user-editable collections (for example Webhook and Script) keep their entries under `PluginData/<plugin-id>/` so those entries survive plugin reinstalls.
@@ -56,3 +56,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added `Models/` row (backup-excluded); refined control-socket `/tmp` fallback to `/tmp/typewhisper-$UID`. |
 | 2026-06-23 | v0.10.0: added the on-demand `Runtimes/` CUDA cache and the `61-typewhisper-input.rules` keyboard `uaccess` udev rule. |
+| 2026-06-24 | v0.11.0: noted that the `Runtimes/` CUDA cache can be cleared in-app via Clear GPU runtime. |
