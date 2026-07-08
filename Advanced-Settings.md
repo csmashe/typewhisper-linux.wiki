@@ -1,6 +1,6 @@
 # Advanced Settings
 
-The Advanced page covers history retention, whether runs are saved, model memory behavior, long-term memory, and spoken feedback.
+The Advanced page covers history retention, whether runs are saved, LLM prompt provenance capture, model memory behavior, long-term memory, and spoken feedback.
 
 ![The Advanced page: Memory (Enable memory), Recording (Auto-unload model, Spoken feedback + provider + voice), and the start of the Data section](images/advanced-settings.png)
 
@@ -26,6 +26,20 @@ The first four options are Duration retention; the last two switch the retention
 Use the **Save to history** toggle to skip storing runs you do not want kept. With this off, transcriptions are still inserted into the active app as usual — they are simply not stored in history.
 
 See [[History]] for searching and managing stored transcriptions.
+
+### Capture LLM prompt provenance
+
+The **Capture LLM prompt provenance** toggle records, for each entry, the exact
+prompt, provider, injected memory context, and response sent to the LLM, so you
+can review it later in the [[History]] **Inspect** panel. It is **off by default**
+because capturing full prompts and injected context is more sensitive than storing
+the plain transcript, and it **requires history saving** (the provenance is
+attached to the stored entry). With it off, nothing extra is recorded and the
+Inspect panel tells you the capture is off.
+
+> **Privacy:** when capture is on, the stored history entry contains the full
+> prompt text and any injected memory context — including anything sent to a cloud
+> LLM provider. Treat that history like any other record of sensitive text.
 
 ## Model auto-unload
 
@@ -59,7 +73,7 @@ _The **Spoken feedback** toggle, provider (Linux system voice), and voice select
 
 ## Related pages
 
-- [[History]] — searching and managing stored transcriptions.
+- [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
 - [[Memory]] — how long-term memory extraction and recall work.
 
 ---
@@ -71,3 +85,4 @@ _The **Spoken feedback** toggle, provider (Linux system voice), and voice select
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Advanced settings screenshots. |
 | 2026-06-17 | Corrected auto-unload to a fixed dropdown and history retention to its real Duration options; added memory privacy caveat, spoken-feedback prerequisite, and save-to-history insertion note. |
+| 2026-07-08 | v0.12.0: documented the opt-in Capture LLM prompt provenance setting (feeds the History Inspect panel, requires history saving) and its privacy caveat. |

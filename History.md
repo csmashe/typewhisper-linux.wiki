@@ -16,6 +16,40 @@ You can export the entries currently shown to **CSV**, **Markdown**, **JSON**, o
 
 > **Note:** History can contain personal or sensitive transcribed text. Treat it like any other record of what you have dictated, and use the retention controls below if you do not want transcriptions stored indefinitely.
 
+## Inspect panel — what was sent to the LLM
+
+Each history entry has an **Inspect / view source** panel that shows exactly what
+TypeWhisper produced and what it sent to any LLM for that entry. It has two parts:
+
+- **Raw → final diff** — a word-level comparison of the raw transcript against the
+  final inserted text, so you can see precisely what cleanup, translation, or a
+  prompt action changed.
+- **One card per LLM call** — for every LLM call behind the entry (a prompt
+  action, cleanup, translation, or memory extraction), a card showing the stage,
+  the provider and model, a **local-vs-cloud** badge (whether the text stayed on
+  this machine or went to a cloud provider), the exact **system** and **user**
+  prompts, any **injected memory context**, and the model's **response**.
+
+This makes it auditable what left your machine for each dictation, rather than
+having to trust that cleanup "just ran locally."
+
+> **Opt-in.** Capturing the full prompt and injected memory context is more
+> sensitive than storing the plain transcript, so it is **off by default**. Turn
+> on **Capture LLM prompt provenance** on the [[Advanced settings|Advanced-Settings]]
+> page to record it for new dictations. While it is off, the Inspect panel says so
+> (and points you to Advanced) instead of looking as if no LLM was used. It also
+> requires history saving to be on, since it attaches to the stored entry.
+
+## Spoken commands in history
+
+[[Spoken commands|Prompts]] (keyphrase mode) are recorded here like dictations,
+tagged with a violet **"Command"** badge in the entry header so they're
+recognizable at a glance. The entry preview shows the result; the raw → final diff
+reads **source text → result** (the selected text for an edit, the command itself
+for a create), and the command's LLM request/response appears in the Inspect panel
+when provenance capture is on. Only commands that actually landed are stored —
+cancelled or failed commands are not.
+
 ## Retention
 
 History retention is configured on the Advanced page, with modes `Duration` (default 90 days), `Forever`, or `Until app closes`, plus a `Save to history` toggle for runs you do not want stored. See [[Advanced settings|Advanced-Settings]] for the full set of retention controls.
@@ -32,8 +66,9 @@ _Once a correction is learned, it appears in the [[Dictionary]] with a `Correcti
 
 ## Related pages
 
-- [[Advanced settings|Advanced-Settings]] — history retention modes and the save-to-history toggle.
+- [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
 - [[Dictionary]] — where auto-learned corrections land and how dictionary entries are tracked.
+- [[Prompts & AI Actions|Prompts]] — spoken commands, which are recorded here with a Command badge.
 
 ---
 
@@ -46,3 +81,4 @@ _Once a correction is learned, it appears in the [[Dictionary]] with a `Correcti
 | 2026-06-17 | Documented the Auto-learn approved history corrections requirement. |
 | 2026-06-17 | Fixed the learned-correction source (`CorrectionSuggestion`, not `Correction`); added the App filter, search scope, export formats, Play/session-WAV caveat, and the inline correction-review UI shown when auto-learn is off. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
+| 2026-07-08 | v0.12.0: documented the Inspect / view-source panel (raw→final diff, per-call provenance with local-vs-cloud badge and response) and its opt-in capture setting, plus spoken commands appearing here with a Command badge. |

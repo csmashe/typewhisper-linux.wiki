@@ -20,6 +20,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 - **Local transcription** on CPU or optional NVIDIA GPU — CUDA acceleration (for the bundled whisper.cpp and sherpa-onnx engines) downloads its runtime on demand rather than bundling it. See [[Transcription Engines|Transcription-Engines]] and [[GPU & CUDA|GPU-and-CUDA]].
 - **Per-app text insertion** with smart Auto, clipboard paste, and direct typing — see [[Text Insertion|Text-Insertion]].
 - **AI text cleanup & formatting** in the Wispr-Flow style, driven by your own LLM — see [[Text Cleanup & Formatting|Text-Cleanup]] and [[Prompts & AI Actions|Prompts]].
+- **Voice-native editing** — start a dictation with a keyphrase and the rest becomes a command that edits your highlighted text or writes new text at the cursor. Ships disabled; see [[Prompts & AI Actions|Prompts]].
 - **File transcription** and a **recorder**, with batch queues, watch folders, and subtitle export — see [[File Transcription|File-Transcription]] and [[Recorder]].
 - **Personalization** via [[History]], [[Dictionary]], [[Snippets]], and [[Profiles]].
 - **Plugins** for transcription engines, LLM providers, actions, post-processing, memory, and notifications — see [[Plugins]].
@@ -50,3 +51,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-06-19 | Added the localized-interface highlight (v0.9.0). |
 | 2026-06-23 | Added the local GPU-acceleration highlight (v0.10.0: on-demand CUDA for whisper.cpp and sherpa-onnx). |
 | 2026-06-24 | v0.11.0: hardened the on-demand GPU runtime — corrupt-cache recovery (Clear GPU runtime), resumable downloads, and smarter CPU/GPU restart prompts. |
+| 2026-07-08 | v0.12.0: added spoken command mode (voice-native editing via a keyphrase) and the History Inspect panel (opt-in LLM prompt/response transparency). |

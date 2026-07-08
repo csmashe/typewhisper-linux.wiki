@@ -58,6 +58,51 @@ An optional prompt palette hotkey lets you trigger prompt actions on demand. Ass
 
 ![The prompt palette: a search box holding the selected text, and the available prompt actions (Clean up email, Clean up text, Auto Clean Up Text) ready to run](images/prompt-palette.png)
 
+## Spoken commands
+
+Spoken command mode lets you **steer TypeWhisper by voice** instead of only
+dictating text into apps. When it is on, every dictation is checked for a spoken
+**keyphrase** at the start (default **"TypeWhisper"**). If the keyphrase is
+present, the rest of what you said is treated as a *command* rather than text to
+type: TypeWhisper decides whether you meant to **edit** your current selection or
+**create** new text, then transforms the highlighted text or writes fresh text at
+the cursor — streaming the result into the overlay.
+
+Spoken commands ship **disabled**. Enable and configure them under **Settings →
+Prompts**:
+
+| Control | Effect |
+| --- | --- |
+| **Enable spoken commands** | Turns the keyphrase check on. Off by default. |
+| **Keyphrase** | The word that marks a dictation as a command (default `TypeWhisper`). Matching is fuzzy and speech-to-text tolerant, so a slight mishearing still works — but it tightens as more words fold in, so ordinary dictation isn't swallowed as a command. |
+| **Command model** | The LLM used to interpret and run commands. Leave on **Use default provider** to follow your default [[LLM providers|LLM-Providers]], or point commands at a specific provider/model. |
+
+### Edit vs create
+
+A lightweight classifier decides intent from your phrasing and routes the command
+accordingly:
+
+- **Edit / transform** — operates on your **highlighted selection** (for example
+  "TypeWhisper, make this more formal"). If a saved prompt action fits the
+  request, that action is used. If nothing is highlighted, the command tells you
+  so rather than acting on stale clipboard contents.
+- **Create** — generates **new text at the cursor** (for example "TypeWhisper,
+  write a thank-you note"). A create command never triggers a copy, so it is safe
+  to run in a terminal.
+
+Plugin-backed prompt actions are excluded from spoken-command matching, because
+their output is routed to a plugin rather than to the cursor.
+
+> **Terminals:** an edit command copies your selection with `Ctrl+Shift+C` in
+> terminal apps (plain `Ctrl+C` there is SIGINT, which would interrupt whatever is
+> running). TUI editors such as **Neovim** keep the visual selection internal, so
+> no OS-level copy can read it — an edit command in that case reports that it
+> couldn't read the selection instead of guessing.
+
+Spoken commands are recorded in [[History]] like dictations, tagged with a
+**"Command"** badge, and their LLM request/response is visible in the History
+**Inspect** panel when provenance capture is enabled.
+
 ## Relationship to the cleanup pipeline
 
 Prompt actions are the LLM half of the dictation cleanup workflow. The deterministic cleanup levels and per-profile formatting choices live in the cleanup pipeline; the Medium and High cleanup levels route through your configured LLM provider — the same providers prompt actions use. The flagship setup binds the seeded **Auto Clean Up Text** prompt action to a profile so dictation flows straight through cleanup before insertion. For the formatting and cleanup specifics, see [[Text cleanup|Text-Cleanup]].
@@ -73,6 +118,7 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 - [[Global hotkeys|Global-Hotkeys]] — assign the optional prompt palette hotkey.
 - [[Text cleanup|Text-Cleanup]] — the cleanup and formatting pipeline that prompt actions drive.
 - [[Profiles]] — bind a prompt action as a per-context override.
+- [[History]] — where spoken commands are recorded, and the Inspect panel that shows what was sent to the LLM.
 
 ---
 
@@ -84,3 +130,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | 2026-06-17 | Added Prompts list and editor screenshots. |
 | 2026-06-17 | Added prompt-palette screenshot. |
 | 2026-06-17 | Documented the seeded preset actions and disabled Auto Clean Up Text, noted the screenshot shows renamed prompts, and added per-action provider/model override, hotkey, and manual-only options. |
+| 2026-07-08 | v0.12.0: documented spoken command mode — the keyphrase, edit-vs-create routing, the command-model picker, terminal/Neovim behavior, and history recording. |
