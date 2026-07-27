@@ -65,6 +65,18 @@ To remove that user-level install:
 ./scripts/uninstall-linux-app.sh
 ```
 
+### Uninstalling keeps your data
+
+By default, uninstall removes only the app payload and **preserves your data** — `Audio/`, `Data/`, `PluginData/`, `Plugins/`, and your settings all survive. This means an in-place reinstall or update does not cost you your recordings, history, plugin API keys, or user-installed plugins.
+
+To delete that data as well, pass `--purge` (or `--all`):
+
+```bash
+./scripts/uninstall-linux-app.sh --purge
+```
+
+The tarball installer behaves the same way — `./install.sh --uninstall` keeps your data, and `./install.sh --uninstall --purge` removes it too. See [[Data and file paths|Data-and-File-Paths]] for exactly what lives where.
+
 ## After installing
 
 Regardless of which package format you choose, two pieces still need per-distro setup steps:
@@ -88,3 +100,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-17 | Linked the Setup Wizard page. |
 | 2026-06-17 | Corrected sound-feedback helpers to `pw-play` / `paplay` / `aplay`. |
 | 2026-06-23 | v0.10.0: Wayland global hotkeys now use the keyboard `uaccess` udev rule instead of `input`-group membership. |
+| 2026-07-27 | v0.12.1: documented that uninstall and in-place reinstall preserve user data by default, with `--purge` to remove it. |

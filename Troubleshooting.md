@@ -30,6 +30,21 @@ If the enable command says the extension does not exist right after install, log
 
 The evdev backend that makes the hotkey fire regardless of focus needs read access to keyboard event nodes. Use the **Enable keyboard access** action in Settings → Shortcuts (or the first-run setup) to install the keyboard `uaccess` udev rule — it applies to your active session immediately, no logout. On init systems without systemd-logind the rule falls back to `input`-group membership, which needs a re-login. Also confirm the backend is enabled in Settings → Shortcuts (it can be toggled off, which falls back to focused-only behavior). See [[Global hotkeys|Global-Hotkeys]] and [[Wayland notes|Wayland-Notes]].
 
+## Correction learning isn't learning anything
+
+**Learn corrections from other apps** ([[Dictation]]) reads the focused field over AT-SPI, so it only works where the app publishes an accessibility tree.
+
+1. **Confirm the setting is on.** It ships **off by default**.
+2. **Enable the accessibility bridge.** Chromium/Electron apps (VS Code, browsers) and Qt apps only build an accessibility tree when the session flag `org.a11y.Status.IsEnabled` is on, and most desktops — GNOME included — leave it off. When the flag reads as off, an **Enable accessibility bridge** button appears on the Dictation page.
+3. **Restart the target app** after enabling the bridge. Chromium/Electron apps read that flag only at launch; Qt apps pick it up immediately.
+4. **Check the app can expose text at all.** Terminals, TUIs, and anything without an AT-SPI text interface are skipped silently — there is nothing to observe. This is expected and is deliberately kept out of the Error Log.
+
+Learning is also intentionally conservative and will decline to learn from a password field (or any field whose role it can't determine), from an edit that changes your meaning rather than fixing a word, and from an edit that adds a line break.
+
+## Dictation stops working while the screen is locked
+
+This is deliberate. While your login session is locked or inactive, TypeWhisper closes its keyboard readers, refuses to start a dictation (including through the [[HTTP API|HTTP-API]] and [[CLI]]), aborts any recording already in flight, and suppresses text insertion. Everything resumes when you unlock. See [[Global hotkeys|Global-Hotkeys]].
+
 ## App-name / active-window matching isn't working
 
 Profile matching by process name needs a window provider for your session:
@@ -85,3 +100,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | 2026-06-17 | Corrected the Sound feedback tool to pw-play / paplay / aplay (not canberra-gtk-play). |
 | 2026-06-23 | v0.10.0: updated the hotkey FAQ for the keyboard `uaccess` rule and the CUDA FAQ for on-demand runtime download (Download CUDA runtime) plus sherpa-onnx support. |
 | 2026-06-24 | v0.11.0: added corrupt-cache recovery (Clear GPU runtime) to the CUDA FAQ and noted that runtime downloads are resumable. |
+| 2026-07-27 | v0.13.0: added FAQ entries for correction learning not learning (accessibility bridge, app coverage, the learning guards) and for dictation being stood down while the session is locked. |

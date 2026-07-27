@@ -28,6 +28,24 @@ The Light pass (`CleanupService.CleanLight`) is the local, no-LLM stage that Lig
 - Spoken numbers and bulleted / numbered list formatting when clearly signalled.
 - Basic sentence casing and whitespace tidy-up.
 
+## Spoken-number normalization
+
+Separately from the cleanup levels above, a deterministic post-processing step converts spoken numbers into digits before text is inserted or exported:
+
+| Spoken | Result |
+| --- | --- |
+| "twenty three" | `23` |
+| "dreiundzwanzig" | `23` |
+| "veintitrés" | `23` |
+
+It is controlled by **Normalize spoken numbers to digits** in **Settings → [[Dictation]]** and is **on by default**. Parsers ship for **English, German, and Spanish** only; other transcription languages pass through unchanged.
+
+The parser is deliberately conservative — it won't rewrite text that is already adjacent to digits, and it leaves bare scale words alone — so ordinary prose isn't mangled. Because it runs as its own stable-ordered pipeline step, it applies at every cleanup level, including `None`, and to file-transcription and recorder output as well as dictation.
+
+## Translation
+
+When a profile sets a translation target (see [[Profiles]]), the translation step must succeed for the dictation to complete. If the translation fails, **the dictation is aborted** and nothing is inserted — the untranslated source text is never emitted as a silent fallback. This mirrors how the LLM cleanup step is guarded.
+
 ## Profile style presets
 
 Style presets bundle a cleanup level plus formatting flags per profile, so each [[Profiles]] context can dictate-and-format differently. Each preset resolves to a cleanup level plus a **smart formatting** flag (enables the spoken-punctuation / spoken-number / list formatting in the Light pass), a **developer formatting** flag, and a **terminal-safe** flag:
@@ -116,3 +134,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | 2026-06-17 | Added cleanup, style-preset, and system-prompt screenshots. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Added style-preset resolution table and smart-formatting flag, documented the built-in Medium/High prompts and Light-first/fallback behavior, attributed deterministic formatting to the Light pass, and expanded developer-safe formatting (casing, emails, code tokens, symbol map). |
+| 2026-07-27 | v0.12.1: documented the deterministic spoken-number normalization step (en/de/es, on by default) and that a failed translation aborts the dictation instead of emitting the source text. |

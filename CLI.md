@@ -30,6 +30,8 @@ The API client talks to the local API, so make sure the API is enabled on the [[
 
 Install the client from the General settings page. The installer writes a launcher shell script to `~/.local/bin/typewhisper` (the directory on your `PATH`); that script execs the actual binary payload, which lives under `~/.local/share/TypeWhisper/Cli/`.
 
+> **Note:** the released packages do not currently bundle the CLI binary. In those builds the General settings panel reports "CLI binary not found in this build" and the **Install** button is hidden rather than shown greyed out — there is nothing to install. To use the CLI today, [build from source](https://github.com/csmashe/typewhisper-linux#build-from-source); the panel's **Refresh** button picks the binary up once it's present. Shipping the CLI in every release format is tracked separately.
+
 When the app is running it publishes its port and bearer token to `~/.config/typewhisper/api-discovery.json`, and the client auto-discovers both from there. You therefore usually do not need to pass `--port` or `--token` while the app is running. See [[HTTP API|HTTP-API]].
 
 ### Commands
@@ -89,3 +91,4 @@ typewhisper transcribe - < audio.wav
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added app control commands, --api-token alias, auto-discovery, transcribe limits, and launcher/binary path clarification. |
+| 2026-07-27 | v0.13.0: noted that released packages don't bundle the CLI binary, so the Install button is hidden in those builds. |

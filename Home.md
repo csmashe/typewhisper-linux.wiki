@@ -23,6 +23,7 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 - **Voice-native editing** — start a dictation with a keyphrase and the rest becomes a command that edits your highlighted text or writes new text at the cursor. Ships disabled; see [[Prompts & AI Actions|Prompts]].
 - **File transcription** and a **recorder**, with batch queues, watch folders, and subtitle export — see [[File Transcription|File-Transcription]] and [[Recorder]].
 - **Personalization** via [[History]], [[Dictionary]], [[Snippets]], and [[Profiles]].
+- **Learns from your corrections** — type over a dictated word in the target app to fix it and TypeWhisper silently learns the correction, then applies it to future dictations. Off by default; see [[Dictation]].
 - **Plugins** for transcription engines, LLM providers, actions, post-processing, memory, and notifications — see [[Plugins]].
 - **Automation** through a local [[HTTP API|HTTP-API]] and the [[CLI]].
 - **A localized interface** — English, German, Spanish, or Russian, switched live from [[General Settings|General-Settings]] (or Auto, to follow your system locale).
@@ -52,3 +53,5 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-06-23 | Added the local GPU-acceleration highlight (v0.10.0: on-demand CUDA for whisper.cpp and sherpa-onnx). |
 | 2026-06-24 | v0.11.0: hardened the on-demand GPU runtime — corrupt-cache recovery (Clear GPU runtime), resumable downloads, and smarter CPU/GPU restart prompts. |
 | 2026-07-08 | v0.12.0: added spoken command mode (voice-native editing via a keyphrase) and the History Inspect panel (opt-in LLM prompt/response transparency). |
+| 2026-07-27 | v0.12.1: documented spoken-number normalization, the **Automatic (follow system default)** microphone, and data-preserving uninstall (`--purge` to opt out). |
+| 2026-07-27 | v0.13.0: added the correction-learning highlight, plus session-lock, paste-ordering, restore-validation, and atomic-write behavior across the platform pages. |

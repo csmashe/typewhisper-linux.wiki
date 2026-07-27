@@ -23,6 +23,9 @@ Each helper enables a specific feature. When one is missing, the Linux UI disabl
 | `wtype` | Wayland keyboard input on wlroots compositors (Hyprland, Sway) |
 | `ydotool` | Wayland keyboard input on GNOME / KDE Wayland (where `wtype` is unavailable) |
 | `xdotool` | Keyboard input fallback on X11 and XWayland apps |
+| `busctl` (systemd) | Toggling the session accessibility bridge for correction learning |
+
+> **Accessibility note:** browser URL detection and **Learn corrections from other apps** both read text over AT-SPI, which needs the `at-spi2-core` bus (present by default on GNOME, KDE, and most desktops). Chromium/Electron and Qt apps additionally only expose an accessibility tree when the session flag `org.a11y.Status.IsEnabled` is on — the [[Dictation]] page offers a one-click **Enable accessibility bridge** button for that.
 
 > **`ydotool` note:** `ydotool` requires its daemon to be running and the current user to be in the `input` group. The **Text insertion** settings panel offers a one-click setup flow for the `ydotool` daemon and `input`-group membership when needed. See [[Wayland notes|Wayland-Notes]] and [[Text insertion|Text-Insertion]].
 
@@ -50,3 +53,4 @@ See [[GPU & CUDA|GPU-and-CUDA]] for details.
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Corrected sound-feedback helper to `pw-play` / `paplay` / `aplay`. |
 | 2026-06-23 | v0.10.0: CUDA runtime libraries are now downloaded on demand (GPU + driver is the only hard requirement); CUDA extended to the sherpa-onnx engine. |
+| 2026-07-27 | v0.13.0: added the AT-SPI / accessibility-bridge note and `busctl` for correction learning. |

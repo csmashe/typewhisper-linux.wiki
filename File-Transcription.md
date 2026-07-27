@@ -26,8 +26,10 @@ Watch folders transcribe new audio automatically as files arrive. Each watch fol
 | Output folder | Optional separate folder for the exported transcripts. Defaults to "Same as watch folder". |
 | Engine / model override | Optionally transcribe this folder with a different engine and model than dictation. |
 | Language override | Optionally force a language for files in this folder instead of auto-detection. |
-| Auto-start on launch | Begin watching this folder automatically when the app starts. |
-| Delete source after export | Optionally remove the original audio file once its transcription has been exported. |
+| Auto-start on launch | Begin watching this folder automatically when the app starts. Starting is deferred and guarded, so a stale or unreachable watch path can't hold up app startup; if it can't start, the page reports why. |
+| Delete source after export | Optionally remove the original audio file once its transcription has been exported. The source is deleted only **after** the export has committed, so a failed write can't lose the original. |
+
+Exported transcripts are written to collision-safe paths and committed atomically, so re-processing a file or two files completing at once can't clobber an existing transcript.
 
 ![A watch folder with its export format, optional output folder, language override, and the auto-start and delete-source-after-export toggles](images/file-transcription-watch.png)
 
@@ -55,3 +57,4 @@ When the active engine returns segment timing, you can export subtitles to SRT a
 | 2026-06-17 | Added import and watch-folder screenshots. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Corrected the ffmpeg requirement (required for all imports); added supported formats, per-file/per-watch engine-model overrides, watch-folder output folder, and processing history. |
+| 2026-07-27 | v0.13.0: noted deferred/guarded watch-folder auto-start, atomic collision-safe transcript export, and delete-after-commit ordering for source files. |

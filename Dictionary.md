@@ -29,6 +29,14 @@ Each entry supports the following:
 
 Entries sourced from `CorrectionSuggestion` and `AutoLearned` come from edits you make in [[History]]. **They are only saved here automatically when _Auto-learn approved history corrections_ is enabled on the [[Dictation]] settings page** — that toggle is **off by default**, so without it your history edits are reviewed inline in [[History]] rather than saved here automatically.
 
+## Corrections learned from other apps
+
+There is a second, separate way entries land here automatically: **Learn corrections from other apps**, also on the [[Dictation]] settings page and also **off by default**. With it on, typing over a dictated word in the app you dictated into is enough — TypeWhisper observes the edit through AT-SPI and saves the correction here silently, without a review step.
+
+Each learned batch raises a brief toast showing what was learned, with an **Undo** action that removes that batch from the dictionary again. Anything learned this way is an ordinary correction entry, so you can also star, disable, edit, or delete it here at any time.
+
+Learning is deliberately conservative: password fields are excluded (failing closed when the field's role can't be determined), change-of-intent rewrites are rejected, and edits that would introduce a line break are never learned. See [[Dictation]] for the full behavior and for the accessibility-bridge setup that Chromium/Electron and Qt apps need.
+
 ![A learned dictionary entry — "app → application" — a `Correction`-type entry with a `CorrectionSuggestion` source, showing its priority, times-applied counter, star, and enable toggle](images/dictionary-entry.png)
 
 ## Importing and exporting entries
@@ -48,6 +56,7 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 ## Related pages
 
 - [[History]] — where correction suggestions are generated and auto-learned into the dictionary.
+- [[Dictation]] — the **Learn corrections from other apps** setting that feeds this page automatically.
 - [[Snippets]] — reusable text expansions that complement dictionary terms.
 
 ---
@@ -60,3 +69,4 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 | 2026-06-17 | Added Dictionary and term-packs screenshots. |
 | 2026-06-17 | Added correction entry-detail screenshot; documented the auto-learn requirement. |
 | 2026-06-17 | Fixed the entry source label (`CorrectionSuggestion`, not `Correction`); added the correction-vs-term distinction, CSV import/export, per-entry case-sensitive and enable toggle, the active-terms boosting status, and the 0–999 priority / sort order. |
+| 2026-07-27 | v0.13.0: documented corrections learned automatically from edits made in other apps, and the Undo action on the learned-correction toast. |

@@ -46,6 +46,8 @@ Plugins that own user-editable collections — **Webhook** and **Script** — ex
 
 Keeping the collections here means their entries survive plugin reinstalls, and the host can edit them through the settings UI without round-tripping a plugin process.
 
+Plugin settings and stored secrets (API keys) are written atomically, and a save that fails now reports "Settings could not be saved" rather than appearing to succeed. A settings file that can't be read is left intact instead of being overwritten with an empty store on the next save, so a transient read error can't silently discard your API keys.
+
 ## Known plugin gaps
 
 - Marketplace/store browsing is intentionally not active in the Linux UI right now.
@@ -70,3 +72,4 @@ Keeping the collections here means their entries survive plugin reinstalls, and 
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Plugins page screenshot. |
 | 2026-06-17 | Added TTS provider category row; noted manifest category values vs. host UI groupings. |
+| 2026-07-27 | v0.13.0: noted atomic plugin settings/secret persistence, the save-failure message, and that a failed load no longer wipes the store. |

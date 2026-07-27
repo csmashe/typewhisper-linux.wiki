@@ -25,6 +25,20 @@ Everything below is relative to that base path unless otherwise noted.
 
 Plugins are loaded from the user plugin directory at `~/.local/share/TypeWhisper/Plugins/` on typical Linux setups. Plugins that own user-editable collections (for example Webhook and Script) keep their entries under `PluginData/<plugin-id>/` so those entries survive plugin reinstalls.
 
+## Directory permissions
+
+The base path and `Audio/` are forced to mode `0700` (owner-only) at startup. `Directory.CreateDirectory` honors your umask, so a `0002` umask would otherwise leave the tree group-writable — and since write access to a *parent* is what governs renaming its children, that would let a peer account swap out a child directory. `Audio/` is clamped separately so recordings stay owner-only even if the base path is loosened later.
+
+If either directory still grants group or other access after that tightening, **TypeWhisper refuses to start**, naming the path and the `chmod` that fixes it. The check reads the mode back rather than keying off whether `chmod` threw, because FAT and some CIFS mounts accept a `chmod` and silently ignore it.
+
+## How data is written
+
+Every user-data store — settings, dictionary, history, profiles, prompt actions, snippets, plugin settings and secrets, and File Memory — is written **atomically, with rollback on failure**, so a crash or a full disk part-way through a save cannot leave a truncated file behind.
+
+A load that fails or is canceled is also never treated as "the store is empty": an unreadable file is left intact rather than being overwritten with empty contents on the next save.
+
+Recorder captures and watch-folder exports are written to collision-safe paths and committed atomically; a watch-folder source file is deleted only after its export has committed.
+
 ## Other files outside the base path
 
 A few integration files live under your XDG config and runtime directories rather than the app data directory:
@@ -57,3 +71,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | 2026-06-17 | Added `Models/` row (backup-excluded); refined control-socket `/tmp` fallback to `/tmp/typewhisper-$UID`. |
 | 2026-06-23 | v0.10.0: added the on-demand `Runtimes/` CUDA cache and the `61-typewhisper-input.rules` keyboard `uaccess` udev rule. |
 | 2026-06-24 | v0.11.0: noted that the `Runtimes/` CUDA cache can be cleared in-app via Clear GPU runtime. |
+| 2026-07-27 | v0.13.0: documented the enforced `0700` directory permissions (startup fails closed) and atomic, rollback-on-failure writes across every user-data store. |
