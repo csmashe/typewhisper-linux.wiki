@@ -51,6 +51,14 @@ If the active backend can only deliver key presses (no releases) while your acti
 
 The Shortcuts settings panel includes per-desktop shortcut writers with a one-click auto-setup flow. This registers your configured TypeWhisper hotkey with the active desktop environment so you do not have to hand-edit config files. A preview shows exactly which lines will be added — **your existing shortcuts are preserved** — and a **Remove integration** button undoes the binding. Auto-setup is offered only when a writer matches your detected desktop.
 
+The binding it writes matches your **activation mode**, not just your key. Toggle mode gets a single bind; Push to talk and Hybrid need press *and* release binds, which not every desktop can express — where a writer cannot, the panel says so ("*can't install a native shortcut for Push to talk mode*") and points you at Toggle mode or TypeWhisper's own hotkey instead of installing a bind that behaves differently from what you configured. `Meta` is also written as `Meta`: the GNOME, Hyprland, and Sway writers used to convert it to `Alt`, so a `Meta`-based shortcut ended up bound to a different chord.
+
+#### When the integration goes stale
+
+Change your hotkey or activation mode after installing a desktop shortcut and the old bind is still the one the desktop knows about — and, being a desktop-level bind, it can stay authoritative over TypeWhisper's own. Since v0.13.1 the panel detects this and shows **⚠ Desktop dictation integration is out of date** together with a **Refresh desktop integration** action that rewrites the bind to match your current settings. If your new mode is one the writer cannot express, it says that instead, so you can switch modes or remove the integration.
+
+Where the writer applies the binding immediately — GNOME, Hyprland, and Sway — the handover completes there and then. KDE's writer needs a session restart before the binding is live, and any writer can report a deferred result. In that case the panel says so: TypeWhisper keeps managing dictation until the new bind loads, and restarting only the app before the desktop has reloaded can briefly leave you with either no working shortcut or two handlers for it.
+
 ### Bind a custom shortcut manually
 
 For desktops without auto-setup (or if you prefer), bind any key combination to the copyable command:
@@ -92,6 +100,14 @@ Because the evdev backend reads keyboard devices directly, it is explicitly stoo
 
 On hosts without logind, there is no lock signal to act on and the previous always-active behavior applies.
 
+### Giving the access back
+
+Since v0.13.1 the grant is reversible from inside the app. When you turn **Read keyboard events globally on Wayland** off, the setup panel reports *"Focused-only shortcut active — raw keyboard reads are turned off in Shortcuts."* — and if the udev rule or the `input`-group membership TypeWhisper added is still in place, it says so and offers a **Revoke keyboard access** action instead of quietly leaving the privilege behind.
+
+Revoking removes the TypeWhisper-owned udev rule and the `input`-group membership that TypeWhisper's own grant record accounts for. The rule takes effect immediately; group removal only leaves your current session after you log out and back in (or reboot), which the panel tells you. Membership you added yourself — or that an older TypeWhisper granted before it kept a record — cannot be attributed and so is left in place; remove it manually with `sudo gpasswd -d "$USER" input` if you want it gone. Revocation works from X11 too — the rule and the group grant are session-independent, so you can undo them wherever you are sitting.
+
+Opting out is treated as a valid, finished configuration: setup no longer nags you for privileged keyboard access or blocks Finish because you chose focused-only shortcuts.
+
 _The **Read keyboard events globally on Wayland** toggle is shown in the Shortcuts panel screenshot at the top of this page._
 
 For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Notes]].
@@ -115,3 +131,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-06-17 | Documented the Status block (backend/display server/scope/press-release), the input-group banner and command, the capability-mismatch warning, the manual custom-shortcut flow (incl. XFCE/Cinnamon/MATE and Hyprland/Sway push-to-talk binds), and the auto-setup preview and Remove-integration action. |
 | 2026-06-23 | v0.10.0: replaced the input-group banner with the **Enable keyboard access** flow — a keyboard-scoped `uaccess` udev rule that applies to the active session immediately (no logout), with `input`-group fallback only on non-logind systems. |
 | 2026-07-27 | v0.13.0: documented lock/inactive-session behavior (readers closed, dictation rejected, recording aborted), that the `input`-group fallback now requires proven seat-manager absence, and that setup refuses to overwrite a udev rule it does not own. |
+| 2026-09-07 | v0.13.1: documented the **Revoke keyboard access** action (and the limits of what it can attribute), the focused-only opt-out state, mode-aware auto-setup binds (and `Meta` no longer becoming `Alt`), and the stale-integration warning with its **Refresh desktop integration** action. |

@@ -29,7 +29,8 @@ The host loads plugin metadata from a **`manifest.json`** in the plugin's direct
   "version": "1.2.0",
   "author": "TypeWhisper",
   "description": "OpenAI transcription, ChatGPT/OpenAI prompt processing, and text-to-speech.",
-  "category": "transcription",
+  "networkAccess": "network",
+  "categories": ["transcription", "llm", "tts"],
   "assemblyName": "TypeWhisper.Plugin.OpenAi.dll",
   "pluginClass": "TypeWhisper.Plugin.OpenAi.OpenAiPlugin"
 }
@@ -44,9 +45,11 @@ The host loads plugin metadata from a **`manifest.json`** in the plugin's direct
 | `pluginClass` | ✔ | Fully-qualified class implementing `ITypeWhisperPlugin`. |
 | `author` | — | Author name. |
 | `description` | — | Short description. |
-| `category` | — | UI grouping: `transcription`, `llm`, `memory`, `action`, `utility`, … |
-| `isLocal` | — | `true` for on-device plugins, `false` for cloud. |
+| `categories` | ✔ (bundled) | Array of capability categories: `transcription`, `llm`, `tts`, `postProcessing`, `action`, `memory`, `integration`, `utility`. Used for host grouping and routing. The older singular `category` string is still read and mapped. `unknown` is a host-side fallback for external plugins and must not be declared by a bundled manifest. |
+| `networkAccess` | ✔ (bundled) | `local`, `network`, `mixed`, or `userControlled` — where the plugin can send data. Drives the badge on the [[Plugins]] page. Replaces the legacy boolean `isLocal`, which is still accepted from external manifests. |
 | `minHostVersion` | — | Minimum host version, or omit for any. |
+
+Since v0.13.1 the manifest is **authoritative** for both category and locality: the host no longer infers them from the plugin's implementation, so what a plugin declares is what users see. Bundled manifests must declare `categories` and `networkAccess`. `minHostVersion` accepts SemVer and now **fails closed** — a value the host cannot parse blocks loading instead of being treated as "compatible with anything".
 
 ## Capability interfaces (roles)
 
@@ -87,7 +90,19 @@ A plugin class implements one or more of these roles. **A single class can fill 
 | `NotifyCapabilitiesChanged()` | Tell the host to rebuild capability indices and refresh the UI (e.g. after fetching new models). |
 | `SetStreamingDisplayActive(bool)` | Suppress the host overlay while the plugin renders its own streaming UI. |
 
-> **Use `StoreSecretAsync` for API keys, not `SetSetting`** — secrets go to the platform secret store, settings to plain JSON.
+> **Use `StoreSecretAsync` for API keys, not `SetSetting`** — secrets go to the platform secret store, settings to plain JSON. The `secret:` key namespace is reserved: the generic setting accessors reject it, so a secret can only be written through the secret API. A value that cannot be authenticated is returned as `null`, never as raw ciphertext.
+
+### Event bus guarantees
+
+Since v0.13.1 `IPluginEventBus` delivery is specified rather than best-effort. Per subscription, events are delivered **in order** and **non-reentrantly** — a handler is never re-entered while it is still running — and pending **non-terminal coalescible** events use latest-wins replacement, so a burst of superseded updates collapses instead of queuing. The previous contract documented ordering it did not actually provide.
+
+Note the limit of coalescing: non-coalescible events and terminal frames are always retained, so a subscriber that is slow enough can still accumulate a backlog. Keep handlers cheap and hand long work to a background task.
+
+### Assets, downloads, and the CUDA cache
+
+- `PluginAssetDirectory` is honoured for **shared CUDA libraries** too. They used to be written to the default root regardless of the asset location you were given, so a user who moved large assets to another drive still had them land on the system disk.
+- Downloads **fail closed**. A download that cannot be verified is rejected rather than published, and a non-resumable transfer can no longer publish a silently truncated file as if it were complete.
+- **Effective selection identifiers** — the engine and LLM-provider ids the host persists — must match `[A-Za-z0-9._-]+`. Characters that would break the host's stored identifier are rejected at the boundary instead of corrupting saved settings. This applies to the selection id only; provider **model** ids are embedded as `plugin:<selection-id>:<model-id>` and are not subject to that grammar.
 
 ## Optional capability interfaces
 
@@ -229,3 +244,4 @@ with a `manifest.json` beside the built DLL:
 | 2026-06-17 | Corrected events base type name to `PluginEvent` (singular). |
 | 2026-06-19 | v0.9.0: documented `IPluginLocalizationAware` (load-time catalog injection) and the `loc.L(...)` helpers; added `es.json` to the localization example. |
 | 2026-06-23 | v0.10.0: documented the on-demand CUDA provisioning members (`ProvisionsCudaRuntimeOnDemand`, `IsCudaRuntimeProvisioned`, `EnsureCudaRuntimeReadyAsync`) and the progress-reporting `LoadModelAsync` overload. |
+| 2026-09-07 | v0.13.1: documented the full `categories` value set and `networkAccess`, both authoritative and required for bundled plugins, and `minHostVersion` failing closed; added per-subscription event-bus ordering/non-reentrancy and coalescing (with its limits), the reserved `secret:` namespace, asset-root-aware CUDA libraries, fail-closed downloads, and the selection-identifier grammar. |

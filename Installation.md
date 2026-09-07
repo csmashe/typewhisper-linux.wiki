@@ -11,13 +11,19 @@ Tagged releases on [GitHub Releases](https://github.com/csmashe/typewhisper-linu
 | Format | Filename | Where it installs | Install command / notes |
 | --- | --- | --- | --- |
 | AppImage | `TypeWhisper-<version>-x86_64.AppImage` | Anywhere — run the file directly | Portable, no install step. `chmod +x` and double-click or run from a terminal. |
-| Debian / Ubuntu `.deb` | `typewhisper_<version>_amd64.deb` | `/opt/typewhisper` with a `/usr/bin/typewhisper` wrapper | `sudo apt install ./typewhisper_<version>_amd64.deb`. Recommends `libpulse0`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
-| Fedora / RHEL `.rpm` | `typewhisper-<version>-1.x86_64.rpm` | `/opt/typewhisper` with a `/usr/bin/typewhisper` wrapper | `sudo dnf install ./typewhisper-<version>-1.x86_64.rpm`. Recommends `pulseaudio-libs`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
+| Debian / Ubuntu `.deb` | `typewhisper_<version>_amd64.deb` | `/opt/typewhisper` with `/usr/bin/typewhisper` and `/usr/bin/typewhisper-cli` wrappers | `sudo apt install ./typewhisper_<version>_amd64.deb`. Recommends `libpulse0`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
+| Fedora / RHEL `.rpm` | `typewhisper-<version>-1.x86_64.rpm` | `/opt/typewhisper` with `/usr/bin/typewhisper` and `/usr/bin/typewhisper-cli` wrappers | `sudo dnf install ./typewhisper-<version>-1.x86_64.rpm`. Recommends `pulseaudio-libs`, `pulseaudio-utils`, `playerctl`, `xdotool`. |
 | Tarball | `typewhisper-linux-x64-<version>.tar.gz` | User-local: `~/.local/share/TypeWhisper` + `~/.local/bin/typewhisper` symlink | No root required. Extract, then `./install.sh` (or `./install.sh --uninstall` to remove). |
 
 ### What each bundle includes
 
 Every release format bundles the self-contained .NET runtime and the Linux plugins, so you do not need .NET installed to run TypeWhisper. The **.NET 10 SDK is only needed if you are building from source.**
+
+Since v0.13.1 every format also bundles the **`typewhisper-cli`** API client. The `.deb` and `.rpm` put it on your `PATH`; in the AppImage and tarball it sits inside the app payload at `<install root>/Cli/typewhisper-cli`, and General settings can install a per-user launcher. See [[CLI]].
+
+Bundling the CLI would have added 70 MB of duplicated .NET runtime; trimming brings it to 17 MB. Measured across the v0.13.1 beta builds, that took the installed footprint from about 342 MB to 286 MB and the `.rpm` from 102 MB to 83 MB — a before/after within this release's own packaging work, not a comparison against v0.13.0, which bundled no CLI at all.
+
+The `.deb` and `.rpm` now **declare** ALSA and JACK (`libasound2`, and `libjack-jackd2-0 | libjack0 | pipewire-jack` — the RPM matches by soname, so `pipewire-jack` or `jack-audio-connection-kit` both satisfy it). The bundled PortAudio links against both; a normal desktop already has them through PipeWire, but a minimal install did not, and the app aborted at startup instead of reporting the problem. Audio enumeration and playback now degrade with an explanation if the libraries really are missing.
 
 Optional desktop helpers (`pactl`, `playerctl`, `wtype` / `ydotool` / `xdotool`, `wl-copy` / `xclip`, `pw-play` / `paplay` / `aplay`, `espeak-ng`) are not bundled — install them through your distribution. See [[Requirements]] for what each helper enables.
 
@@ -101,3 +107,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-17 | Corrected sound-feedback helpers to `pw-play` / `paplay` / `aplay`. |
 | 2026-06-23 | v0.10.0: Wayland global hotkeys now use the keyboard `uaccess` udev rule instead of `input`-group membership. |
 | 2026-07-27 | v0.12.1: documented that uninstall and in-place reinstall preserve user data by default, with `--purge` to remove it. |
+| 2026-09-07 | v0.13.1: `typewhisper-cli` now ships in every format (on `PATH` for `.deb`/`.rpm`); documented the ALSA/JACK package dependencies and the smaller installed footprint. |

@@ -12,9 +12,9 @@ If no microphone is available when you press Record, the page reports "No microp
 
 ## Transcript sidecar files
 
-Whenever transcription returns text, the Recorder writes a transcript sidecar `.txt` file alongside the captured WAV, so the recording and its text live together. If no model is loaded (or transcription fails), the recording is still saved and the status reads "Saved (no model loaded)" — only the WAV is kept in that case.
+Whenever transcription returns text, the Recorder writes a transcript sidecar `.txt` file alongside the captured WAV, so the recording and its text live together. If no model is loaded the recording is still saved and the status reads "Saved (no model loaded)" — only the WAV is kept in that case. Since v0.13.1 the other two outcomes are distinguished as well: "Saved, but no transcript was produced." when the engine returned nothing, and "Saved, but transcription failed: …" with the reason when it errored.
 
-Captures are written to collision-safe paths and committed atomically, so two recordings finishing close together can't overwrite each other. If a save does fail, the status says so — "Could not save recording", or "Saved, but transcript could not be written" when only the sidecar failed — instead of reporting success.
+Captures are written to collision-safe paths in an owner-only directory and committed atomically, so two recordings finishing close together can't overwrite each other and no other account on the machine can read them. If a save does fail, the status says so — "Could not save recording", or "Saved, but transcript could not be written" when only the sidecar failed — instead of reporting success.
 
 ## Saved recordings
 
@@ -42,3 +42,4 @@ Unlike dictation captures (`dictation-*.wav`), which are deleted automatically o
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Corrected sidecar (always written) and audio-cleanup (recordings persist) claims; moved media-pause note to Dictation; documented saved-recordings list, timer/level meter, and no-mic / no-model behaviors. |
 | 2026-07-27 | v0.13.0: noted collision-safe atomic capture writes and the new save-failure statuses. |
+| 2026-09-07 | v0.13.1: separated the "no transcript" and "transcription failed" statuses and noted the owner-only recordings directory. |

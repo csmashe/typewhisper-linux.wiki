@@ -19,9 +19,11 @@ TypeWhisper selects a typing/paste backend per session:
 
 | Session | Backend tried first | Notes |
 | --- | --- | --- |
-| wlroots (Hyprland, Sway) | `wtype` | Native virtual-keyboard protocol. |
-| GNOME / KDE Wayland | `ydotool` | These compositors omit the wtype virtual-keyboard protocol; `wtype` and `xdotool` are later fallbacks. |
-| X11 / XWayland | `xdotool` | Used for X11 apps. |
+| wlroots (Hyprland, Sway) | `wtype` | Native virtual-keyboard protocol. `ydotool` is the fallback. |
+| GNOME / KDE Wayland | `ydotool` | These compositors omit the wtype virtual-keyboard protocol, so `wtype` is the fallback. |
+| X11 session | `xdotool` | The only backend on X11. |
+
+> **`xdotool` is no longer part of the Wayland *typing* chain** — not even for XWayland apps. It drives XTEST, which reaches XWayland surfaces only, and nothing in the app can tell whether the focused surface is XWayland or native. Because `xdotool` exits `0` either way, keeping it in the chain meant TypeWhisper could report a successful insertion while the target received nothing. It was removed from the Wayland typing chain in v0.13.1. XWayland apps are covered by `wtype` / `ydotool` like any other window, since those inject at the compositor. This applies to typing and paste only — `xdotool` is still available as the last-resort *active-window* provider (see below).
 
 `ydotool` requires its daemon to be running and your user to be in the `input` group. The [[Text insertion|Text-Insertion]] panel surfaces the current backend chain and offers a one-click setup flow for the `ydotool` daemon and `input`-group membership when needed.
 
@@ -31,11 +33,13 @@ Profile matching by process name (for example `firefox`, `code`, `soffice.bin`) 
 
 | Session | Window provider |
 | --- | --- |
-| X11 / XWayland | `xdotool` |
 | Hyprland | `hyprctl` |
 | Sway | `swaymsg` |
 | KDE Plasma | `kdotool` |
 | GNOME Wayland | Window Calls extension |
+| X11 session | `xdotool` |
+
+`xdotool` is tried last on any session where it is installed, including Wayland. There it can only see XWayland windows, so on a native-Wayland surface it is a fallback rather than a real answer. It stays in the chain because a missing answer is worse than a partial one — but note that the detected process feeds more than [[Profiles]] matching: it also decides whether the target is treated as a terminal, how multi-line text is delivered, and whether paste goes out as `Ctrl+V` or `Ctrl+Shift+V`. On GNOME Wayland, installing the Window Calls extension is what actually fixes this.
 
 On GNOME Wayland there is no built-in way for an unprivileged app to ask "what's the active window." Install the user-level **Window Calls** GNOME Shell extension from <https://extensions.gnome.org/extension/4974/window-calls/> (the [[Profiles]] section has an **Install Window Calls extension** button that opens this page when the extension is missing), then restart TypeWhisper — no logout required.
 
@@ -95,3 +99,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-23 | v0.10.0: global-hotkey keyboard access is now granted by a keyboard-scoped `uaccess` udev rule (immediate, no logout) instead of `input`-group membership. |
+| 2026-09-07 | v0.13.1: `xdotool` is no longer part of the Wayland typing chain (XTEST reaches only XWayland and can report false success), and the X11-only rows are labelled as such. |

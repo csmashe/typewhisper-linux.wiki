@@ -19,11 +19,23 @@ A backup is a **ZIP archive** containing a `typewhisper-backup.json` manifest pl
 - `settings.json`, `settings.json.bak`, and `linux-preferences.json`
 - The `Data/` and `PluginData/` directories
 
-**Excluded:** the `Models`, `Audio`, and `Logs` directories, plugin binaries, and any executable file (`.dll`, `.so` including versioned sonames, `.dylib`, `.exe`).
+**Excluded:** the `Models`, `Audio`, and `Logs` directories, plugin binaries, any executable file (`.dll`, `.so` including versioned sonames, `.dylib`, `.exe`), and — since v0.13.1 — the secret-protection key file and the quarantine file holding retired secrets.
 
 Restore writes the root files and the `Data/` and `PluginData/` directories back. It **does not touch the `Plugins/` directory** — restore has no write path there at all, so a restore can never replace your installed plugins.
 
-> **Note:** after a restore, some restored settings may require an app restart to take effect.
+### Your secrets and the key
+
+Your API keys and plugin secrets travel in the backup **encrypted**, exactly as they sit in `settings.json`. The key that decrypts them — `secret-protection.key`, a random per-user file — is deliberately **never** included, so an archive on its own is not enough to read them.
+
+The practical consequence: restoring a backup onto a machine with a different key gives you back everything except the ability to decrypt those secrets, and you will be asked to re-enter the affected provider and plugin credentials. Copy `secret-protection.key` across yourself (over a channel you trust) if you want them to come with you.
+
+A backup is also **refused outright** while any known secret cannot be decrypted, rather than writing an archive with values you would not be able to recover: *"The backup cannot be created because N protected secret(s) could not be decrypted."* Re-enter those secrets and try again.
+
+### Restore applies on the next start
+
+Since v0.13.1 a restore is **staged, not applied live**. Once the archive validates, its contents are written to a pending directory and the About page reports *"Backup validated and staged from N file(s). Quit and reopen TypeWhisper to apply it."* The next launch applies the staged content before anything reads it.
+
+This closes a real hole: applying a restore to a running app left caches in memory that had been loaded from the old files, and the next save could write those stale values straight back over what you had just restored. Staging also means a restore that is interrupted leaves your existing data untouched.
 
 ## Restore validation
 
@@ -34,6 +46,8 @@ A restore is all-or-nothing. Every entry in the archive is validated **before an
 - Any entry falls outside the allowlist that backup actually exports (`settings.json`, `settings.json.bak`, `linux-preferences.json`, `Data/`, `PluginData/`).
 - Any entry uses an unsafe path (directory traversal and similar).
 - Any entry outside the exported roots is an executable.
+
+Two further limits — total expanded size and entry count — are enforced **while the archive is being written into the staging area**, counting the bytes actually decompressed rather than the sizes the archive declares. Exceeding either aborts with *"This backup expands to far more data than a settings backup ever contains and may have been tampered with."* Because that happens during staging, your live settings are still untouched; only the discarded staging copy was written.
 
 Executables are never materialized. This matters because a plugin runtime installer trusts a file that is already on disk without re-verifying its checksum, so a crafted native library placed by a restore would run at the next launch. Executables found under the exported roots are skipped so that older archives still restore; anywhere else they are rejected.
 
@@ -58,3 +72,4 @@ For the full list of paths — settings, database, logs, plugins, audio, and plu
 | 2026-06-17 | Added Settings Backup screenshot. |
 | 2026-06-17 | Documented backup contents (included/excluded), the ZIP/manifest format, the Plugins restore asymmetry, the restart caveat, and that the buttons live on the About page. |
 | 2026-07-27 | v0.13.0: restore no longer writes to `Plugins/` (correcting the documented asymmetry) and now validates every entry up front — added the Restore validation section and the executable exclusion. |
+| 2026-09-07 | v0.13.1: documented that secrets travel encrypted while the key file never does (and what that means for restoring onto another machine), that export is refused while a secret cannot be decrypted, the expansion/entry-count guards enforced during staging, and the new staged restore that applies at the next start. |

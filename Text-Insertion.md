@@ -27,7 +27,14 @@ Clipboard paste on Wayland is asynchronous — the target reads the selection wh
 
 When AT-SPI isn't running, steps 2 and 3 fall back to the previous floor delay. No extra delay is introduced by this ordering — the floor simply moves ahead of Enter.
 
-Multi-line text going into a **terminal** is routed through clipboard paste rather than direct typing, so embedded newlines can't be delivered as a series of Enter keystrokes that execute each line.
+Multi-line text going into a **terminal** is routed through clipboard paste rather than direct typing, so embedded newlines can't be delivered as a series of Enter keystrokes that execute each line. When the paste keystroke can't be sent, TypeWhisper says so — *"Copied to clipboard. Paste into the terminal with Ctrl+Shift+V."* — instead of leaving you to guess whether anything happened.
+
+Two v0.13.1 corrections to this path:
+
+- **Confirmation is specific to the paste.** Any text change in the same app used to count as proof the paste landed; an unrelated change (a chat message arriving, a timestamp updating) could confirm a paste that never happened.
+- **Non-text clipboard contents are disclosed, not silently mangled.** If your clipboard held an image or another rich format, TypeWhisper cannot put it back as text, so it now tells you the clipboard could not be preserved rather than quietly restoring a lossy text copy.
+
+Clipboard and injector helper processes also run under timeouts, so a wedged `wl-copy` or `ydotool` cannot hang insertion indefinitely.
 
 _The per-app strategy editor (process name → Auto / Clipboard Paste / Direct Typing / Copy Only) lives in the **App insertion strategies** row on the [[Dictation]] settings page._
 
@@ -55,9 +62,10 @@ Text insertion relies on session-appropriate desktop tools:
 | --- | --- |
 | Clipboard (X11) | `xclip` |
 | Clipboard (Wayland) | `wl-copy` / `wl-paste` |
-| Typing / paste backend | `wtype`, `ydotool`, `xdotool` |
+| Typing / paste backend (Wayland) | `wtype`, `ydotool` |
+| Typing / paste backend (X11) | `xdotool` |
 
-The right typing backend is selected per session. See [[Wayland notes|Wayland-Notes]] for which backend is tried first on wlroots compositors versus GNOME / KDE Wayland, and for the `ydotool` daemon and `input`-group requirements.
+The right typing backend is selected per session. Since v0.13.1 `xdotool` is **not** used for typing or paste in a Wayland session at all, including for XWayland apps: it drives XTEST, which cannot reach native Wayland surfaces, yet exits `0` either way — so keeping it in the chain meant an insertion could be reported as successful when nothing arrived. (It is still used as a last-resort active-window provider on Wayland, where it can only see XWayland windows. A wrong answer there is not harmless: the detected process also drives profile matching, whether the target is treated as a terminal, how multi-line text is delivered, and whether paste is sent as `Ctrl+V` or `Ctrl+Shift+V`.) See [[Wayland notes|Wayland-Notes]] for which backend is tried first on wlroots compositors versus GNOME / KDE Wayland, and for the `ydotool` daemon and `input`-group requirements.
 
 ## Related pages
 
@@ -74,3 +82,4 @@ The right typing backend is selected per session. See [[Wayland notes|Wayland-No
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Text insertion screenshot. |
 | 2026-07-27 | v0.13.0: documented the clipboard-paste ordering (read-back before Ctrl+V, auto-enter gated on delivery, confirmed clipboard restore), terminal multi-line routing, and the fail-closed `ydotool` privileged setup. |
+| 2026-09-07 | v0.13.1: `xdotool` dropped from the Wayland typing chain (still a last-resort active-window provider), paste confirmation narrowed to the actual paste, non-text clipboard contents disclosed instead of lossily restored, helper subprocesses time-bounded, and the terminal Ctrl+Shift+V fallback message documented. |

@@ -22,12 +22,16 @@ Everything below is relative to that base path unless otherwise noted.
 | `Models/` | Downloaded local transcription models. Excluded from settings backup (re-downloadable). |
 | `Runtimes/` | NVIDIA CUDA runtime libraries fetched on demand the first time you use CUDA. Absent until then; re-downloadable, so safe to exclude from backups. The **Clear GPU runtime** action on the Dictation page deletes this cache to recover from a corrupt runtime. See [[GPU & CUDA|GPU-and-CUDA]]. |
 | `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. |
+| `Cli/typewhisper-cli` | The API client, when you install the per-user copy from General settings. The launcher that execs it goes to `~/.local/bin/typewhisper-cli`. See [[CLI]]. |
+| `secret-protection.key` | The random 32-byte key that encrypts your plugin secrets, API keys, and the local API bearer token. Mode `0600`, created atomically on first use. An existing key is never replaced — an invalid or unreadable one is reported, not overwritten — but if the file is **missing** a fresh key is generated, and it cannot decrypt anything protected by the lost key. Back it up if you care about your stored credentials. **Not included in settings backups** — see [[Backup & restore|Backup-and-Restore]]. |
 
 Plugins are loaded from the user plugin directory at `~/.local/share/TypeWhisper/Plugins/` on typical Linux setups. Plugins that own user-editable collections (for example Webhook and Script) keep their entries under `PluginData/<plugin-id>/` so those entries survive plugin reinstalls.
 
 ## Directory permissions
 
 The base path and `Audio/` are forced to mode `0700` (owner-only) at startup. `Directory.CreateDirectory` honors your umask, so a `0002` umask would otherwise leave the tree group-writable — and since write access to a *parent* is what governs renaming its children, that would let a peer account swap out a child directory. `Audio/` is clamped separately so recordings stay owner-only even if the base path is loosened later.
+
+The recordings directory used by the [[Recorder]] is created owner-only for the same reason, and generated speech (TTS) files are written `0600` rather than inheriting your umask.
 
 If either directory still grants group or other access after that tightening, **TypeWhisper refuses to start**, naming the path and the `chmod` that fixes it. The check reads the mode back rather than keying off whether `chmod` threw, because FAT and some CIFS mounts accept a `chmod` and silently ignore it.
 
@@ -46,7 +50,9 @@ A few integration files live under your XDG config and runtime directories rathe
 | Path | Purpose |
 | --- | --- |
 | `~/.config/autostart/typewhisper.desktop` | XDG autostart entry that launches TypeWhisper on login. |
-| Control socket under `$XDG_RUNTIME_DIR` | Unix socket used for single-instance enforcement. When `XDG_RUNTIME_DIR` is unavailable, TypeWhisper falls back to a `0700` per-UID directory at `/tmp/typewhisper-$UID`. A second launch hands its CLI command off to the already-running instance over this socket instead of starting a new window. |
+| Control socket at `$XDG_RUNTIME_DIR/typewhisper/control.sock` | Unix socket used for single-instance enforcement. A second launch hands its CLI command off to the already-running instance over this socket instead of starting a new window. **Changed in v0.13.1:** when `XDG_RUNTIME_DIR` is unavailable or unusable, the fallback is now `Runtime/` under the base path — it used to be `/tmp/typewhisper-$UID`. Update anything that hard-codes the old path. |
+| `api.sock` (same directory as the control socket, same fallback) | Present while the local API is enabled. Mode `0600`, and the server checks the connecting process's UID before parsing any request. This is the only route `typewhisper-cli` uses. A companion `api.lock` serializes binding against stale-socket cleanup. Clients should read the path from the discovery file rather than assuming it. See [[HTTP API|HTTP-API]]. |
+| `~/.config/typewhisper/api-discovery.json` | Written while the API runs (mode `0600`): the socket path, TCP port, and bearer token that local clients discover. Deleted when the API stops. |
 | `~/.local/share/typewhisper/launcher-backups/` | Backups of any non-owned user `.desktop` launcher files that the browser URL-detection integration patches, so the integration can be removed cleanly without losing your customizations. |
 | `~/.config/environment.d/typewhisper-accessibility.conf` | Written by the **Enable browser URL detection** flow on Wayland; sets `MOZ_ENABLE_ACCESSIBILITY=1` and `GTK_MODULES=gail:atk-bridge` for Firefox-family browsers. |
 | `/etc/udev/rules.d/61-typewhisper-input.rules` | Installed (via `pkexec`) by the **Enable keyboard access** flow so the Wayland evdev global-hotkey backend can read keyboard event nodes. Carries an ownership marker; removed cleanly on teardown. See [[Global hotkeys|Global-Hotkeys]]. |
@@ -72,3 +78,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | 2026-06-23 | v0.10.0: added the on-demand `Runtimes/` CUDA cache and the `61-typewhisper-input.rules` keyboard `uaccess` udev rule. |
 | 2026-06-24 | v0.11.0: noted that the `Runtimes/` CUDA cache can be cleared in-app via Clear GPU runtime. |
 | 2026-07-27 | v0.13.0: documented the enforced `0700` directory permissions (startup fails closed) and atomic, rollback-on-failure writes across every user-data store. |
+| 2026-09-07 | v0.13.1: added `secret-protection.key` (and what happens if it goes missing), the API socket and discovery file, and the installed CLI payload; noted owner-only recordings and TTS output, and that the socket fallback moved from `/tmp/typewhisper-$UID` to `Runtime/` under the base path. |

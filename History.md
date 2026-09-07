@@ -12,6 +12,8 @@ History stores your transcriptions so you can search and review recent results. 
 
 You can export the entries currently shown to **CSV**, **Markdown**, **JSON**, or **plain text**.
 
+Entry timestamps are shown in **your local time zone**. Before v0.13.1, History, the [[Dashboard]], and the [[About]] page rendered stored UTC values as though they were local, so entries appeared at the wrong time by your UTC offset.
+
 > **Play caveat:** an entry's **Play** button only works while its session WAV still exists on disk. Because dictation WAVs are deleted on shutdown, this is generally limited to entries from the same session.
 
 > **Note:** History can contain personal or sensitive transcribed text. Treat it like any other record of what you have dictated, and use the retention controls below if you do not want transcriptions stored indefinitely.
@@ -82,3 +84,4 @@ _Once a correction is learned, it appears in the [[Dictionary]] with a `Correcti
 | 2026-06-17 | Fixed the learned-correction source (`CorrectionSuggestion`, not `Correction`); added the App filter, search scope, export formats, Play/session-WAV caveat, and the inline correction-review UI shown when auto-learn is off. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-07-08 | v0.12.0: documented the Inspect / view-source panel (raw→final diff, per-call provenance with local-vs-cloud badge and response) and its opt-in capture setting, plus spoken commands appearing here with a Command badge. |
+| 2026-09-07 | v0.13.1: History, Dashboard, and About now render timestamps in your local time zone (they were previously shown as UTC). |

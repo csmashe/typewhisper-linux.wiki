@@ -48,13 +48,29 @@ Streaming is enabled per session from the dictation settings and falls back to t
 
 If a streaming session can't be finalized in time, the utterance **fails over to batch transcription** rather than being lost.
 
+A streaming session that fails mid-stream now **reports the failure** instead of handing back whatever text had arrived so far. Before v0.13.1, AssemblyAI, Deepgram, and ElevenLabs could turn a dropped connection into a plausible-looking partial transcript with no indication that anything was missing; OpenAI's realtime engine could likewise drop a final utterance after an earlier one had been committed, which watermark tracking now prevents.
+
 ### Per-engine limits
 
 | Engine | Limit |
 | --- | --- |
-| `Gladia` | **Real-time streaming only.** Batch transcription (file transcription, recorder) is unsupported and fails immediately with a clear error rather than failing obscurely later. |
-| `GoogleCloudStt` | Audio longer than **60 seconds** is rejected with a clear error — that is the synchronous API's limit. The request timeout is 120 s, which covers uploading the audio as well as recognizing it. |
-| `Voxtral` | Transcription only; no translation. |
+| `Gladia` | Streaming **and** batch. Batch transcription (file transcription, recorder) uses Gladia's v2 upload/initiate/poll protocol — implemented in v0.13.1, where before it failed immediately as unsupported. |
+| `GoogleCloudStt` | Recordings longer than 60 seconds are **split automatically** into sequential chunks of at most 55 s and the transcripts are joined. Each cut is placed at the quietest short window found just before the 55 s mark, which reduces mid-word splits but does not guarantee one — continuous speech can still be cut inside a word. (Before v0.13.1 long recordings were rejected outright: 60 s is the synchronous API's own limit, and true long-running recognition needs a Google Cloud Storage bucket and OAuth that an API-key-only plugin cannot reach.) The per-request timeout covers uploading the audio as well as recognizing it. |
+| `Voxtral` | Transcription only; no translation — Mistral documents no translations endpoint, and a translation request is now rejected outright rather than sent. |
+
+### Language selection per engine (v0.13.1)
+
+Engines now declare whether they accept **Auto** (automatic detection), an **explicit** language, or both — and a request the engine cannot honour is refused with an explanation instead of being quietly reinterpreted. Most engines accept both; these are the exceptions:
+
+| Engine | Auto | Explicit language | Notes |
+| --- | --- | --- | --- |
+| `GoogleCloudStt` | ✗ | ✔ | Auto used to be silently transcribed as English. |
+| `Speechmatics` | ✗ | ✔ | |
+| `Sherpa` — Canary | ✗ | ✔ | |
+| `Sherpa` — other models (Parakeet, …) | ✔ | ✗ | English-only models; an explicit language used to be ignored. |
+| `CloudflareAsr` | ✔ | ✗ | An explicit language used to be ignored. |
+
+> **Check your saved settings after upgrading.** A language choice that these engines previously ignored — Auto on Google Cloud STT or Speechmatics, or an explicit language on Parakeet or Cloudflare ASR — will now produce an error telling you what to choose instead. The same applies to `--language` in the [[CLI]] and `language` over the [[HTTP API|HTTP-API]].
 
 ## Related pages
 
@@ -72,3 +88,4 @@ If a streaming session can't be finalized in time, the utterance **fails over to
 | 2026-06-17 | Added Transcription Engines screenshot. |
 | 2026-06-23 | v0.10.0: noted the whisper.cpp Large V3 models and the sherpa-onnx Parakeet/Canary models; extended CUDA acceleration to sherpa-onnx. |
 | 2026-07-27 | v0.13.0: added per-engine limits (Gladia streaming-only, Google Cloud STT 60 s cap, Voxtral no translation) and streaming finalize failover to batch. |
+| 2026-09-07 | v0.13.1: Gladia batch transcription now works (v2 protocol) and Google Cloud STT segments recordings over 60 s instead of rejecting them; added the per-engine language-selection matrix (Google Cloud STT, Speechmatics and Sherpa Canary refuse Auto; Cloudflare ASR and non-Canary Sherpa models refuse an explicit language) with an upgrade warning. |

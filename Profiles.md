@@ -55,6 +55,8 @@ A profile can carry its own hotkey, and what that hotkey does is set by the prof
 | Start dictation | Starts dictation forced to this profile, overriding the usual window/URL context matching. |
 | Process selected text | Runs the profile's linked [[Prompts & AI actions|Prompts]] action against the current selection, without dictating. |
 
+Since v0.13.1 the editor validates a binding before saving it: a chord it cannot parse ("Try e.g. `Ctrl+Alt+E` or `Meta+F9`") and one that collides with another enabled shortcut are both reported at the point of entry, rather than being stored and silently never firing. A **Process selected text** hotkey also requires an enabled prompt action to route to. The Shortcuts panel additionally lists any profile or prompt-action hotkey that is currently inactive and why — a blank target, or a conflict with a higher-priority shortcut. If profiles cannot be written to disk, you get an explicit "Could not save your profiles" message instead of a silent loss.
+
 ## Live-context view
 
 The Profiles page includes a live-context view that shows what app context TypeWhisper currently sees — the focused process and, where available, the detected URL. Use it to confirm that your matching rules will fire against the apps you care about before you rely on them.
@@ -117,3 +119,4 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 | 2026-06-17 | Added Profiles screenshots (list, overrides, advanced, live context). |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Documented per-profile Hotkey behavior (Start dictation / Process selected text) and folded Style preset, Cleanup override, and Developer formatting override into Overrides. |
+| 2026-09-07 | v0.13.1: profile hotkeys are validated (unparseable chords, conflicts, missing prompt-action target) and inactive bindings are listed with a reason; save failures are surfaced. |

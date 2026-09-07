@@ -11,7 +11,7 @@ Action plugins run custom actions from transcriptions or prompt results.
 | Plugin | Description |
 | --- | --- |
 | `Linear` | Creates a Linear issue from the transcription via a Linear API key, using a configured default team (and optional default project). |
-| `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. |
+| `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. Since v0.13.1 the subfolder and daily-note path are **contained to the vault** — a value that would escape it is rejected — and concurrent saves claim their target atomically, so two actions finishing together can no longer overwrite a whole note. |
 
 ## Post-processing plugins
 
@@ -36,7 +36,7 @@ Companion plugins observe app/plugin events and react.
 
 | Plugin | Description |
 | --- | --- |
-| `Webhook` | POSTs (or PUTs) the transcription-completed event to one or more configured webhook URLs — each with its own custom headers and optional profile filter — and keeps a recent delivery log. |
+| `Webhook` | POSTs (or PUTs) the transcription-completed event to one or more configured webhook URLs — each with its own custom headers and optional profile filter — and keeps a recent delivery log. Since v0.13.1 header **values are stored as host secrets** rather than plaintext settings, so an `Authorization` header is encrypted at rest and not echoed back into the UI. |
 
 ## TTS providers
 
@@ -70,3 +70,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added Actions / Memory plugins screenshot. |
 | 2026-06-17 | Replaced one-line plugin descriptions with source-verified behavior (Linear, Obsidian, Script, Webhook); added TTS providers section. |
+| 2026-09-07 | v0.13.1: noted Obsidian vault containment and race-safe note saves, and that Webhook header values are now stored as host secrets. |

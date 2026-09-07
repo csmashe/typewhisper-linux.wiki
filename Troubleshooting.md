@@ -70,6 +70,31 @@ The GPU backend needs an NVIDIA GPU and driver. The CUDA 12 runtime libraries (`
 
 If CUDA was working and then stopped — the runtime fell back to CPU even though the libraries are cached — the cached runtime may be corrupt. A cached library is never re-verified once present, so use the **Clear GPU runtime** button on the Dictation page to delete it, then restart TypeWhisper to re-download a fresh copy. See [[GPU & CUDA|GPU-and-CUDA]].
 
+## "Protected secrets unavailable" after updating
+
+On first start after upgrading to v0.13.1, TypeWhisper re-encrypts your stored API keys and plugin secrets under a new random per-user key. You get a notice saying how many values it could not decrypt. What happens to those depends on what they are:
+
+- **Plugin and provider secrets** are left unchanged rather than replaced with garbage. Re-enter the affected ones and the migration is retried at the next start.
+- **The local API bearer token** is normally replaced with a fresh one, because an unreadable token would just disable the API. (A token still in the old pre-encryption plaintext form is re-protected as-is instead, so external clients holding it keep working.) Anything holding the old token — a script with a hard-coded value — must pick up the new one from General settings or the discovery file.
+- **Two legacy root fields**, `groqApiKey` and `openAiApiKey`, are retired after three qualifying startup failures to decrypt them: the value is copied to a quarantine file and cleared from settings, so the failure stops repeating. Re-enter those keys in the plugin's own settings.
+
+Two related messages you may see:
+
+- *"The backup cannot be created because N protected secret(s) could not be decrypted."* — settings backup refuses to export while a known secret is unreadable, so you cannot produce an archive that silently loses credentials. Fix the secrets, then back up.
+- *"The local API is disabled because its bearer token could not be protected."* — the API did not start because its token could not be written encrypted. This usually means the key file at `~/.local/share/TypeWhisper/secret-protection.key` is unreadable or the data directory is not writable.
+
+See [[Backup & restore|Backup-and-Restore]] and [[Data and file paths|Data-and-File-Paths]].
+
+## The CLI can't reach the app
+
+Since v0.13.1 `typewhisper-cli` talks to the app over a Unix socket only, and finds it through `~/.config/typewhisper/api-discovery.json`. If commands fail to connect:
+
+- Check the local API is **enabled** in General settings — the discovery file only exists while it is running.
+- Check you are running as the same user as the app. Both ends verify the peer's UID and refuse a connection from another account.
+- `--port` no longer exists. If a script passes it, drop it; scripts that talk to the TCP endpoint directly with `curl` and a bearer token still work unchanged.
+
+See [[CLI]] and [[HTTP API|HTTP-API]].
+
 ## Short or quiet clips are being dropped
 
 A short-speech policy with peak-level and duration thresholds drops accidental taps and silent clips before they reach the engine. For short, quiet utterances you still want transcribed, turn on the **aggressive short-clip transcription** option. See [[Dictation]].
@@ -101,3 +126,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | 2026-06-23 | v0.10.0: updated the hotkey FAQ for the keyboard `uaccess` rule and the CUDA FAQ for on-demand runtime download (Download CUDA runtime) plus sherpa-onnx support. |
 | 2026-06-24 | v0.11.0: added corrupt-cache recovery (Clear GPU runtime) to the CUDA FAQ and noted that runtime downloads are resumable. |
 | 2026-07-27 | v0.13.0: added FAQ entries for correction learning not learning (accessibility bridge, app coverage, the learning guards) and for dictation being stood down while the session is locked. |
+| 2026-09-07 | v0.13.1: added the protected-secrets migration notice — including bearer-token replacement and retirement of the legacy `groqApiKey`/`openAiApiKey` fields — plus the backup/API messages that come with it, and a section for CLI connection problems after the move to Unix-socket-only. |

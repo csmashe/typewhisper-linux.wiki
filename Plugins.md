@@ -20,7 +20,20 @@ This branch uses the following plugin categories:
 
 See [[Action, post-processing, memory & companion plugins|Other-Plugins]] for details on the action, post-processing, memory, companion, and TTS plugins.
 
-The manifest `category` values are `transcription`, `llm`, `memory`, `action`, `utility`, and `tts`; the "Companion" and "Post-processing" groups above are host UI groupings rather than distinct manifest categories.
+A manifest declares its capabilities in a `categories` array (the older singular `category` string is still read). The supported values are `transcription`, `llm`, `tts`, `postProcessing`, `action`, `memory`, `integration`, and `utility` — so "Post-processing" and integrations *are* real manifest categories: the bundled Script plugin declares `postProcessing` and Webhook declares `integration`. "Companion" is a host UI grouping with no manifest category of its own. (`unknown` exists as a host fallback for an external plugin whose capability cannot be determined; bundled manifests must not declare it.)
+
+### Where a plugin sends your data
+
+Each plugin carries a badge saying whether it runs locally or talks to a service:
+
+| Badge | Meaning |
+| --- | --- |
+| **Local** | Runs entirely on your machine. |
+| **Cloud** | Sends data to a remote service. |
+| **Mixed** | Does both, depending on what you ask of it. |
+| **User controlled** | Where it sends data depends on the endpoint you configure (a self-hosted server, for example). |
+
+Since v0.13.1 both this badge and the categories come from the plugin's own `manifest.json` (`networkAccess` and `categories`), which is the file the host can actually check. They used to be inferred by the host, which meant a plugin could end up displaying a privacy label that did not match what it does.
 
 ## Where plugins are loaded from
 
@@ -37,6 +50,7 @@ Bundled plugins live as source projects under `plugins/` and reach the user plug
 - Release builds run `scripts/deploy-linux-plugins.sh` to publish and bundle the Linux-capable plugins.
 - The install script also bundles plugins into the published app.
 - On first run, bundled plugins are copied into the user plugin directory if they are missing.
+- Repair compares deployed plugins by **content**, not just presence, so a plugin whose binaries changed between versions is refreshed rather than left as a mix of old and new files.
 
 ## Per-plugin collection settings
 
@@ -47,6 +61,13 @@ Plugins that own user-editable collections — **Webhook** and **Script** — ex
 Keeping the collections here means their entries survive plugin reinstalls, and the host can edit them through the settings UI without round-tripping a plugin process.
 
 Plugin settings and stored secrets (API keys) are written atomically, and a save that fails now reports "Settings could not be saved" rather than appearing to succeed. A settings file that can't be read is left intact instead of being overwritten with an empty store on the next save, so a transient read error can't silently discard your API keys.
+
+Since v0.13.1 the settings UI is steadier while you are editing:
+
+- **Edits in progress survive a refresh.** A background refresh of plugin state (a plugin enabling, a capability changing) no longer wipes fields you have typed but not saved.
+- **A dropdown shows what Save will send.** Previously a list could display one option while the value queued for saving was a stale one.
+- **Multi-line secrets have a "Show values" toggle**, so a pasted key or credential block can be checked before saving.
+- **A misbehaving plugin cannot take the page down.** Every third-party settings provider is called behind an isolated, time-bounded boundary, so one that throws or hangs is reported instead of breaking the settings UI or blocking shutdown.
 
 ## Known plugin gaps
 
@@ -73,3 +94,4 @@ Plugin settings and stored secrets (API keys) are written atomically, and a save
 | 2026-06-17 | Added Plugins page screenshot. |
 | 2026-06-17 | Added TTS provider category row; noted manifest category values vs. host UI groupings. |
 | 2026-07-27 | v0.13.0: noted atomic plugin settings/secret persistence, the save-failure message, and that a failed load no longer wipes the store. |
+| 2026-09-07 | v0.13.1: documented manifest-driven locality/category badges, the settings-UI behaviour (drafts survive refresh, dropdowns match Save, Show values, isolated providers), and content-verified bundled-plugin repair. |

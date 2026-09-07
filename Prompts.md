@@ -41,7 +41,7 @@ Each prompt action carries these options in the editor:
 | --- | --- |
 | Provider override | Run the action against a specific [[LLM providers|LLM-Providers]] provider and model (a single `provider / model` selection) instead of the default. |
 | Action plugin | Route the result to an action plugin instead of inserting it normally. See [[Other plugins|Other-Plugins]]. |
-| Hotkey | A per-action hotkey that triggers the action directly. Assign it in the editor. |
+| Hotkey | A per-action hotkey that triggers the action directly. Assign it in the editor. Since v0.13.1 an unparseable chord or one that conflicts with another enabled shortcut is rejected as you enter it, instead of being saved and never firing. |
 | Manual only | When on, the action runs only when invoked manually (from the palette or its hotkey); it is hidden from the profile prompt-action picker and is never auto-applied by a profile during dictation. |
 
 ## Provider overrides
@@ -51,6 +51,8 @@ By default a prompt action uses your configured LLM provider. You can override t
 ## Action plugin routing
 
 A prompt action can route its result to an action plugin. See [[Other plugins|Other-Plugins]] for the available action plugins.
+
+If an action is routed to an action plugin that is no longer available — disabled, removed, or renamed — running it now fails with a message naming the plugin, rather than quietly falling back to inserting the text as ordinary dictation.
 
 ## Prompt palette hotkey
 
@@ -131,3 +133,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | 2026-06-17 | Added prompt-palette screenshot. |
 | 2026-06-17 | Documented the seeded preset actions and disabled Auto Clean Up Text, noted the screenshot shows renamed prompts, and added per-action provider/model override, hotkey, and manual-only options. |
 | 2026-07-08 | v0.12.0: documented spoken command mode — the keyphrase, edit-vs-create routing, the command-model picker, terminal/Neovim behavior, and history recording. |
+| 2026-09-07 | v0.13.1: prompt-action hotkeys are validated on entry, and an unavailable action plugin fails with an explanation instead of silently becoming plain text insertion. |

@@ -87,7 +87,7 @@ Learning logs are redacted, so your dictated and corrected text never reaches th
 
 ### Reviewing what was learned
 
-Each time something is learned you get a brief toast — `Learned "teh" → "the"`, or `Learned 3 corrections` for a batch — with an **Undo** action that removes that whole batch from the dictionary again. On tiling window managers, where a positioned toast doesn't fit the session, it falls back to a desktop notification.
+Each time something is learned you get a brief toast — `Learned "teh" → "the"`, or `Learned 3 corrections` for a batch — with an **Undo** action that removes that whole batch from the dictionary again. On tiling window managers, where a positioned toast doesn't fit the session, it falls back to a desktop notification. If the undo itself cannot be saved, the toast now says so ("Couldn't undo — try again.") instead of appearing to have worked.
 
 Learned entries land in the [[Dictionary]] as ordinary corrections, so you can review, disable, or delete them there at any time.
 
@@ -139,3 +139,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-07-27 | v0.12.1: documented the **Automatic (follow system default)** input device and the **Normalize spoken numbers to digits** setting. |
 | 2026-07-27 | v0.13.0: documented **Learn corrections from other apps** — how it observes edits, its password/similarity/widening guards, the learned-correction toast with Undo, and the accessibility-bridge setup. |
+| 2026-09-07 | v0.13.1: a learned-correction **Undo** that fails to persist now reports the failure instead of silently doing nothing. |

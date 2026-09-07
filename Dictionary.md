@@ -41,7 +41,14 @@ Learning is deliberately conservative: password fields are excluded (failing clo
 
 ## Importing and exporting entries
 
-You can export all dictionary entries to CSV and import entries from CSV (duplicate entries are skipped on import). This makes it easy to back up your vocabulary or move it between machines.
+You can export all dictionary entries to CSV and import entries from CSV. This makes it easy to back up your vocabulary or move it between machines.
+
+Since v0.13.1 the two entry types import differently:
+
+- **Vocabulary terms** — duplicates are skipped, as before.
+- **Corrections** — rows merge on a case-insensitive **Original**. A later row *updates* the existing correction's replacement and flags rather than being skipped, keeping the original entry's ID; where two rows conflict, the last one wins. A row identical to what is already stored is skipped.
+
+> **Careful re-importing an old export.** Because corrections now merge, importing a stale CSV will overwrite corrections you have edited since it was taken. Export first if you want a way back.
 
 ## Built-in term packs
 
@@ -70,3 +77,4 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 | 2026-06-17 | Added correction entry-detail screenshot; documented the auto-learn requirement. |
 | 2026-06-17 | Fixed the entry source label (`CorrectionSuggestion`, not `Correction`); added the correction-vs-term distinction, CSV import/export, per-entry case-sensitive and enable toggle, the active-terms boosting status, and the 0–999 priority / sort order. |
 | 2026-07-27 | v0.13.0: documented corrections learned automatically from edits made in other apps, and the Undo action on the learned-correction toast. |
+| 2026-09-07 | v0.13.1: CSV correction imports merge on a case-insensitive Original (last row wins) instead of skipping duplicates; vocabulary terms still skip. |

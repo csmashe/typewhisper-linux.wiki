@@ -22,7 +22,7 @@ Each helper enables a specific feature. When one is missing, the Linux UI disabl
 | `wl-copy` / `wl-paste` (Wayland) | Clipboard for clipboard-backed auto-paste |
 | `wtype` | Wayland keyboard input on wlroots compositors (Hyprland, Sway) |
 | `ydotool` | Wayland keyboard input on GNOME / KDE Wayland (where `wtype` is unavailable) |
-| `xdotool` | Keyboard input fallback on X11 and XWayland apps |
+| `xdotool` | Keyboard input and active-window detection on **X11 sessions**. On Wayland it is no longer used for typing or paste (including for XWayland apps) but remains a last-resort active-window provider — see [[Wayland notes|Wayland-Notes]]. |
 | `busctl` (systemd) | Toggling the session accessibility bridge for correction learning |
 
 > **Accessibility note:** browser URL detection and **Learn corrections from other apps** both read text over AT-SPI, which needs the `at-spi2-core` bus (present by default on GNOME, KDE, and most desktops). Chromium/Electron and Qt apps additionally only expose an accessibility tree when the session flag `org.a11y.Status.IsEnabled` is on — the [[Dictation]] page offers a one-click **Enable accessibility bridge** button for that.
@@ -54,3 +54,4 @@ See [[GPU & CUDA|GPU-and-CUDA]] for details.
 | 2026-06-17 | Corrected sound-feedback helper to `pw-play` / `paplay` / `aplay`. |
 | 2026-06-23 | v0.10.0: CUDA runtime libraries are now downloaded on demand (GPU + driver is the only hard requirement); CUDA extended to the sherpa-onnx engine. |
 | 2026-07-27 | v0.13.0: added the AT-SPI / accessibility-bridge note and `busctl` for correction learning. |
+| 2026-09-07 | v0.13.1: corrected the `xdotool` row — it is out of the Wayland typing chain (including for XWayland apps) but still a last-resort active-window provider. |

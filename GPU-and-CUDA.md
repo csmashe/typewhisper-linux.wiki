@@ -36,9 +36,13 @@ These downloads are **resumable**: an interrupted fetch streams into a `.partial
 
 When the CUDA 12 libraries already exist on disk (for example a system toolkit) but aren't visible to the running process, TypeWhisper shows a **Fix CUDA path** button instead. Clicking it preloads `libcudart.so.12` and `libcublas.so.12` into the process so the engine can find them without `LD_LIBRARY_PATH`. Restart TypeWhisper afterward to load CUDA.
 
+### Removing the managed CUDA path
+
+**Fix CUDA path** leaves two artifacts behind so the setting survives a restart: an `environment.d` file for desktop launches and a sentinel-delimited fragment in your shell profile for terminal launches. Since v0.13.1 General settings has a **CUDA environment** section with a **Remove CUDA path** action that takes both back out. It removes **only** the TypeWhisper-owned fragments and environment file — the rest of your shell configuration is untouched, and anything between the sentinels is what it removes. Open a new terminal or sign in again for the removal to take effect.
+
 ### Clear GPU runtime
 
-Once a runtime is cached, the Dictation page shows a **Clear GPU runtime** button (in place of **Download CUDA runtime**). A cached library is never re-verified or re-fetched once present, so if a cached runtime becomes corrupt the engine silently falls back to CPU with no automatic repair. Clearing the runtime deletes the cached libraries — both the engine's own GPU build and the shared CUDA math-library cache — so the next launch re-provisions them from scratch. A restart is required for the fresh download to take effect, because libraries already loaded this session are held until the process exits; after a successful clear, TypeWhisper waits until the next launch before offering the download again.
+Once a runtime is cached, the Dictation page shows a **Clear GPU runtime** button (in place of **Download CUDA runtime**). A cached library is never re-verified or re-fetched once present, so if a cached runtime becomes corrupt the engine silently falls back to CPU with no automatic repair. Clearing the runtime deletes the cached libraries — both the engine's own GPU build and the shared CUDA math-library cache — so the next launch re-provisions them from scratch. Since v0.13.1 the shared CUDA cache lives under the **large-asset storage location** you configure (it used to ignore that setting and always sit in the default root), and cache maintenance is coordinated through a lock held outside the cache directory so two processes cannot delete a tree while the other is loading from it. A restart is required for the fresh download to take effect, because libraries already loaded this session are held until the process exits; after a successful clear, TypeWhisper waits until the next launch before offering the download again.
 
 ## Scope
 
@@ -60,3 +64,4 @@ CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canar
 | 2026-06-17 | Added acceleration selector, restart-to-switch behavior, Fix CUDA path button, and clarified only two libs are required. |
 | 2026-06-23 | v0.10.0: CUDA runtime is now fetched on demand (no longer bundled) and cached under `Runtimes/`; added the Download CUDA runtime action; extended CUDA to the sherpa-onnx engine (Parakeet, Canary). |
 | 2026-06-24 | v0.11.0: added the **Clear GPU runtime** action for corrupt-cache recovery; runtime downloads are now resumable and watchdog-guarded; refined the restart-to-switch wording now that the pinned runtime is tracked separately from the compute backend. |
+| 2026-09-07 | v0.13.1: added the **Remove CUDA path** action in the CUDA environment section, and noted that the shared CUDA cache now honours the configured asset-storage location. |
