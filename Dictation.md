@@ -44,7 +44,7 @@ The Linux UI exposes these dictation settings:
 | Audio ducking | Lowers other audio while you record. |
 | Media pause | Pauses media playback during recording. |
 | Aggressive short-clip transcription | Transcribes short, quiet utterances that would otherwise be discarded as silence. |
-| Normalize spoken numbers to digits | Converts spoken numbers into digits before insertion and export — "twenty three" → `23`, "dreiundzwanzig" → `23`, "veintitrés" → `23`. **On by default**; English, German, and Spanish only. See [[Text cleanup|Text-Cleanup]]. |
+| Normalize spoken numbers to digits | Converts spoken numbers into digits before insertion and export — "twenty three" → `23`, "dreiundzwanzig" → `23`, "veintitrés" → `23`. **On by default**; English, German, and Spanish only, with English assumed when the engine reports no language (v0.13.2). See [[Text cleanup|Text-Cleanup]]. |
 | Auto-learn approved history corrections | Saves clear phrase-level corrections from your [[History]] edits into the [[Dictionary]]. **Off by default** — turn it on if you want history edits to build dictionary corrections. |
 | Learn corrections from other apps | Silently learns a correction when you type over a dictated word in the app you dictated into. **Off by default** — see [Learning corrections from other apps](#learning-corrections-from-other-apps) below. |
 
@@ -140,3 +140,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | 2026-07-27 | v0.12.1: documented the **Automatic (follow system default)** input device and the **Normalize spoken numbers to digits** setting. |
 | 2026-07-27 | v0.13.0: documented **Learn corrections from other apps** — how it observes edits, its password/similarity/widening guards, the learned-correction toast with Undo, and the accessibility-bridge setup. |
 | 2026-09-07 | v0.13.1: a learned-correction **Undo** that fails to persist now reports the failure instead of silently doing nothing. |
+| 2026-09-08 | v0.13.2: number normalization assumes English when no language is reported; the aggressive short-clip option also bypasses the new trailing-hallucination trim (see [[Transcription engines|Transcription-Engines]]). |

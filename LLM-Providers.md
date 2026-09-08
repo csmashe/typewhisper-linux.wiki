@@ -10,11 +10,11 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 | --- | --- |
 | `Claude` | Cloud provider. |
 | `OpenAi` | Cloud provider. |
-| `OpenAiCompatible` | Route for a local or LAN OpenAI-compatible server (for example Ollama). |
+| `OpenAiCompatible` | Route for a local or LAN OpenAI-compatible server (for example Ollama). Since v0.13.2 each endpoint and additional profile has a **Thinking Mode** setting for reasoning models. |
 | `OpenRouter` | Cloud provider. |
 | `Gemini` | Cloud provider. |
 | `GemmaLocal` | Local option. |
-| `Groq` | Cloud provider. |
+| `Groq` | Cloud provider. Qwen models are asked to hide their reasoning (v0.13.2). |
 | `Cerebras` | Cloud provider. |
 | `Cohere` | Cloud provider. |
 | `Fireworks` | Cloud provider. |
@@ -47,6 +47,23 @@ Related per-provider fixes in the same release:
 - [[Text cleanup|Text-Cleanup]] — the Medium/High cleanup levels route through the configured LLM provider.
 - [[Memory]] — long-term memory extraction depends on a configured LLM provider.
 
+
+## Truncated replies and reasoning output (v0.13.2)
+
+**A reply cut off at the provider's output limit is rejected.** Every request used a fixed 2048-token output cap and accepted whatever came back, so a long prompt action could paste a cut-off rewrite as though it were finished. The cap now scales with the prompt, from 2048 up to 4096 tokens, and a reply that stopped at the limit — an OpenAI-style `length` finish reason, an Anthropic `max_tokens` stop reason, or a Responses API `incomplete` status — is reported as an error. Cleanup falls back to Light cleanup as before; a prompt action or spoken command reports the failure instead of inserting a partial result. Two exceptions by design: **OpenAI-Compatible** keeps its fixed cap, because a self-hosted server's context window is unknown and a larger cap can push a valid request over it, and **xAI** and the **ChatGPT** login backend send no cap at all.
+
+**Reasoning stays out of your text.** OpenAI-compatible replies that carry `<think>` blocks have them stripped on both the batch and the streaming path, even when a tag is split across frames, and a reply that contains only reasoning is treated as an error rather than inserted as blank text. Groq's Qwen models are sent `reasoning_format: hidden` so the reasoning is never returned in the first place.
+
+**Thinking Mode** on the OpenAI-Compatible provider — one per endpoint, including each additional profile — has three settings:
+
+| Setting | What is sent |
+| --- | --- |
+| **Provider default** | Nothing. Strict servers are never sent an unknown field. |
+| **Off** | `thinking: {type: disabled}` and `chat_template_kwargs: {enable_thinking: false}`, so cloud endpoints, vLLM, and llama.cpp all honour it. |
+| **On** | The same two fields with thinking enabled. |
+
+A DeepInfra base URL gets `reasoning_effort` (`none` / `high`) instead, which is what that host reads. Turn thinking **Off** for cleanup and prompt actions on a reasoning model: the reply arrives faster and the output budget is spent on the answer.
+
 ---
 
 ## Changelog
@@ -56,3 +73,4 @@ Related per-provider fixes in the same release:
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added LLM Providers and OpenAI Compatible screenshots. |
 | 2026-09-07 | v0.13.1: added the streamed-reply reliability section (terminal-event validation extended to the Claude/xAI/ChatGPT readers and consolidated onto one SSE decoder; the shared OpenAI-compatible helper already had it) and the ChatGPT OAuth, Gemma Local, and OpenAI-Compatible profile fixes. |
+| 2026-09-08 | v0.13.2: added the truncated-reply rejection (scaled output budget, token-limit finish reasons treated as errors, the OpenAI-Compatible/xAI/ChatGPT exceptions), `<think>` stripping on batch and streamed replies, Groq's hidden Qwen reasoning, and the OpenAI-Compatible **Thinking Mode** table. |

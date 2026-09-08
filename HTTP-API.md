@@ -116,7 +116,7 @@ Append `?await_download=1` to wait while the active engine restores or downloads
 
 The standard `json` response includes `text`, `language`, `duration`, `noSpeechProbability`, `engine`, and `model`.
 
-When `response_format=verbose_json`, the response additionally includes per-segment timing (`start`, `end`, `text`), so callers can build SRT/VTT output themselves if they need it.
+When `response_format=verbose_json`, the response additionally includes per-segment timing (`start`, `end`, `text`) and, since v0.13.2, each segment's `noSpeechProbability` (`null` when the engine reports none), so callers can build SRT/VTT output themselves or apply their own silence filtering.
 
 ## Transcribing a local file
 
@@ -208,3 +208,4 @@ Separate from `/v1/dictionary/terms`, the corrections endpoints manage find→re
 | 2026-06-17 | Added local API screenshot. |
 | 2026-06-17 | Documented local-file transcribe, dictation result polling, dictionary corrections, full status fields, and discovery file. |
 | 2026-09-07 | v0.13.1: documented Kestrel hosting with the owner-only `api.sock` (SO_PEERCRED-checked) beside the loopback TCP endpoint, all-or-nothing startup, discovery schema v2, the bearer token being mandatory and auto-generated, the disabled-when-unprotectable state, the local-file rejection responses, `400` for invalid `task` / `response_format`, the two-request concurrency limit and `429`, the 1 MiB JSON body cap, and `409` when enabling an invalid profile. |
+| 2026-09-08 | v0.13.2: `verbose_json` segments carry `noSpeechProbability`. |

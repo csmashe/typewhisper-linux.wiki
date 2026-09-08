@@ -35,6 +35,8 @@ Each plugin carries a badge saying whether it runs locally or talks to a service
 
 Since v0.13.1 both this badge and the categories come from the plugin's own `manifest.json` (`networkAccess` and `categories`), which is the file the host can actually check. They used to be inferred by the host, which meant a plugin could end up displaying a privacy label that did not match what it does.
 
+Since v0.13.2 seven bundled plugins — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — require host 0.13.2 or later. Installing one of their newer versions from the registry on an older host lists it as incompatible rather than loading it.
+
 ## Where plugins are loaded from
 
 Plugins are loaded from the user plugin directory:
@@ -95,3 +97,4 @@ Since v0.13.1 the settings UI is steadier while you are editing:
 | 2026-06-17 | Added TTS provider category row; noted manifest category values vs. host UI groupings. |
 | 2026-07-27 | v0.13.0: noted atomic plugin settings/secret persistence, the save-failure message, and that a failed load no longer wipes the store. |
 | 2026-09-07 | v0.13.1: documented manifest-driven locality/category badges, the settings-UI behaviour (drafts survive refresh, dropdowns match Save, Show values, isolated providers), and content-verified bundled-plugin repair. |
+| 2026-09-08 | v0.13.2: noted the seven bundled plugins that now declare a minimum host version. |

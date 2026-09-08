@@ -97,7 +97,7 @@ See [[CLI]] and [[HTTP API|HTTP-API]].
 
 ## Short or quiet clips are being dropped
 
-A short-speech policy with peak-level and duration thresholds drops accidental taps and silent clips before they reach the engine. For short, quiet utterances you still want transcribed, turn on the **aggressive short-clip transcription** option. See [[Dictation]].
+A short-speech policy with peak-level and duration thresholds drops accidental taps and silent clips before they reach the engine. For short, quiet utterances you still want transcribed, turn on the **aggressive short-clip transcription** option. See [[Dictation]]. The same option also disables the trailing-segment trim added in v0.13.2, which drops a final "Thank you."-style segment that Whisper-family cloud engines emit over trailing silence — turn it on if a genuine closing phrase is being cut from your dictations.
 
 ## Where the logs live
 
@@ -127,3 +127,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | 2026-06-24 | v0.11.0: added corrupt-cache recovery (Clear GPU runtime) to the CUDA FAQ and noted that runtime downloads are resumable. |
 | 2026-07-27 | v0.13.0: added FAQ entries for correction learning not learning (accessibility bridge, app coverage, the learning guards) and for dictation being stood down while the session is locked. |
 | 2026-09-07 | v0.13.1: added the protected-secrets migration notice — including bearer-token replacement and retirement of the legacy `groqApiKey`/`openAiApiKey` fields — plus the backup/API messages that come with it, and a section for CLI connection problems after the move to Unix-socket-only. |
+| 2026-09-08 | v0.13.2: noted that aggressive short-clip transcription also bypasses the trailing-hallucination trim. |

@@ -51,6 +51,8 @@ The host loads plugin metadata from a **`manifest.json`** in the plugin's direct
 
 Since v0.13.1 the manifest is **authoritative** for both category and locality: the host no longer infers them from the plugin's implementation, so what a plugin declares is what users see. Bundled manifests must declare `categories` and `networkAccess`. `minHostVersion` accepts SemVer and now **fails closed** — a value the host cannot parse blocks loading instead of being treated as "compatible with anything".
 
+Declare `minHostVersion` whenever your plugin takes a dependency on SDK API newer than the oldest host you support. The bundled plugins compiled against the v0.13.2 helpers — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — declare `"minHostVersion": "0.13.2"`, so a 0.13.1 host lists them as incompatible instead of loading them and failing at runtime.
+
 ## Capability interfaces (roles)
 
 A plugin class implements one or more of these roles. **A single class can fill several** — the bundled OpenAI plugin implements `ITranscriptionEnginePlugin`, `ILlmProviderPlugin`, `ITtsProviderPlugin`, and `IPluginSettingsProvider` at once.
@@ -165,7 +167,10 @@ For OpenAI-compatible providers, the SDK ships shared helpers so you don't reimp
 
 | Helper | Use |
 | --- | --- |
-| `OpenAiChatHelper` | OpenAI-compatible chat-completion calls (for `ILlmProviderPlugin`). |
+| `OpenAiChatHelper` | OpenAI-compatible chat-completion calls (for `ILlmProviderPlugin`). Since v0.13.2 the `OpenAiChatRequestOptions` overloads add provider-specific `AdditionalBodyFields`, a scaled output-token budget, `<think>` stripping, and truncation rejection; a field that collides with one the helper writes (`model`, `messages`, `stream`, `temperature`, `reasoning_effort`, the output cap) throws `ArgumentException`. The older overloads are unchanged. |
+| `LlmOutputTokenBudget` | Output cap scaled to the prompt, 2048 to 4096 tokens, with a reasoning reserve and `FitToContext` for local runners with a known context window (v0.13.2). |
+| `LlmResponseTruncationGuard` | Throws `PluginRequestException` for token-limit finish reasons (OpenAI `length`, Anthropic `max_tokens`) and Responses API `incomplete` statuses, so a cut-off reply is never returned as complete (v0.13.2). |
+| `PluginRequestException` | An `InvalidOperationException` carrying a `PluginRequestFailureKind` (`OutputTruncated`, `OutputIncomplete`, and the transport kinds) and an `IsTransient` flag; the host shows its message to the user verbatim (v0.13.2). |
 | `OpenAiTranscriptionHelper` | Whisper-compatible audio transcription calls (for `ITranscriptionEnginePlugin`). |
 | `OpenAiApiHelper` | Shared HTTP send + error handling for the above. |
 
@@ -175,7 +180,7 @@ For OpenAI-compatible providers, the SDK ships shared helpers so you don't reimp
 | --- | --- |
 | `PluginManifest` | The parsed `manifest.json`. |
 | `PluginModelInfo(Id, DisplayName)` | A model in `TranscriptionModels` / `SupportedModels`; carries `SizeDescription`, `EstimatedSizeMB`, `IsRecommended`, `LanguageCount`. |
-| `PluginTranscriptionResult(Text, DetectedLanguage, DurationSeconds, NoSpeechProbability?)` | Returned by `TranscribeAsync`; optional `Segments` (timed `PluginTranscriptionSegment`s) for SRT/VTT. |
+| `PluginTranscriptionResult(Text, DetectedLanguage, DurationSeconds, NoSpeechProbability?)` | Returned by `TranscribeAsync`; optional `Segments` (timed `PluginTranscriptionSegment`s) for SRT/VTT. Since v0.13.2 a segment can carry its own `NoSpeechProbability`, which the host uses to trim a trailing hallucinated segment; the positional constructor is unchanged. |
 | `ActionContext(AppName, ProcessName, Url, Language, OriginalText)` | Passed to `IActionPlugin.ExecuteAsync`. |
 | `ActionResult(Success, Message?, Url?, Icon?, DisplayDuration)` | Returned by an action. |
 | `PostProcessingContext` | `SourceLanguage`, `ActiveAppName`, `ActiveAppProcessName`, `ProfileName`, `AudioDurationSeconds`. |
@@ -245,3 +250,4 @@ with a `manifest.json` beside the built DLL:
 | 2026-06-19 | v0.9.0: documented `IPluginLocalizationAware` (load-time catalog injection) and the `loc.L(...)` helpers; added `es.json` to the localization example. |
 | 2026-06-23 | v0.10.0: documented the on-demand CUDA provisioning members (`ProvisionsCudaRuntimeOnDemand`, `IsCudaRuntimeProvisioned`, `EnsureCudaRuntimeReadyAsync`) and the progress-reporting `LoadModelAsync` overload. |
 | 2026-09-07 | v0.13.1: documented the full `categories` value set and `networkAccess`, both authoritative and required for bundled plugins, and `minHostVersion` failing closed; added per-subscription event-bus ordering/non-reentrancy and coalescing (with its limits), the reserved `secret:` namespace, asset-root-aware CUDA libraries, fail-closed downloads, and the selection-identifier grammar. |
+| 2026-09-08 | v0.13.2: documented the `OpenAiChatRequestOptions` overloads and their reserved-field rule, `LlmOutputTokenBudget`, `LlmResponseTruncationGuard`, `PluginRequestException`, per-segment `NoSpeechProbability`, and the `minHostVersion: 0.13.2` declared by the seven plugins built on the new API. |

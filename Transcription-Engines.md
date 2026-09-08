@@ -78,6 +78,15 @@ Engines now declare whether they accept **Auto** (automatic detection), an **exp
 - [[GPU & CUDA|GPU-and-CUDA]] — CUDA acceleration for the bundled whisper.cpp and sherpa-onnx engines.
 - [[Plugins]] — the plugin model these engines plug into.
 
+
+## Trailing hallucination trimming (v0.13.2)
+
+Whisper-family cloud engines — `Groq`, `OpenAi`, `OpenAiCompatible`, and `Qwen3Stt` — tend to append a stock phrase such as "Thank you." over the silence at the end of a recording. The whole-transcript silence filter cannot catch it because real speech precedes it. Since v0.13.2 these engines report each segment's silence probability, and the host drops a final segment that is only a stock phrase with a silence probability above 0.8 while keeping everything before it. It applies to dictation, file transcription, and the local API, and it is skipped when **aggressive short-clip transcription** is on, like the other silence gates (see [[Dictation]]). Engines that do not report per-segment silence probability are unaffected; the bundled `WhisperCpp` engine has its own `noSpeechThreshold`.
+
+## Soniox (v0.13.2)
+
+Batch transcription uses the `stt-async-v5` model, polls for the result with a delay that starts at 150 ms and backs off to 2 s instead of a fixed second, and deletes the uploaded audio and the transcription in the background after a successful transcript rather than before returning it. A failed transcription still cleans up before the error is reported, and disabling the plugin or quitting the app waits for pending deletions, so uploaded audio never outlives the session.
+
 ---
 
 ## Changelog
@@ -89,3 +98,4 @@ Engines now declare whether they accept **Auto** (automatic detection), an **exp
 | 2026-06-23 | v0.10.0: noted the whisper.cpp Large V3 models and the sherpa-onnx Parakeet/Canary models; extended CUDA acceleration to sherpa-onnx. |
 | 2026-07-27 | v0.13.0: added per-engine limits (Gladia streaming-only, Google Cloud STT 60 s cap, Voxtral no translation) and streaming finalize failover to batch. |
 | 2026-09-07 | v0.13.1: Gladia batch transcription now works (v2 protocol) and Google Cloud STT segments recordings over 60 s instead of rejecting them; added the per-engine language-selection matrix (Google Cloud STT, Speechmatics and Sherpa Canary refuse Auto; Cloudflare ASR and non-Canary Sherpa models refuse an explicit language) with an upgrade warning. |
+| 2026-09-08 | v0.13.2: added the trailing-hallucination trim for the Whisper-family cloud engines (per-segment silence probability, skipped under aggressive short-clip transcription) and the Soniox async changes (`stt-async-v5`, adaptive polling, background cleanup drained on deactivate). |

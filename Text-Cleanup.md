@@ -38,7 +38,7 @@ Separately from the cleanup levels above, a deterministic post-processing step c
 | "dreiundzwanzig" | `23` |
 | "veintitrés" | `23` |
 
-It is controlled by **Normalize spoken numbers to digits** in **Settings → [[Dictation]]** and is **on by default**. Parsers ship for **English, German, and Spanish** only; other transcription languages pass through unchanged.
+It is controlled by **Normalize spoken numbers to digits** in **Settings → [[Dictation]]** and is **on by default**. Parsers ship for **English, German, and Spanish** only; other transcription languages pass through unchanged. When no language is reported at all — the sherpa-onnx Parakeet models report none, and **Auto** counts as no information — the English parser is used (since v0.13.2; earlier releases skipped the text). A known language without a parser still passes through untouched, so set the language explicitly when you dictate German or Spanish through an engine that reports none.
 
 The parser is deliberately conservative — it won't rewrite text that is already adjacent to digits, and it leaves bare scale words alone — so ordinary prose isn't mangled. Because it runs as its own stable-ordered pipeline step, it applies at every cleanup level, including `None`, and to file-transcription and recorder output as well as dictation.
 
@@ -135,3 +135,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Added style-preset resolution table and smart-formatting flag, documented the built-in Medium/High prompts and Light-first/fallback behavior, attributed deterministic formatting to the Light pass, and expanded developer-safe formatting (casing, emails, code tokens, symbol map). |
 | 2026-07-27 | v0.12.1: documented the deterministic spoken-number normalization step (en/de/es, on by default) and that a failed translation aborts the dictation instead of emitting the source text. |
+| 2026-09-08 | v0.13.2: spoken-number normalization falls back to the English parser when no language is reported (Parakeet, Auto); a known language without a parser still passes through. |
