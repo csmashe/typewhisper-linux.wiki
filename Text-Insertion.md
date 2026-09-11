@@ -67,6 +67,12 @@ Text insertion relies on session-appropriate desktop tools:
 
 The right typing backend is selected per session. Since v0.13.1 `xdotool` is **not** used for typing or paste in a Wayland session at all, including for XWayland apps: it drives XTEST, which cannot reach native Wayland surfaces, yet exits `0` either way — so keeping it in the chain meant an insertion could be reported as successful when nothing arrived. (It is still used as a last-resort active-window provider on Wayland, where it can only see XWayland windows. A wrong answer there is not harmless: the detected process also drives profile matching, whether the target is treated as a terminal, how multi-line text is delivered, and whether paste is sent as `Ctrl+V` or `Ctrl+Shift+V`.) See [[Wayland notes|Wayland-Notes]] for which backend is tried first on wlroots compositors versus GNOME / KDE Wayland, and for the `ydotool` daemon and `input`-group requirements.
 
+## Lock paste to the initial text field (v0.14.1)
+
+Enable **Lock paste to the initial text field** in [[Dictation]] to remember the focused field when recording starts and restore it before pasting. This is useful when focus changes while you dictate. If the field is no longer available or cannot be restored safely, the result stays on the clipboard instead of being pasted into the current field.
+
+The option is off by default and needs a running AT-SPI listener. In this release that listener is enabled through **Learn corrections from other apps**, so that prerequisite also enables correction learning. The option is unavailable when the listener is not running. It depends on the target application's accessibility support and does not guarantee insertion into every application.
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — typing backend selection and Wayland setup.
@@ -83,3 +89,4 @@ The right typing backend is selected per session. Since v0.13.1 `xdotool` is **n
 | 2026-06-17 | Added Text insertion screenshot. |
 | 2026-07-27 | v0.13.0: documented the clipboard-paste ordering (read-back before Ctrl+V, auto-enter gated on delivery, confirmed clipboard restore), terminal multi-line routing, and the fail-closed `ydotool` privileged setup. |
 | 2026-09-07 | v0.13.1: `xdotool` dropped from the Wayland typing chain (still a last-resort active-window provider), paste confirmation narrowed to the actual paste, non-text clipboard contents disclosed instead of lossily restored, helper subprocesses time-bounded, and the terminal Ctrl+Shift+V fallback message documented. |
+| 2026-09-11 | v0.14.1: documented opt-in focused-field paste and its accessibility/correction-learning prerequisite. |

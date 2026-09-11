@@ -58,7 +58,15 @@ TypeWhisper ships built-in term packs that you can enable or disable with toggle
 
 ## Vocabulary boosting
 
-Vocabulary boosting from the dictionary is applied in the dictation post-processing pipeline, so your terms and corrections shape the text after transcription. This works alongside dictionary corrections during the same post-processing stage. Next to the boosting toggle, a status line reports how many terms are eligible — e.g. "N active term(s) available for boosting" (or "No active terms available for boosting" when there are none).
+Vocabulary boosting supplies terms to a supporting transcription engine before recognition. Dictionary corrections then rewrite the recognized text during post-processing. Next to the boosting toggle, a status line reports how many terms are eligible — e.g. "N active term(s) available for boosting" (or "No active terms available for boosting" when there are none).
+
+## Pattern matching and replacement escapes (v0.14.1)
+
+A correction can opt into **Regular expression** matching. Otherwise the original phrase is literal. Replacement escapes include `\s` (space), `\n` (line break), `\r` (carriage return), `\t` (tab), and `\` (backslash). Escape expansion is tracked per entry; existing literal entries, imports without the flag, API writes, and learned corrections keep their prior literal behavior.
+
+Regex replacement capture tokens such as `$1` and `$&` remain literal text. Invalid patterns are reported in the editor, and an invalid or slow stored pattern cannot prevent later corrections from running. CSV exports/imports preserve the regex and escape flags; literal and regex corrections are separate identities.
+
+Vocabulary terms are supplied to supporting transcription engines before recognition, subject to the engine's term budget. This differs from corrections, which rewrite recognized text.
 
 ## Related pages
 
@@ -78,3 +86,4 @@ Vocabulary boosting from the dictionary is applied in the dictation post-process
 | 2026-06-17 | Fixed the entry source label (`CorrectionSuggestion`, not `Correction`); added the correction-vs-term distinction, CSV import/export, per-entry case-sensitive and enable toggle, the active-terms boosting status, and the 0–999 priority / sort order. |
 | 2026-07-27 | v0.13.0: documented corrections learned automatically from edits made in other apps, and the Undo action on the learned-correction toast. |
 | 2026-09-07 | v0.13.1: CSV correction imports merge on a case-insensitive Original (last row wins) instead of skipping duplicates; vocabulary terms still skip. |
+| 2026-09-11 | v0.14.1: documented regex rules, replacement escapes, CSV flags, and provider term budgets. |

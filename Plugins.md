@@ -13,7 +13,7 @@ This branch uses the following plugin categories:
 | Transcription engines | Add local or cloud speech-to-text engines. | See [[Transcription engines|Transcription-Engines]] |
 | LLM providers | Add an LLM for prompt processing, cleanup, and memory. | See [[LLM providers|LLM-Providers]] |
 | Action plugins | Run custom actions from transcriptions or prompt results. | Linear, Obsidian |
-| Post-processing plugins | Transform text after transcription. | Script |
+| Post-processing plugins | Transform text after transcription. | Script, Filler Words |
 | Memory storage plugins | Persist and recall extracted memory entries. | FileMemory, OpenAiVectorMemory |
 | Companion plugins | Observe app/plugin events and react. | Webhook |
 | TTS providers | Add spoken-feedback voices that read text back. | Supertonic TTS (local), OpenAI, xAI |
@@ -78,6 +78,12 @@ Since v0.13.1 the settings UI is steadier while you are editing:
 - Some plugins may depend on external binaries, API keys, local model files, or services that must be configured separately.
 - Plugins have been ported but are not all used day to day, so they are not guaranteed to all work 100%. If you find one with issues, open an issue or a pull request.
 
+## Enabled and Disabled tabs (v0.14.1)
+
+The Plugins page separates extensions into **Enabled** and **Disabled** tabs, each with a count and an empty state. Switching a plugin's activation keeps its settings and expansion state. The bundled **Filler Words** plugin is a configurable local post-processor; enable it here to use it.
+
+The updated OpenAI plugin requires host **0.14.1 or later** because it references the new dictionary-budget SDK type. Upgrade TypeWhisper before installing that plugin independently.
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -98,3 +104,4 @@ Since v0.13.1 the settings UI is steadier while you are editing:
 | 2026-07-27 | v0.13.0: noted atomic plugin settings/secret persistence, the save-failure message, and that a failed load no longer wipes the store. |
 | 2026-09-07 | v0.13.1: documented manifest-driven locality/category badges, the settings-UI behaviour (drafts survive refresh, dropdowns match Save, Show values, isolated providers), and content-verified bundled-plugin repair. |
 | 2026-09-08 | v0.13.2: noted the seven bundled plugins that now declare a minimum host version. |
+| 2026-09-11 | v0.14.1: documented activation tabs, Filler Words, and the OpenAI host minimum. |

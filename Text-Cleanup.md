@@ -118,6 +118,16 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 
 ![The Auto Clean Up Text prompt action open in the editor, showing its system prompt](images/prompts-editor.png)
 
+## Spoken formatting and output variants (v0.14.1)
+
+The new microphone-dictation strategy is separate from the cleanup level: **Automatic**, **Native only**, or **Fallback only**. It has English, German, Spanish, and Russian rules for spoken punctuation and layout commands. Use the Dictation verification panel to save an override for a specific engine/model/language combination. Native only leaves conversion to the engine; Fallback only applies local rules. Automatic combines provider output with the local fallback. This strategy does not run on file transcription or HTTP uploads.
+
+Output spelling defaults to **As transcribed**. English supports US and UK variants. Swiss German replaces `ß` with `ss`; Germany and Austria currently preserve the spelling. Literal tokens and dictionary replacements are protected from regional rewriting.
+
+**Keep punctuation in short utterances** is on by default. Turning it off strips model-added greeting commas and final punctuation from one- or two-word utterances.
+
+For a separately configurable local filler filter, enable the **Filler Words** plugin; see [[Other plugins|Other-Plugins]].
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — prompt actions, provider overrides, and the prompt palette.
@@ -136,3 +146,4 @@ The canonical copy lives in code at `src/TypeWhisper.Core/Services/FirstRunDefau
 | 2026-06-17 | Added style-preset resolution table and smart-formatting flag, documented the built-in Medium/High prompts and Light-first/fallback behavior, attributed deterministic formatting to the Light pass, and expanded developer-safe formatting (casing, emails, code tokens, symbol map). |
 | 2026-07-27 | v0.12.1: documented the deterministic spoken-number normalization step (en/de/es, on by default) and that a failed translation aborts the dictation instead of emitting the source text. |
 | 2026-09-08 | v0.13.2: spoken-number normalization falls back to the English parser when no language is reported (Parakeet, Auto); a known language without a parser still passes through. |
+| 2026-09-11 | v0.14.1: added the microphone spoken-formatting strategy, regional spelling, short-utterance punctuation, and Filler Words plugin. |

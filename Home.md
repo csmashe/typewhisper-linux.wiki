@@ -6,6 +6,10 @@ Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, 
 
 TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
 
+## New in 0.14.1
+
+See [[Release 0.14.1|Release-0.14.1]] for multilingual dictation, formatting, statistics, paste, dictionary, and provider changes. Existing screenshots may show earlier layouts.
+
 ## New here? Start with these
 
 - **[[Installation]]** — AppImage, `.deb`, `.rpm`, tarball, or build from source.
@@ -57,3 +61,4 @@ TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](http
 | 2026-07-27 | v0.13.0: added the correction-learning highlight, plus session-lock, paste-ordering, restore-validation, and atomic-write behavior across the platform pages. |
 | 2026-09-07 | v0.13.1: a hardening release — `typewhisper-cli` now ships in every package and the local API authenticates over an owner-only socket, secrets moved to a random per-user key, keyboard access became revocable, and Gladia/Voxtral/long Google Cloud STT recordings now work. Updated across the CLI, API, hotkey, Wayland, plugin, backup, and packaging pages. |
 | 2026-09-08 | v0.13.2: a maintenance release porting the upstream v1.0.5–v1.0.9 fixes — truncated LLM replies are rejected, reasoning output is stripped with a new OpenAI-Compatible **Thinking Mode**, trailing Whisper hallucinations are trimmed, number normalization works without a reported language, and Soniox async transcription is faster. Updated across the LLM provider, transcription engine, text cleanup, dictation, API, plugin, and SDK pages. |
+| 2026-09-11 | Documented v0.14.1: language hints, spoken formatting, aggregate statistics, focused-field paste, dictionary/profile controls, and provider updates. |

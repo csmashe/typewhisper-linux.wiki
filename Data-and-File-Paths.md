@@ -15,7 +15,8 @@ Everything below is relative to that base path unless otherwise noted.
 | Path | Contents |
 | --- | --- |
 | `settings.json` | Your app settings (the JSON document edited through the settings UI). |
-| `Data/typewhisper.db` | The local database, including transcription history. |
+| `history.json` | Retained transcription history. |
+| `usage-statistics.json` | Daily aggregate usage counts and breakdowns (v0.14.1). History deletion or retention changes do not remove these aggregates. |
 | `Logs/` | Application log files. |
 | `Plugins/` | Installed and bundled plugins. See [[Plugins]]. |
 | `Audio/` | Session audio captures (WAV). |
@@ -79,3 +80,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | 2026-06-24 | v0.11.0: noted that the `Runtimes/` CUDA cache can be cleared in-app via Clear GPU runtime. |
 | 2026-07-27 | v0.13.0: documented the enforced `0700` directory permissions (startup fails closed) and atomic, rollback-on-failure writes across every user-data store. |
 | 2026-09-07 | v0.13.1: added `secret-protection.key` (and what happens if it goes missing), the API socket and discovery file, and the installed CLI payload; noted owner-only recordings and TTS output, and that the socket fallback moved from `/tmp/typewhisper-$UID` to `Runtime/` under the base path. |
+| 2026-09-11 | v0.14.1: added the aggregate usage-statistics file and corrected the history storage path. |

@@ -66,6 +66,10 @@ With it **off**, your edits still generate suggestions, but they are surfaced in
 
 _Once a correction is learned, it appears in the [[Dictionary]] with a `CorrectionSuggestion` source (`Correction` is the entry type, not its source) — see the entry screenshot on the [[Dictionary]] page._
 
+## History retention versus usage counts (v0.14.1)
+
+The [[Dashboard]] now stores aggregate usage separately from transcript history. Deleting entries, shortening history retention, or disabling history saving does not erase or stop those counts. The separate `usage-statistics.json` store contains daily counts and app/language/model/hour breakdowns rather than transcript text. Recent activity and history-derived reliability/assist details still depend on the history you retain.
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -85,3 +89,4 @@ _Once a correction is learned, it appears in the [[Dictionary]] with a `Correcti
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-07-08 | v0.12.0: documented the Inspect / view-source panel (raw→final diff, per-call provenance with local-vs-cloud badge and response) and its opt-in capture setting, plus spoken commands appearing here with a Command badge. |
 | 2026-09-07 | v0.13.1: History, Dashboard, and About now render timestamps in your local time zone (they were previously shown as UTC). |
+| 2026-09-11 | v0.14.1: clarified that history retention does not clear or disable aggregate usage statistics. |

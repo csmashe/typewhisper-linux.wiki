@@ -104,6 +104,12 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 - `matched-app=none` means the browser is not exposing AT-SPI.
 - `result=null` with a non-null `best-score` means the walker reached the address bar but did not recognise it.
 
+## Matching mode and language hints (v0.14.1)
+
+When a profile contains both app and website rules, choose **App and website** to require both, or **App or website** to accept either. Existing profiles preserve the former behavior. A profile with only one rule type continues to use that rule type.
+
+The input-language override can carry an ordered list of language hints instead of a single code. Leave the override unset to inherit the global Dictation list. Provider capability still determines whether all hints can be sent natively; see [[Dictation]].
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -120,3 +126,4 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Documented per-profile Hotkey behavior (Start dictation / Process selected text) and folded Style preset, Cleanup override, and Developer formatting override into Overrides. |
 | 2026-09-07 | v0.13.1: profile hotkeys are validated (unparseable chords, conflicts, missing prompt-action target) and inactive bindings are listed with a reason; save failures are surfaced. |
+| 2026-09-11 | v0.14.1: added app-and/or-website matching and ordered input-language overrides. |

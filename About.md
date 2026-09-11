@@ -46,6 +46,10 @@ AT-SPI URL walk: process=firefox matched-app='Firefox' nodes-walked=N best-score
 
 In those entries, `matched-app=none` means the browser is not exposing AT-SPI, and `result=null` with a non-null `best-score` means the walker reached the address bar but did not recognize it. See [[Wayland notes|Wayland-Notes]] for enabling browser URL detection, and [[Troubleshooting]] for working through common problems.
 
+## Project links and install location (v0.14.1)
+
+About provides project/support links and an **Open install location** action. Use the install-location action to find the application files associated with the running build; it is separate from the user data directory described in [[Data and file paths|Data-and-File-Paths]].
+
 ## Related pages
 
 - [[Roadmap]] — planned work, including in-place self-update.
@@ -61,3 +65,4 @@ In those entries, `matched-app=none` means the browser is not exposing AT-SPI, a
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Added About page screenshot. |
 | 2026-06-17 | Corrected license to GPL-3.0-or-later; documented the four update states, the Export Diagnostics button, and the Clear error-log button. |
+| 2026-09-11 | v0.14.1: documented project/support links and opening the install location. |

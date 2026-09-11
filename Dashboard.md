@@ -6,7 +6,7 @@ The Dashboard gives you an at-a-glance summary of your dictation activity. It co
 
 ## Time range
 
-A **Weekly / Month / All Time** selector at the top scopes every tile on the page. Weekly counts the last 7 days, Month the last 30, and All Time the full history. Your choice is remembered between sessions.
+A **Weekly / Month / All Time** selector at the top scopes every tile on the page. Weekly counts the last 7 days, Month the last 30, and All Time all available aggregate days. Your choice is remembered between sessions.
 
 ## Headline tiles
 
@@ -69,11 +69,19 @@ A list of your most recent transcriptions in the period, each showing a preview,
 
 A card at the bottom re-runs the [[Setup Wizard|Setup-Wizard]] to reconfigure your model, microphone, and hotkeys.
 
+## Aggregate statistics and history (v0.14.1)
+
+Headline usage totals, streaks, activity days, languages, models, and hour-of-day counts now use a separate aggregate store. Available history is imported once when the store initializes; already-deleted history cannot be recovered. Calendar summaries refresh at local midnight, including daylight-saving transitions.
+
+**History deletion, retention limits, and disabling history saving do not erase or stop aggregate counts.** Aggregates contain counts and breakdowns rather than transcript text and live in `usage-statistics.json` under the app data directory.
+
+Recent activity, insertion reliability, and writing-assist details still depend on retained history. They can therefore cover less data than the headline totals. Language/model breakdowns and the activity/hour views help explore the aggregate data across the selected period.
+
 ## Related pages
 
 - [[Dictation]] — the workflow that feeds these metrics.
 - [[Text insertion|Text-Insertion]] — affects the insertion-reliability metric.
-- [[History]] — the underlying record of your transcriptions.
+- [[History]] — retained transcripts and the source of recent-activity details.
 - [[Profiles]] — per-app and per-URL behavior reflected in top apps.
 
 ---
@@ -86,3 +94,4 @@ A card at the bottom re-runs the [[Setup Wizard|Setup-Wizard]] to reconfigure yo
 | 2026-06-17 | Added Dashboard screenshots. |
 | 2026-06-17 | Removed the Origin column from the tiles table. |
 | 2026-06-17 | Corrected the insertion-reliability definition to the success-rate formula; documented the time-range selector, the Words headline tile, the four insertion sub-metrics, the writing-assist counters, the Activity list, the Open-Wizard card, and the 40-WPM time-saved calculation. |
+| 2026-09-11 | v0.14.1: documented persistent aggregate totals, calendar views, and the distinction from retained-history details. |

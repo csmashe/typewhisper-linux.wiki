@@ -41,6 +41,14 @@ Related per-provider fixes in the same release:
 - **Gemma Local** uses the model the host asked for instead of whichever one it had loaded, and no longer forces its output back into the input language when you asked for a translation.
 - **OpenAI-Compatible** normalizes saved model selections against each server's own catalog (a model from a previously configured server no longer sticks around as an invalid selection), persists repaired profile IDs, and lets you clear a profile's API key — previously an entered key could not be removed, only replaced.
 
+## Catalogs and request settings (v0.14.1)
+
+**OpenAI** discovers language and audio models in API-key mode and keeps saved/default selections when catalog refresh fails. ChatGPT login continues to load the models available to the account for prompt processing; transcription and TTS still require an API key.
+
+**Gemini** key validation discovers compatible Gemini and Gemma chat models. Built-in Gemini aliases remain available as a fallback. Reasoning controls are sent only for models that support them.
+
+**OpenAI-Compatible** endpoints expose an **LLM Request Timeout** setting. Configure it per endpoint to allow longer responses from slower servers; the settings editor displays and validates the supported range.
+
 ## Related pages
 
 - [[Prompts]] — prompt actions, provider overrides, and the prompt palette that LLM providers drive.
@@ -74,3 +82,4 @@ A DeepInfra base URL gets `reasoning_effort` (`none` / `high`) instead, which is
 | 2026-06-17 | Added LLM Providers and OpenAI Compatible screenshots. |
 | 2026-09-07 | v0.13.1: added the streamed-reply reliability section (terminal-event validation extended to the Claude/xAI/ChatGPT readers and consolidated onto one SSE decoder; the shared OpenAI-compatible helper already had it) and the ChatGPT OAuth, Gemma Local, and OpenAI-Compatible profile fixes. |
 | 2026-09-08 | v0.13.2: added the truncated-reply rejection (scaled output budget, token-limit finish reasons treated as errors, the OpenAI-Compatible/xAI/ChatGPT exceptions), `<think>` stripping on batch and streamed replies, Groq's hidden Qwen reasoning, and the OpenAI-Compatible **Thinking Mode** table. |
+| 2026-09-11 | v0.14.1: documented OpenAI/Gemini catalog discovery and per-endpoint LLM timeouts. |

@@ -118,6 +118,16 @@ Several dictation features depend on external desktop tools. When a tool is miss
 
 Clipboard-backed auto-paste and text delivery rely on additional tools — see [[Text insertion|Text-Insertion]] and [[Wayland notes|Wayland-Notes]].
 
+## Additional languages and formatting (v0.14.1)
+
+The **Additional languages** list supplies ordered hints after the main spoken language. Engines with native multi-language support receive the full list; other engines use the primary language, with extra prompt hints where supported. Existing single-language selections migrate automatically. [[Profiles]] can override the ordered list.
+
+**Spoken formatting** offers Automatic, Native only, and Fallback only for microphone dictation. Automatic is the default. The verification panel lets you test punctuation and layout commands and save a choice for the current engine, model, and language. Local rules cover English, German, Spanish, and Russian; see [[Text cleanup|Text-Cleanup]].
+
+You can also choose US/UK English or Swiss German spelling and turn off **Keep punctuation in short utterances** to remove model-added greeting commas and final punctuation from one- or two-word utterances. Defaults preserve the transcribed spelling and keep punctuation.
+
+**Lock paste to the initial text field** is off by default. It restores the field focused when dictation began before pasting; if restoration fails, the text remains on the clipboard. It needs the running accessibility listener provided by **Learn corrections from other apps**. Turning on that prerequisite also enables correction learning. See [[Text insertion|Text-Insertion]].
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -141,3 +151,4 @@ Clipboard-backed auto-paste and text delivery rely on additional tools — see [
 | 2026-07-27 | v0.13.0: documented **Learn corrections from other apps** — how it observes edits, its password/similarity/widening guards, the learned-correction toast with Undo, and the accessibility-bridge setup. |
 | 2026-09-07 | v0.13.1: a learned-correction **Undo** that fails to persist now reports the failure instead of silently doing nothing. |
 | 2026-09-08 | v0.13.2: number normalization assumes English when no language is reported; the aggressive short-clip option also bypasses the new trailing-hallucination trim (see [[Transcription engines|Transcription-Engines]]). |
+| 2026-09-11 | v0.14.1: documented ordered language hints, spoken formatting, output variants, and optional focused-field paste. |

@@ -19,7 +19,12 @@ Post-processing plugins transform text after transcription.
 
 | Plugin | Description |
 | --- | --- |
+| `Filler Words` | Removes configurable filler words locally using language-specific lists. |
 | `Script` | Runs a user-editable list of scripts through a selectable shell (`bash`/`sh`/`pwsh`, default `bash`), feeding the text on stdin and using each script's stdout as the new text, with a 5-second per-script timeout. |
+
+### Filler Words (v0.14.1)
+
+Enable **Filler Words** from [[Plugins]] to apply a configurable local filler filter after transcription. Edit the word list in its settings and use Reset to restore the defaults. Language-scoped entries use lines such as `en: um, uh` and `de: äh, ähm`; unscoped entries apply across languages. The built-in lists cover English, German, Spanish, and Russian. This configuration is independent of provider-side filler cleanup, such as ElevenLabs' option.
 
 ## Memory storage plugins
 
@@ -71,3 +76,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-06-17 | Added Actions / Memory plugins screenshot. |
 | 2026-06-17 | Replaced one-line plugin descriptions with source-verified behavior (Linear, Obsidian, Script, Webhook); added TTS providers section. |
 | 2026-09-07 | v0.13.1: noted Obsidian vault containment and race-safe note saves, and that Webhook header values are now stored as host secrets. |
+| 2026-09-11 | v0.14.1: added the configurable local Filler Words post-processor. |

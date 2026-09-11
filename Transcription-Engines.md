@@ -72,6 +72,14 @@ Engines now declare whether they accept **Auto** (automatic detection), an **exp
 
 > **Check your saved settings after upgrading.** A language choice that these engines previously ignored — Auto on Google Cloud STT or Speechmatics, or an explicit language on Parakeet or Cloudflare ASR — will now produce an error telling you what to choose instead. The same applies to `--language` in the [[CLI]] and `language` over the [[HTTP API|HTTP-API]].
 
+## Provider settings in v0.14.1
+
+- **ElevenLabs:** Automatic uses real-time transcription when enabled, with REST fallback; REST only uploads the complete recording. Filler/stumble cleanup applies to real-time and REST requests. Audio-event tags and speaker count apply only to REST; zero speakers means automatic, and explicit counts are 1–32.
+- **Soniox:** choose United States, European Union, Japan, or India under **Data region**. Testing the key can switch to the region accepted by its project. Ordered language hints are supported for batch and streaming requests.
+- **OpenAI:** API-key validation discovers available language and audio models. Catalog failures preserve saved/default model choices. The selected model determines which language parameters, translation mode, and realtime behavior are supported. ChatGPT login remains for prompt processing; transcription requires an API key.
+
+Additional languages are supplied as ordered hints; see [[Dictation]]. Engines without native multi-hint support retain the primary-language path. Gemini's update in this release is for LLM model discovery; Gemini transcription is not included.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -99,3 +107,4 @@ Batch transcription uses the `stt-async-v5` model, polls for the result with a d
 | 2026-07-27 | v0.13.0: added per-engine limits (Gladia streaming-only, Google Cloud STT 60 s cap, Voxtral no translation) and streaming finalize failover to batch. |
 | 2026-09-07 | v0.13.1: Gladia batch transcription now works (v2 protocol) and Google Cloud STT segments recordings over 60 s instead of rejecting them; added the per-engine language-selection matrix (Google Cloud STT, Speechmatics and Sherpa Canary refuse Auto; Cloudflare ASR and non-Canary Sherpa models refuse an explicit language) with an upgrade warning. |
 | 2026-09-08 | v0.13.2: added the trailing-hallucination trim for the Whisper-family cloud engines (per-segment silence probability, skipped under aggressive short-clip transcription) and the Soniox async changes (`stt-async-v5`, adaptive polling, background cleanup drained on deactivate). |
+| 2026-09-11 | v0.14.1: documented ElevenLabs controls, Soniox regions, OpenAI discovery, and ordered hints. |

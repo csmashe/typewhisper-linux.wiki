@@ -232,6 +232,14 @@ with a `manifest.json` beside the built DLL:
 - The build/publish output — the DLL, its dependencies, `manifest.json`, and `Localization/` — is what the host loads. Bundled plugin sources live under `plugins/`; release builds run `scripts/deploy-linux-plugins.sh` to publish and stage them.
 - At runtime, plugins are loaded from the user plugin directory (`~/.local/share/TypeWhisper/Plugins/` on typical setups). See [[Plugins]] and [[Data and file paths|Data-and-File-Paths]].
 
+## Ordered language hints and dictionary budgets (v0.14.1)
+
+`ITranscriptionEngineRole` adds `SupportsLanguageHints` and the ordered-hint methods `TranscribeWithLanguageHintsAsync`, `StartStreamingWithLanguageHintsAsync`, and `TranscribeStreamingWithLanguageHintsAsync`. Default implementations call the existing single-language methods with the first nonblank hint. Advertise native multi-hint support only when the provider consumes the complete ordered list.
+
+`DictionaryTermsBudget` describes count, per-term character/word, and total-character limits. `PluginDictionaryTerms` normalizes, clips, and formats terms to those limits. `ITranscriptionEngineRole.DictionaryTermsBudget` defaults to null, which allows the host's default budget policy. The SDK's default prompt budget is 600 characters.
+
+A plugin referencing these new SDK types needs a compatible host. The bundled OpenAI manifest now requires **0.14.1**. Existing interface implementations retain their default single-language behavior.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -251,3 +259,4 @@ with a `manifest.json` beside the built DLL:
 | 2026-06-23 | v0.10.0: documented the on-demand CUDA provisioning members (`ProvisionsCudaRuntimeOnDemand`, `IsCudaRuntimeProvisioned`, `EnsureCudaRuntimeReadyAsync`) and the progress-reporting `LoadModelAsync` overload. |
 | 2026-09-07 | v0.13.1: documented the full `categories` value set and `networkAccess`, both authoritative and required for bundled plugins, and `minHostVersion` failing closed; added per-subscription event-bus ordering/non-reentrancy and coalescing (with its limits), the reserved `secret:` namespace, asset-root-aware CUDA libraries, fail-closed downloads, and the selection-identifier grammar. |
 | 2026-09-08 | v0.13.2: documented the `OpenAiChatRequestOptions` overloads and their reserved-field rule, `LlmOutputTokenBudget`, `LlmResponseTruncationGuard`, `PluginRequestException`, per-segment `NoSpeechProbability`, and the `minHostVersion: 0.13.2` declared by the seven plugins built on the new API. |
+| 2026-09-11 | v0.14.1: documented the language-hint methods, term-budget helpers, and OpenAI host compatibility. |

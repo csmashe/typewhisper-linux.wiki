@@ -193,6 +193,12 @@ Separate from `/v1/dictionary/terms`, the corrections endpoints manage find→re
 - **Uploads to `POST /v1/transcribe` are capped at 100 MB.** Use `/v1/transcribe/local-file` for anything larger — it takes a path and uploads nothing.
 - **JSON request bodies are capped at 1 MiB** (`413` `Request body too large` above it). This is new in v0.13.1 and is much lower than the previous allowance, so a bulk `PUT /v1/dictionary/terms` import that used to succeed may now need splitting across several requests.
 
+## Ordered language hints (v0.14.1)
+
+For multipart transcription, repeat `language_hint` in the desired order. JSON requests use a `languageHints` array. If `language` is supplied, it is the primary selection and is prepended when normalizing the hint list. Without explicit hints, the global Dictation hints are used. Without an explicit `language`, the primary selection still derives from the global settings even when a request provides its own hint list.
+
+Native multi-hint support depends on the engine. Other engines use the primary-language path and may receive extra hints through a supported prompt. Hints do not bypass the engine's Auto/explicit-language restrictions. Profile responses also expose `inputLanguageHints`.
+
 ## Related pages
 
 - [[General settings|General-Settings]] — enable the API, set the port, and configure the bearer token.
@@ -209,3 +215,4 @@ Separate from `/v1/dictionary/terms`, the corrections endpoints manage find→re
 | 2026-06-17 | Documented local-file transcribe, dictation result polling, dictionary corrections, full status fields, and discovery file. |
 | 2026-09-07 | v0.13.1: documented Kestrel hosting with the owner-only `api.sock` (SO_PEERCRED-checked) beside the loopback TCP endpoint, all-or-nothing startup, discovery schema v2, the bearer token being mandatory and auto-generated, the disabled-when-unprotectable state, the local-file rejection responses, `400` for invalid `task` / `response_format`, the two-request concurrency limit and `429`, the 1 MiB JSON body cap, and `409` when enabling an invalid profile. |
 | 2026-09-08 | v0.13.2: `verbose_json` segments carry `noSpeechProbability`. |
+| 2026-09-11 | v0.14.1: clarified ordered hints, primary-language precedence, and profile inputLanguageHints. |
