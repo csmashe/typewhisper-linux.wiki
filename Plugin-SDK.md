@@ -240,6 +240,15 @@ with a `manifest.json` beside the built DLL:
 
 A plugin referencing these new SDK types needs a compatible host. The bundled OpenAI manifest now requires **0.14.1**. Existing interface implementations retain their default single-language behavior.
 
+## Additions in v0.15.1
+
+- `ITranscriptionEngineRole.StartStreamingWithLanguageHintsAndPromptAsync` accepts ordered language hints and provider prompt context. Its default implementation delegates to the existing language-hint streaming method.
+- `IStreamingSessionHealth.Fault` optionally exposes a thread-safe session fault, including failures that arrive after finalization returns.
+- `ProcessOneShotOptions` gains `MaximumStandardOutputBytes`, `MaximumStandardErrorBytes`, and `ClearInheritedEnvironment`. Output ceilings report `ProcessRunStatus.OutputLimitExceeded` and `ProcessOutputStatus.Truncated`.
+- The shared HTTP helpers classify provider failures and carry retry hints. Host LLM retries are bounded and apply only to eligible transient failures; an explicit non-transient classification must be preserved.
+
+Plugins using these new members should declare a suitable `minHostVersion` for the host they target.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -260,3 +269,4 @@ A plugin referencing these new SDK types needs a compatible host. The bundled Op
 | 2026-09-07 | v0.13.1: documented the full `categories` value set and `networkAccess`, both authoritative and required for bundled plugins, and `minHostVersion` failing closed; added per-subscription event-bus ordering/non-reentrancy and coalescing (with its limits), the reserved `secret:` namespace, asset-root-aware CUDA libraries, fail-closed downloads, and the selection-identifier grammar. |
 | 2026-09-08 | v0.13.2: documented the `OpenAiChatRequestOptions` overloads and their reserved-field rule, `LlmOutputTokenBudget`, `LlmResponseTruncationGuard`, `PluginRequestException`, per-segment `NoSpeechProbability`, and the `minHostVersion: 0.13.2` declared by the seven plugins built on the new API. |
 | 2026-09-11 | v0.14.1: documented the language-hint methods, term-budget helpers, and OpenAI host compatibility. |
+| 2026-09-13 | v0.15.1: documented streaming prompt context, session health, process-output limits, and failure classification. |

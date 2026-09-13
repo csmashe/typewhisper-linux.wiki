@@ -53,4 +53,5 @@
 - [[Contributing]]
 - [[License]]
 
+- [[Release 0.15.1|Release-0.15.1]]
 - [[Release 0.14.1|Release-0.14.1]]

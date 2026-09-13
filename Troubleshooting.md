@@ -107,6 +107,18 @@ Logs are stored under `Logs/` in the user data directory (`~/.local/share/TypeWh
 
 If you hit a setup-specific issue, please create an issue or pull request including your distribution, desktop environment, display server, reproduction steps, and any relevant logs (including the Error Log's AT-SPI walk diagnostics). See [[Contributing]].
 
+## A dictation failed or the selected provider is unavailable
+
+Check the failure entry in [[History]]. If its recording still exists, correct the reported provider or network issue and use **Retry**. Recovery copies the result to your clipboard. Audio is retained locally for 30 days by default; see [[Dictation]] for retention controls.
+
+An explicitly selected LLM provider is no longer silently replaced when unavailable. Enable or configure that provider, sign in again if needed, or explicitly choose another. For **Authenticated CLIs**, run **Validate** in Plugins after installing or signing in, and resolve any installation or capability warning shown. See [[LLM Providers|LLM-Providers]].
+
+## Help diagnose crashes and slow dictation
+
+**Sentry reporting is off by default.** We would appreciate you enabling **Advanced → Data → Send anonymous crash and performance reports**, especially if you are experiencing issues, then reproducing the problem. This sends error types and stack traces, app/system and provider metadata, and timing data; it does not send recordings, transcript or prompt text, clipboard contents, or API keys.
+
+You can disable it at any time; reporting stops immediately. See [[Advanced Settings|Advanced-Settings]] for the full details. Please still file an issue with reproduction steps and your Linux setup: anonymous reports do not include a persistent user/install identifier.
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — the Wayland-specific causes behind most of these symptoms.
@@ -128,3 +140,4 @@ If you hit a setup-specific issue, please create an issue or pull request includ
 | 2026-07-27 | v0.13.0: added FAQ entries for correction learning not learning (accessibility bridge, app coverage, the learning guards) and for dictation being stood down while the session is locked. |
 | 2026-09-07 | v0.13.1: added the protected-secrets migration notice — including bearer-token replacement and retirement of the legacy `groqApiKey`/`openAiApiKey` fields — plus the backup/API messages that come with it, and a section for CLI connection problems after the move to Unix-socket-only. |
 | 2026-09-08 | v0.13.2: noted that aggressive short-clip transcription also bypasses the trailing-hallucination trim. |
+| 2026-09-13 | v0.15.1: added recovery/provider troubleshooting and encouraged optional Sentry reporting for issues. |

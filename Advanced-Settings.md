@@ -1,6 +1,6 @@
 # Advanced Settings
 
-The Advanced page covers history retention, whether runs are saved, LLM prompt provenance capture, model memory behavior, long-term memory, and spoken feedback.
+The Advanced page covers history retention, whether runs are saved, LLM prompt provenance capture, model memory behavior, long-term memory, spoken feedback, and optional Sentry crash and performance reporting.
 
 ![The Advanced page: Memory (Enable memory), Recording (Auto-unload model, Spoken feedback + provider + voice), and the start of the Data section](images/advanced-settings.png)
 
@@ -71,6 +71,18 @@ Spoken feedback requires a system TTS backend — **espeak-ng**, **espeak**, or 
 
 _The **Spoken feedback** toggle, provider (Linux system voice), and voice selectors are shown in the Recording section of the screenshot at the top of this page._
 
+## Optional Sentry reports (v0.15.1)
+
+**Send anonymous crash and performance reports** is under **Advanced → Data** and is **off by default**. We would appreciate you turning it on, especially if you are having crashes, errors, or slow dictation, to help us diagnose problems across Linux setups.
+
+When you enable it, TypeWhisper sends reports to the Excel on the Web Sentry project. They include app version and install kind, OS/runtime and hardware details, engine/model names, error types and stack traces, startup/dictation timings, audio duration, and transcript character count.
+
+Reports exclude audio, transcript and prompt text, clipboard contents, window titles and URLs, API keys, exception message text, and persistent user/install identifiers. There is no offline report cache. Turning the switch off stops reporting immediately and discards queued reports.
+
+See the [Privacy Policy](https://github.com/csmashe/typewhisper-linux/blob/linux/docs/PRIVACY.md) for the full details. This switch controls Sentry diagnostics; cloud transcription and LLM providers still receive the inputs you choose to process through them.
+
+Recovery audio retention is a separate local-data setting under **Dictation → Recovery**; see [[Dictation]] and [[History]].
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -86,3 +98,4 @@ _The **Spoken feedback** toggle, provider (Linux system voice), and voice select
 | 2026-06-17 | Added Advanced settings screenshots. |
 | 2026-06-17 | Corrected auto-unload to a fixed dropdown and history retention to its real Duration options; added memory privacy caveat, spoken-feedback prerequisite, and save-to-history insertion note. |
 | 2026-07-08 | v0.12.0: documented the opt-in Capture LLM prompt provenance setting (feeds the History Inspect panel, requires history saving) and its privacy caveat. |
+| 2026-09-13 | v0.15.1: documented the default-off Sentry switch, diagnostic contents, immediate opt-out, and separate recovery retention. |

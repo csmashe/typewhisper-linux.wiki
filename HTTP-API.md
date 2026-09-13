@@ -199,6 +199,10 @@ For multipart transcription, repeat `language_hint` in the desired order. JSON r
 
 Native multi-hint support depends on the engine. Other engines use the primary-language path and may receive extra hints through a supported prompt. Hints do not bypass the engine's Auto/explicit-language restrictions. Profile responses also expose `inputLanguageHints`.
 
+## Failed dictations and history (v0.15.1)
+
+The API's history listing includes successful results; failed recovery entries are visible in the desktop [[History]] timeline instead. Use that page's **Retry** action while the saved recording remains available. Recovery copies its output to the clipboard rather than inserting it into the current application.
+
 ## Related pages
 
 - [[General settings|General-Settings]] — enable the API, set the port, and configure the bearer token.
@@ -216,3 +220,4 @@ Native multi-hint support depends on the engine. Other engines use the primary-l
 | 2026-09-07 | v0.13.1: documented Kestrel hosting with the owner-only `api.sock` (SO_PEERCRED-checked) beside the loopback TCP endpoint, all-or-nothing startup, discovery schema v2, the bearer token being mandatory and auto-generated, the disabled-when-unprotectable state, the local-file rejection responses, `400` for invalid `task` / `response_format`, the two-request concurrency limit and `429`, the 1 MiB JSON body cap, and `409` when enabling an invalid profile. |
 | 2026-09-08 | v0.13.2: `verbose_json` segments carry `noSpeechProbability`. |
 | 2026-09-11 | v0.14.1: clarified ordered hints, primary-language precedence, and profile inputLanguageHints. |
+| 2026-09-13 | v0.15.1: clarified that failed recovery entries are excluded from API history listings. |

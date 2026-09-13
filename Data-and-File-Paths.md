@@ -19,7 +19,7 @@ Everything below is relative to that base path unless otherwise noted.
 | `usage-statistics.json` | Daily aggregate usage counts and breakdowns (v0.14.1). History deletion or retention changes do not remove these aggregates. |
 | `Logs/` | Application log files. |
 | `Plugins/` | Installed and bundled plugins. See [[Plugins]]. |
-| `Audio/` | Session audio captures (WAV). |
+| `Audio/` | Dictation recovery captures (`dictation-*.wav`), retained for 30 days by default since v0.15.1. Excluded from settings backups. |
 | `Models/` | Downloaded local transcription models. Excluded from settings backup (re-downloadable). |
 | `Runtimes/` | NVIDIA CUDA runtime libraries fetched on demand the first time you use CUDA. Absent until then; re-downloadable, so safe to exclude from backups. The **Clear GPU runtime** action on the Dictation page deletes this cache to recover from a corrupt runtime. See [[GPU & CUDA|GPU-and-CUDA]]. |
 | `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. |
@@ -58,9 +58,15 @@ A few integration files live under your XDG config and runtime directories rathe
 | `~/.config/environment.d/typewhisper-accessibility.conf` | Written by the **Enable browser URL detection** flow on Wayland; sets `MOZ_ENABLE_ACCESSIBILITY=1` and `GTK_MODULES=gail:atk-bridge` for Firefox-family browsers. |
 | `/etc/udev/rules.d/61-typewhisper-input.rules` | Installed (via `pkexec`) by the **Enable keyboard access** flow so the Wayland evdev global-hotkey backend can read keyboard event nodes. Carries an ownership marker; removed cleanly on teardown. See [[Global hotkeys|Global-Hotkeys]]. |
 
-## Session audio cleanup
+## Recovery audio cleanup
 
-Session audio files are cleaned up on startup and shutdown. This means [[History]] retains the transcribed text without keeping WAV captures around indefinitely. If you want to keep a recording, use the [[Recorder]] page, which can save longer WAV captures (and an optional transcript sidecar text file) deliberately.
+Since v0.15.1, dictation captures under `Audio/dictation-*.wav` are retained for **30 days by default**, enabling **Play** and **Retry** in [[History]] across app restarts. Configure **Dictation → Recovery → Keep dictation recordings for recovery (days)** for 1–365 days, or `-1` to delete on exit and at the next startup.
+
+Expired captures and files without a history record are pruned at startup and shutdown. Cleanup preserves files when History cannot be read. Deleting a history entry also deletes its audio. To remove local dictation data, include these WAV files as well as the history store. For deliberate long-term recordings, use [[Recorder]].
+
+## Optional Sentry reporting
+
+Sentry crash and performance reporting is **off by default** and keeps no offline report cache on disk. Enabling it sends diagnostic metadata and timings, never audio or transcript text. Turning it off immediately discards queued reports. Local application logs and recovery recordings have their own storage rules above. See [[Advanced Settings|Advanced-Settings]] and the [Privacy Policy](https://github.com/csmashe/typewhisper-linux/blob/linux/docs/PRIVACY.md).
 
 ## Related pages
 
@@ -81,3 +87,4 @@ Session audio files are cleaned up on startup and shutdown. This means [[History
 | 2026-07-27 | v0.13.0: documented the enforced `0700` directory permissions (startup fails closed) and atomic, rollback-on-failure writes across every user-data store. |
 | 2026-09-07 | v0.13.1: added `secret-protection.key` (and what happens if it goes missing), the API socket and discovery file, and the installed CLI payload; noted owner-only recordings and TTS output, and that the socket fallback moved from `/tmp/typewhisper-$UID` to `Runtime/` under the base path. |
 | 2026-09-11 | v0.14.1: added the aggregate usage-statistics file and corrected the history storage path. |
+| 2026-09-13 | v0.15.1: updated recovery audio retention and explained Sentry reporting has no offline cache. |

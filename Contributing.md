@@ -78,6 +78,12 @@ Include the affected version/commit/package, your distribution, desktop environm
 
 This repository is a Linux desktop port forked from the upstream TypeWhisper project, which provides the macOS and Windows versions. If the TypeWhisper project releases an official Linux version, or if this port is merged into the main TypeWhisper branch, the maintainer plans to switch to the upstream Linux version instead. Until then, this branch is maintained as a practical Linux port.
 
+## Optional diagnostics for bug reports
+
+In v0.15.1, Sentry crash and performance reporting is **off by default**. We would appreciate you enabling **Advanced → Data → Send anonymous crash and performance reports**, especially when investigating an issue, and reproducing the problem. Reports contain diagnostic metadata, error types/stack traces, and timings, without recordings, transcript or prompt text, or API keys. Turn it off at any time to stop reporting immediately.
+
+See [[Advanced Settings|Advanced-Settings]] for the details. Please still include reproduction steps and your system setup in the issue; anonymous reports are a supplement to that information.
+
 ## Related pages
 
 - [[Plugin SDK|Plugin-SDK]] — interfaces and contracts for building plugins
@@ -92,3 +98,4 @@ This repository is a Linux desktop port forked from the upstream TypeWhisper pro
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Led security reporting with the security@typewhisper.com email; GitHub private reporting now the alternative. |
+| 2026-09-13 | v0.15.1: added guidance for optional Sentry diagnostics when reporting issues. |

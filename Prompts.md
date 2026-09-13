@@ -113,6 +113,12 @@ Prompt actions are the LLM half of the dictation cleanup workflow. The determini
 
 When a memory storage plugin is enabled alongside a configured LLM provider, durable facts extracted from eligible transcriptions can be recalled as context by future prompt actions. See [[Long-term memory|Memory]].
 
+## Required provider selections (v0.15.1)
+
+An explicitly selected default provider or per-action provider override must be available. Missing, disabled, unconfigured, or signed-out selections fail with an explanation naming the provider; TypeWhisper does not silently route the action to a different LLM. Fix its configuration or select another provider yourself.
+
+**Authenticated CLIs** adds signed-in provider tools as prompt-processing choices. See [[LLM Providers|LLM-Providers]] for setup, model availability, and data handling. Eligible transient failures receive bounded retries; a stream is not restarted after output has begun.
+
 ## Related pages
 
 - [[LLM providers|LLM-Providers]] — the providers prompt actions and cleanup run against.
@@ -134,3 +140,4 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 | 2026-06-17 | Documented the seeded preset actions and disabled Auto Clean Up Text, noted the screenshot shows renamed prompts, and added per-action provider/model override, hotkey, and manual-only options. |
 | 2026-07-08 | v0.12.0: documented spoken command mode — the keyphrase, edit-vs-create routing, the command-model picker, terminal/Neovim behavior, and history recording. |
 | 2026-09-07 | v0.13.1: prompt-action hotkeys are validated on entry, and an unavailable action plugin fails with an explanation instead of silently becoming plain text insertion. |
+| 2026-09-13 | v0.15.1: documented required provider selections, Authenticated CLIs, and retry boundaries. |

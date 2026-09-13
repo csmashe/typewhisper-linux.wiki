@@ -128,6 +128,10 @@ Output spelling defaults to **As transcribed**. English supports US and UK varia
 
 For a separately configurable local filler filter, enable the **Filler Words** plugin; see [[Other plugins|Other-Plugins]].
 
+## Provider failures and retries (v0.15.1)
+
+Medium/High cleanup can retry eligible temporary LLM failures up to twice. An explicitly selected unavailable provider is reported and is not replaced by another provider. Optional cleanup retains its Light-result fallback; a required prompt action or translation still must succeed. See [[LLM Providers|LLM-Providers]] for provider configuration and [[History]] for recovering a failed dictation.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — prompt actions, provider overrides, and the prompt palette.
@@ -147,3 +151,4 @@ For a separately configurable local filler filter, enable the **Filler Words** p
 | 2026-07-27 | v0.12.1: documented the deterministic spoken-number normalization step (en/de/es, on by default) and that a failed translation aborts the dictation instead of emitting the source text. |
 | 2026-09-08 | v0.13.2: spoken-number normalization falls back to the English parser when no language is reported (Parakeet, Auto); a known language without a parser still passes through. |
 | 2026-09-11 | v0.14.1: added the microphone spoken-formatting strategy, regional spelling, short-utterance punctuation, and Filler Words plugin. |
+| 2026-09-13 | v0.15.1: clarified bounded retries, selected-provider refusal, and optional Light fallback. |

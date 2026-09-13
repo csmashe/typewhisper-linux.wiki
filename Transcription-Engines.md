@@ -37,12 +37,15 @@ Cloud engines send audio to an external provider and require an API key.
 | `Gladia` | Yes |
 | `CloudflareAsr` | No |
 | `GoogleCloudStt` | No |
+| `MicrosoftAi` | No (Azure Speech fast transcription) |
+| `Meta` | Yes (Muse Voice) |
+| `Gemini` | Yes (Gemini Live) |
 
 ### Real-time streaming
 
 The engines marked above with real-time websocket streaming stream audio to the provider over a websocket so partial text can appear in the overlay as you speak, instead of re-uploading the growing buffer on a poll. The full streaming set is:
 
-`AssemblyAi`, `Deepgram`, `ElevenLabs`, `Gladia`, `OpenAi` (GPT Realtime), `Reson8`, `SmallestAi`, `Soniox`, `Speechmatics`, and `Xai`.
+`AssemblyAi`, `Deepgram`, `ElevenLabs`, `Gladia`, `OpenAi` (GPT Realtime), `Reson8`, `SmallestAi`, `Soniox`, `Speechmatics`, `Xai`, `Meta`, and `Gemini`.
 
 Streaming is enabled per session from the dictation settings and falls back to the batch polling preview when the engine or setting does not support it. See [[Dictation]] for how this surfaces in the recording overlay.
 
@@ -78,7 +81,21 @@ Engines now declare whether they accept **Auto** (automatic detection), an **exp
 - **Soniox:** choose United States, European Union, Japan, or India under **Data region**. Testing the key can switch to the region accepted by its project. Ordered language hints are supported for batch and streaming requests.
 - **OpenAI:** API-key validation discovers available language and audio models. Catalog failures preserve saved/default model choices. The selected model determines which language parameters, translation mode, and realtime behavior are supported. ChatGPT login remains for prompt processing; transcription requires an API key.
 
-Additional languages are supplied as ordered hints; see [[Dictation]]. Engines without native multi-hint support retain the primary-language path. Gemini's update in this release is for LLM model discovery; Gemini transcription is not included.
+Additional languages are supplied as ordered hints; see [[Dictation]]. Engines without native multi-hint support retain the primary-language path. Gemini's v0.14.1 update added LLM model discovery; v0.15.1 adds transcription as described below.
+
+## New providers in v0.15.1
+
+| Plugin | Setup and controls |
+| --- | --- |
+| **Microsoft AI** | Enter an Azure Speech endpoint or resource name and API key, then **Validate**. Select a MAI Transcribe model, Clean or Verbatim style, and optional speaker diarization. MAI Transcribe 2 is the default; 1.5 remains a fallback. Validate refreshes the Foundry catalog and reports unsupported regions. |
+| **Meta** | Enter a Meta API key and **Validate** to discover Muse Voice Transcribe and Muse Spark models. Choose the transcription model and optional speaker diarization. Batch and realtime paths support language hints and bounded dictionary keywords. |
+| **Google Gemini** | Configure the existing Gemini plugin's API key and validate it to refresh models. Choose a transcription model and Smart or Verbatim mode. `gemini-3.5-transcribe` handles uploaded audio and its live counterpart handles dictation previews. Ordered language hints and dictionary vocabulary are supported. |
+
+Microsoft AI is batch-only and does not support translation. It accepts WAV recordings shorter than two hours and smaller than 250 MB; supported regions and languages depend on the model and resource. The plugin validates these constraints and reports configuration errors.
+
+Gemini batch transcription uses Google's Files API and attempts to delete the uploaded file after processing. All three plugins send audio to their provider; the optional Sentry switch does not control these uploads. See [[Advanced Settings|Advanced-Settings]] for diagnostic-reporting privacy.
+
+Failed microphone dictations can be retried from [[History]] while their saved capture remains available.
 
 ## Related pages
 
@@ -108,3 +125,4 @@ Batch transcription uses the `stt-async-v5` model, polls for the result with a d
 | 2026-09-07 | v0.13.1: Gladia batch transcription now works (v2 protocol) and Google Cloud STT segments recordings over 60 s instead of rejecting them; added the per-engine language-selection matrix (Google Cloud STT, Speechmatics and Sherpa Canary refuse Auto; Cloudflare ASR and non-Canary Sherpa models refuse an explicit language) with an upgrade warning. |
 | 2026-09-08 | v0.13.2: added the trailing-hallucination trim for the Whisper-family cloud engines (per-segment silence probability, skipped under aggressive short-clip transcription) and the Soniox async changes (`stt-async-v5`, adaptive polling, background cleanup drained on deactivate). |
 | 2026-09-11 | v0.14.1: documented ElevenLabs controls, Soniox regions, OpenAI discovery, and ordered hints. |
+| 2026-09-13 | v0.15.1: added Microsoft AI, Meta, and Gemini transcription setup, realtime support, and provider data flows. |

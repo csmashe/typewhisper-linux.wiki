@@ -14,7 +14,7 @@ You can export the entries currently shown to **CSV**, **Markdown**, **JSON**, o
 
 Entry timestamps are shown in **your local time zone**. Before v0.13.1, History, the [[Dashboard]], and the [[About]] page rendered stored UTC values as though they were local, so entries appeared at the wrong time by your UTC offset.
 
-> **Play caveat:** an entry's **Play** button only works while its session WAV still exists on disk. Because dictation WAVs are deleted on shutdown, this is generally limited to entries from the same session.
+> **Audio availability:** **Play** and **Retry** require the entry's WAV to remain on disk. Since v0.15.1, dictation captures are retained for **30 days by default**; change this under **Dictation → Recovery**. Text can remain in History after its audio expires.
 
 > **Note:** History can contain personal or sensitive transcribed text. Treat it like any other record of what you have dictated, and use the retention controls below if you do not want transcriptions stored indefinitely.
 
@@ -49,8 +49,9 @@ tagged with a violet **"Command"** badge in the entry header so they're
 recognizable at a glance. The entry preview shows the result; the raw → final diff
 reads **source text → result** (the selected text for an edit, the command itself
 for a create), and the command's LLM request/response appears in the Inspect panel
-when provenance capture is on. Only commands that actually landed are stored —
-cancelled or failed commands are not.
+when provenance capture is on. Successful commands retain this presentation. Failed dictation runs can also have
+recovery entries with failure status, as described below; cancellation does not
+create a successful command result.
 
 ## Retention
 
@@ -69,6 +70,18 @@ _Once a correction is learned, it appears in the [[Dictionary]] with a `Correcti
 ## History retention versus usage counts (v0.14.1)
 
 The [[Dashboard]] now stores aggregate usage separately from transcript history. Deleting entries, shortening history retention, or disabling history saving does not erase or stop those counts. The separate `usage-statistics.json` store contains daily counts and app/language/model/hour breakdowns rather than transcript text. Recent activity and history-derived reliability/assist details still depend on the history you retain.
+
+## Recovering a dictation (v0.15.1)
+
+With **Save to history** enabled, failed transcription or processing runs appear in the timeline with a failure status and sanitized cause. They are excluded from successful-result exports, the local API's history listing, and the recent-transcriptions palette.
+
+1. Fix the reported issue, such as an unavailable provider or missing login.
+2. Find the entry in **History** and choose **Retry** while its recording is available.
+3. Wait for transcription and post-processing. A successful retry replaces the entry and **copies the recovered text to the clipboard**; paste it where you want it.
+
+Retry uses the entry's matching profile, recorded transcription task, and app context, together with current model/language settings. It is not an exact replay of every original setting. It cannot overlap a live dictation or another retry. A failed retry preserves text already in the entry; missing audio is reported explicitly.
+
+Under **Dictation → Recovery → Keep dictation recordings for recovery (days)**, choose 1–365 days (default **30**) or `-1` to delete captures when the app closes. Expired captures and orphans are pruned at startup and shutdown. Deleting an entry also deletes its audio. Recovery recordings are local files and are not sent to Sentry.
 
 ## Related pages
 
@@ -90,3 +103,4 @@ The [[Dashboard]] now stores aggregate usage separately from transcript history.
 | 2026-07-08 | v0.12.0: documented the Inspect / view-source panel (raw→final diff, per-call provenance with local-vs-cloud badge and response) and its opt-in capture setting, plus spoken commands appearing here with a Command badge. |
 | 2026-09-07 | v0.13.1: History, Dashboard, and About now render timestamps in your local time zone (they were previously shown as UTC). |
 | 2026-09-11 | v0.14.1: clarified that history retention does not clear or disable aggregate usage statistics. |
+| 2026-09-13 | v0.15.1: documented failure entries, Retry, clipboard delivery, and the new 30-day recovery-audio default. |

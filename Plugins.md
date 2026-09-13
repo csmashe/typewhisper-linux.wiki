@@ -84,6 +84,15 @@ The Plugins page separates extensions into **Enabled** and **Disabled** tabs, ea
 
 The updated OpenAI plugin requires host **0.14.1 or later** because it references the new dictionary-budget SDK type. Upgrade TypeWhisper before installing that plugin independently.
 
+## Added in v0.15.1
+
+- **Microsoft AI** adds MAI Transcribe through Azure Speech.
+- **Meta** adds Muse Voice transcription and Muse Spark LLM processing.
+- **Google Gemini** now includes batch transcription and live dictation alongside its LLM role.
+- **Authenticated CLIs** uses separately installed, signed-in Codex, Claude Code, and OpenCode tools as LLM providers. Its **User controlled** badge is not a promise of local processing: the selected tool may send text to its provider.
+
+See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Providers]] for setup. The app's optional Sentry reporting is controlled separately in [[Advanced Settings|Advanced-Settings]] and is off by default.
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -105,3 +114,4 @@ The updated OpenAI plugin requires host **0.14.1 or later** because it reference
 | 2026-09-07 | v0.13.1: documented manifest-driven locality/category badges, the settings-UI behaviour (drafts survive refresh, dropdowns match Save, Show values, isolated providers), and content-verified bundled-plugin repair. |
 | 2026-09-08 | v0.13.2: noted the seven bundled plugins that now declare a minimum host version. |
 | 2026-09-11 | v0.14.1: documented activation tabs, Filler Words, and the OpenAI host minimum. |
+| 2026-09-13 | v0.15.1: listed the new providers and separated CLI/provider data flows from optional Sentry diagnostics. |

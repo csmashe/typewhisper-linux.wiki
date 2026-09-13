@@ -128,6 +128,14 @@ You can also choose US/UK English or Swiss German spelling and turn off **Keep p
 
 **Lock paste to the initial text field** is off by default. It restores the field focused when dictation began before pasting; if restoration fails, the text remains on the clipboard. It needs the running accessibility listener provided by **Learn corrections from other apps**. Turning on that prerequisite also enables correction learning. See [[Text insertion|Text-Insertion]].
 
+## Recovery recordings (v0.15.1)
+
+Under **Recovery → Keep dictation recordings for recovery (days)**, choose how long TypeWhisper retains the captured WAV files: **30 days by default**, configurable from 1 to 365 days. Set `-1` to delete captures when the app closes. Expired recordings and recordings without a history entry are cleaned up at startup and shutdown.
+
+With history saving enabled, a failed transcription or processing run can be retried from [[History]] while the recording remains available. Recovery copies its result to the clipboard and cannot run alongside live dictation. History text retention is configured separately under [[Advanced Settings|Advanced-Settings]].
+
+Recordings stay in the local `Audio/` directory. Choosing a cloud transcription engine sends audio to that provider; optional Sentry diagnostics never include the recording.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -152,3 +160,4 @@ You can also choose US/UK English or Swiss German spelling and turn off **Keep p
 | 2026-09-07 | v0.13.1: a learned-correction **Undo** that fails to persist now reports the failure instead of silently doing nothing. |
 | 2026-09-08 | v0.13.2: number normalization assumes English when no language is reported; the aggressive short-clip option also bypasses the new trailing-hallucination trim (see [[Transcription engines|Transcription-Engines]]). |
 | 2026-09-11 | v0.14.1: documented ordered language hints, spoken formatting, output variants, and optional focused-field paste. |
+| 2026-09-13 | v0.15.1: documented recovery recording retention and History retry. |

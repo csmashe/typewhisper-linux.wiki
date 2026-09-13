@@ -1,6 +1,6 @@
 # LLM Providers
 
-LLM providers power prompt-based text processing, transcription cleanup, and memory extraction. TypeWhisper for Linux bundles several providers, and each one has its own per-provider **Stream responses** toggle (on by default) that streams LLM output token by token into the dictation overlay and prompt palette.
+LLM providers power prompt-based text processing, transcription cleanup, and memory extraction. TypeWhisper for Linux bundles several providers. Those with streaming support expose a **Stream responses** toggle (on by default) for token-by-token output in the dictation overlay and prompt palette. Authenticated CLIs return a completed result.
 
 ![The LLM Providers section of the Plugins page: Cerebras, Claude, Cohere, Fireworks, Gemma 4 (Local), Google Gemini, and more](images/plugins-llm-providers.png)
 
@@ -12,7 +12,9 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 | `OpenAi` | Cloud provider. |
 | `OpenAiCompatible` | Route for a local or LAN OpenAI-compatible server (for example Ollama). Since v0.13.2 each endpoint and additional profile has a **Thinking Mode** setting for reasoning models. |
 | `OpenRouter` | Cloud provider. |
-| `Gemini` | Cloud provider. |
+| `Gemini` | Cloud provider for Gemini/Gemma text processing; also supports transcription. |
+| `Meta` | Muse Spark cloud LLMs with configurable reasoning effort. |
+| `AuthenticatedCli` | Signed-in Codex, Claude Code, and OpenCode CLIs; see setup below. |
 | `GemmaLocal` | Local option. |
 | `Groq` | Cloud provider. Qwen models are asked to hide their reasoning (v0.13.2). |
 | `Cerebras` | Cloud provider. |
@@ -20,7 +22,7 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 | `Fireworks` | Cloud provider. |
 | `Xai` | Cloud provider. |
 
-Each provider exposes a per-provider **Stream responses** toggle, on by default, controlling token-by-token streaming of responses into the dictation overlay and the prompt palette.
+The streaming toggle applies to providers that support streamed output. It does not turn a batch-only CLI invocation into a live response.
 
 ## Local and LAN options
 
@@ -48,6 +50,29 @@ Related per-provider fixes in the same release:
 **Gemini** key validation discovers compatible Gemini and Gemma chat models. Built-in Gemini aliases remain available as a fallback. Reasoning controls are sent only for models that support them.
 
 **OpenAI-Compatible** endpoints expose an **LLM Request Timeout** setting. Configure it per endpoint to allow longer responses from slower servers; the settings editor displays and validates the supported range.
+
+## Authenticated CLIs (v0.15.1)
+
+The **Authenticated CLIs** plugin uses provider tools installed on your machine. It is separate from TypeWhisper's own `typewhisper-cli` API client.
+
+1. Install and sign in to the provider CLI from a terminal using its own instructions.
+2. Enable **Authenticated CLIs** in **Plugins** and run **Validate**.
+3. If multiple installations are detected, select the one to use. Resolve any missing installation, unsupported capabilities, or signed-out status shown by the plugin.
+4. Select **Codex CLI**, **Claude Code CLI**, or **OpenCode Zen** as the LLM provider for your prompt action or default text processing.
+
+No API key is entered in TypeWhisper for these providers. The plugin checks the executable, supported controls, and login status before sending requests. Requests run non-interactively with tools disabled and return structured text; these CLIs are not bundled with TypeWhisper.
+
+Codex and Claude Code use their provider-default model. OpenCode lists only models in its currently verified fully free Zen catalog and offers a preferred-model setting. Offers can change; a model that is no longer verified as free is refused. Some free models may allow training on prompts and replies, so check the selected model's terms before sending sensitive text. Running a CLI locally does **not** mean its LLM processing stays local.
+
+## Meta (v0.15.1)
+
+Enable **Meta**, enter its API key, and use **Validate** to refresh the model catalog. Choose a Muse Spark model and a **Reasoning Effort** setting for prompt processing. The same plugin also offers Muse Voice transcription; see [[Transcription Engines|Transcription-Engines]].
+
+## Provider selection and retries (v0.15.1)
+
+An explicitly selected provider is required. If it is missing, disabled, signed out, or unconfigured, TypeWhisper names the unavailable provider instead of choosing a different one. Correct the provider's settings or explicitly select another provider. Required prompt actions fail; optional Medium/High cleanup can still return the Light result.
+
+Transient network, timeout, rate-limit, and server errors can be retried up to twice, with provider-suggested delays capped at five seconds. Once streamed output begins, it is not restarted. Before output begins, eligible stream failures can use a batch compatibility attempt; authentication, permission, configuration, and explicitly non-retryable server errors do not trigger that fallback.
 
 ## Related pages
 
@@ -83,3 +108,4 @@ A DeepInfra base URL gets `reasoning_effort` (`none` / `high`) instead, which is
 | 2026-09-07 | v0.13.1: added the streamed-reply reliability section (terminal-event validation extended to the Claude/xAI/ChatGPT readers and consolidated onto one SSE decoder; the shared OpenAI-compatible helper already had it) and the ChatGPT OAuth, Gemma Local, and OpenAI-Compatible profile fixes. |
 | 2026-09-08 | v0.13.2: added the truncated-reply rejection (scaled output budget, token-limit finish reasons treated as errors, the OpenAI-Compatible/xAI/ChatGPT exceptions), `<think>` stripping on batch and streamed replies, Groq's hidden Qwen reasoning, and the OpenAI-Compatible **Thinking Mode** table. |
 | 2026-09-11 | v0.14.1: documented OpenAI/Gemini catalog discovery and per-endpoint LLM timeouts. |
+| 2026-09-13 | v0.15.1: added Meta and Authenticated CLIs, clarified batch-only CLI output, and documented provider refusal and bounded retries. |

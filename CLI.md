@@ -95,6 +95,10 @@ typewhisper-cli transcribe recording.wav --engine groq --model whisper-large-v3-
 typewhisper-cli transcribe - < audio.wav
 ```
 
+## Provider CLIs versus this client (v0.15.1)
+
+`typewhisper-cli` is TypeWhisper's bundled client for controlling the desktop app and its local API. The new **Authenticated CLIs** plugin serves a different purpose: it runs separately installed, signed-in `codex`, `claude`, and `opencode` executables as LLM providers for text processing. Configure those in **Plugins**, then select the provider for your prompt action. See [[LLM Providers|LLM-Providers]] for setup and privacy details.
+
 ## Related pages
 
 - [[HTTP API|HTTP-API]] — the endpoints the API client calls and their request fields.
@@ -111,3 +115,4 @@ typewhisper-cli transcribe - < audio.wav
 | 2026-06-17 | Added app control commands, --api-token alias, auto-discovery, transcribe limits, and launcher/binary path clarification. |
 | 2026-07-27 | v0.13.0: noted that released packages don't bundle the CLI binary, so the Install button is hidden in those builds. |
 | 2026-09-07 | v0.13.1: the API client is now `typewhisper-cli` and ships in every package; documented the Unix-socket-only connection and the removal of `--port`, the `status`/`models` 10 s budget, per-command option grammar and rejected `--task`/`--response-format`/`--language` values, path-based local-file transcription (no upload cap), stdin spooling, and the `--` operand separator. |
+| 2026-09-13 | v0.15.1: distinguished the bundled API client from the new Authenticated CLIs provider plugin. |
