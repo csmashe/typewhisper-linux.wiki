@@ -77,11 +77,19 @@ Engines now declare whether they accept **Auto** (automatic detection), an **exp
 
 ## Provider settings in v0.14.1
 
-- **ElevenLabs:** Automatic uses real-time transcription when enabled, with REST fallback; REST only uploads the complete recording. Filler/stumble cleanup applies to real-time and REST requests. Audio-event tags and speaker count apply only to REST; zero speakers means automatic, and explicit counts are 1–32.
+- **ElevenLabs:** Automatic uses real-time transcription when enabled, with REST fallback; REST only uploads the complete recording. Real-time sessions commit segments themselves (v0.15.2): after 20 seconds of speech the next 200 ms pause closes a segment, and 32 seconds without any pause ends the live session so the complete recording is transcribed over REST instead of letting the provider cut a word. Keyterms are capped at the provider limits (1,000 entries, under 50 characters, at most 5 words each); when keyterms, audio-event tags or a speaker count are set, Automatic uses REST. Filler/stumble cleanup applies to real-time and REST requests. Audio-event tags and speaker count apply only to REST; zero speakers means automatic, and explicit counts are 1–32. Stopping within about 300 ms of a segment commit makes the provider throttle the final commit; that recording is then transcribed over REST with the same result, only later.
 - **Soniox:** choose United States, European Union, Japan, or India under **Data region**. Testing the key can switch to the region accepted by its project. Ordered language hints are supported for batch and streaming requests.
 - **OpenAI:** API-key validation discovers available language and audio models. Catalog failures preserve saved/default model choices. The selected model determines which language parameters, translation mode, and realtime behavior are supported. ChatGPT login remains for prompt processing; transcription requires an API key.
 
 Additional languages are supplied as ordered hints; see [[Dictation]]. Engines without native multi-hint support retain the primary-language path. Gemini's v0.14.1 update added LLM model discovery; v0.15.1 adds transcription as described below.
+
+## Language lists and regional tags (v0.15.2)
+
+`Deepgram` now reports the documented language set of the selected model (Nova-2 or Nova-3) and `Groq` the Whisper list, alongside the engines that already did. An explicit language a provider does not list is refused **before upload** with a message naming up to twelve supported codes, for dictation, file transcription, the [[CLI]] and the [[HTTP API|HTTP-API]].
+
+A regional tag such as `de-DE` (they can only arrive through the CLI, the API or a hand-edited settings file) is folded to its base language when the provider lists only base codes — Groq accepts `de-DE` as `de`. Providers whose lists contain regional entries, such as Deepgram, stay strict because there the region selects a different model. Extra language hints fold the same way.
+
+`SherpaOnnx` now releases its Parakeet or Canary recognizer on unload. Before v0.15.2, idle auto-unload, shutdown and the API unload route reported success while the model stayed in memory.
 
 ## New providers in v0.15.1
 
@@ -126,3 +134,4 @@ Batch transcription uses the `stt-async-v5` model, polls for the result with a d
 | 2026-09-08 | v0.13.2: added the trailing-hallucination trim for the Whisper-family cloud engines (per-segment silence probability, skipped under aggressive short-clip transcription) and the Soniox async changes (`stt-async-v5`, adaptive polling, background cleanup drained on deactivate). |
 | 2026-09-11 | v0.14.1: documented ElevenLabs controls, Soniox regions, OpenAI discovery, and ordered hints. |
 | 2026-09-13 | v0.15.1: added Microsoft AI, Meta, and Gemini transcription setup, realtime support, and provider data flows. |
+| 2026-09-17 | v0.15.2: ElevenLabs manual segment commits, Deepgram and Groq language lists with the regional-tag fold, and the SherpaOnnx unload fix. |

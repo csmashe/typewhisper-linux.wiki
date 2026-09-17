@@ -99,6 +99,25 @@ A DeepInfra base URL gets `reasoning_effort` (`none` / `high`) instead, which is
 
 ---
 
+## OpenAI Compatible endpoint options (v0.15.2)
+
+Each OpenAI Compatible endpoint, the default one and every additional profile, now has its own request options. They appear in the plugin settings and in each profile's fields:
+
+| Option | Values | Notes |
+| --- | --- | --- |
+| **Text API** | Chat Completions (default), Responses | Responses is for servers that implement OpenAI's newer API. Streaming on a Responses endpoint returns the reply in one piece. |
+| **Reasoning effort** | Provider default, Low, Medium, High, X High, Max | Responses API only. An explicit effort omits the temperature, which reasoning models reject. |
+| **Temperature** | Provider default (default), Custom | Provider default sends no `temperature` at all. Earlier releases always sent `0.1`; set Custom `0.1` to keep that behaviour. |
+| **Temperature value** | 0 to 2, default `0.3` | Used only with the Custom mode. |
+| **API version (optional)** | e.g. `2025-03-01-preview` | Appended as `?api-version=` to every request. Required in dated form for deployment-scoped transcription. Changing it clears the fetched model list. |
+| **Transcription endpoint** | Standard v1 (default), Deployment-scoped | Deployment-scoped uses Azure's `/deployments/{model}/audio/transcriptions`. Versioned and deployment-scoped routes return plain `json`, so they carry no segment timestamps. |
+| **Transcription mode** | Automatic (default), Batch, Realtime | Automatic uses the realtime WebSocket for the `gpt-live-transcribe` and `gpt-realtime-whisper` families and batch uploads for everything else; Realtime forces `/v1/realtime` for custom deployment aliases. Realtime endpoints cannot translate. |
+| **Realtime protocol** | Automatic (default), Live Transcribe, Realtime Whisper | Automatic treats the Realtime Whisper family as whisper and any other model as Live Transcribe. |
+
+Requests to Azure OpenAI hosts (`*.openai.azure.com`, `*.openai.azure.us`, `*.services.ai.azure.com`) send both `Authorization: Bearer` and `api-key`. When a Chat Completions server rejects `max_tokens` and names `max_completion_tokens`, the request is retried once with the other parameter; this applies to every provider that uses the shared OpenAI-style chat helper, which also now reads typed content arrays and reports a reply that contains only reasoning as an error instead of an empty answer. Translation requests through the shared transcription helper (OpenAI, OpenAI Compatible, Groq, Qwen3 STT) no longer send a source `language`, and Groq refuses translation on `whisper-large-v3-turbo` before uploading.
+
+Other provider changes in the same batch: **OpenAI** routes GPT-6 Astra and fine-tuned o-series models through the Responses API and no longer lists live or instruct models as text models; **OpenRouter** returns segment timestamps for Groq, Together and OpenAI Whisper models and advertises the OpenAI transcription models' language set; **ElevenLabs** reports a Speech-to-Text-only key without the `user_read` permission as "saved but unverified" instead of invalid, reports an unreachable API as a connection problem rather than an invalid key, and its automatic mode uses the complete recording when audio events or a speaker count other than 1 are set.
+
 ## Changelog
 
 | Date | Change |
@@ -109,3 +128,4 @@ A DeepInfra base URL gets `reasoning_effort` (`none` / `high`) instead, which is
 | 2026-09-08 | v0.13.2: added the truncated-reply rejection (scaled output budget, token-limit finish reasons treated as errors, the OpenAI-Compatible/xAI/ChatGPT exceptions), `<think>` stripping on batch and streamed replies, Groq's hidden Qwen reasoning, and the OpenAI-Compatible **Thinking Mode** table. |
 | 2026-09-11 | v0.14.1: documented OpenAI/Gemini catalog discovery and per-endpoint LLM timeouts. |
 | 2026-09-13 | v0.15.1: added Meta and Authenticated CLIs, clarified batch-only CLI output, and documented provider refusal and bounded retries. |
+| 2026-09-17 | v0.15.2 (upstream port batch C): OpenAI Compatible per-endpoint Text API, reasoning effort, temperature mode, API version, deployment-scoped and realtime transcription; Azure dual auth; output-token retry and typed content in the shared chat helper; OpenAI, OpenRouter and ElevenLabs alignment notes. |

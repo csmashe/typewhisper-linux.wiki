@@ -8,7 +8,7 @@ The Dictionary holds corrections and terms that TypeWhisper applies to your tran
 
 There are two kinds of entry, which is what the **All / Terms / Corrections** tabs filter on:
 
-- **Corrections** rewrite recognized text. Each has an **Original** and a **Replacement**, and any occurrence of the original in a transcription is replaced.
+- **Corrections** rewrite recognized text. Each has an **Original** and a **Replacement**, and any occurrence of the original in a transcription is replaced. Since v0.15.2 a plain correction whose replacement is only a line break (for a spoken "new line", say) also swallows the period the recognizer put after it, so the next line no longer starts with a stray `.`; regex corrections and mid-text periods are unaffected.
 - **Terms** are single entries (Original only, no replacement) that boost recognition of that word or phrase. They do not rewrite text; they help the engine recognize the term in the first place.
 
 You add either kind from the add-entry row by choosing **Correction** or **Term**.
@@ -87,3 +87,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-07-27 | v0.13.0: documented corrections learned automatically from edits made in other apps, and the Undo action on the learned-correction toast. |
 | 2026-09-07 | v0.13.1: CSV correction imports merge on a case-insensitive Original (last row wins) instead of skipping duplicates; vocabulary terms still skip. |
 | 2026-09-11 | v0.14.1: documented regex rules, replacement escapes, CSV flags, and provider term budgets. |
+| 2026-09-17 | v0.15.2: newline-only corrections consume the trailing recognizer period. |

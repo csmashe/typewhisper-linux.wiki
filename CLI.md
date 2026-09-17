@@ -51,9 +51,27 @@ The client talks to the API over a **Unix domain socket only**. While the API is
 | --- | --- |
 | `typewhisper-cli status` | Show app status and active model. |
 | `typewhisper-cli models` | List available models. |
-| `typewhisper-cli transcribe <file\|->` | Transcribe an audio file. Use `-` to read audio bytes from stdin. |
+| `typewhisper-cli models load --engine <id> [--model <id>]` | Load a model (v0.15.2). Add `--await-download` to download it first. Loading does not change the model selected in Settings. |
+| `typewhisper-cli models unload [--engine <id>]` | Unload the active model (v0.15.2). |
+| `typewhisper-cli models delete --engine <id> --model <id>` | Delete a model's downloaded files (v0.15.2). The selected and the loaded model are refused. |
+| `typewhisper-cli history [search <query>]` | List history, newest first, as `timestamp  text` lines (v0.15.2). `--query`, `--limit` (0–200, default 50) and `--offset` refine it; `search <query>` and `--query` are alternatives, not both. |
+| `typewhisper-cli history last` / `typewhisper-cli last` | Print only the latest transcription text (v0.15.2). |
+| `typewhisper-cli dictation start` / `stop` / `status` | Control dictation (v0.15.2). `start` prints `started: <sessionId>`. |
+| `typewhisper-cli dictation result <sessionId>` | Print a session's transcription, or its state (`in_progress`, `not_found`) while it is not ready (v0.15.2). A failed session exits with code 3. |
+| `typewhisper-cli transcribe [file\|-]` | Transcribe an audio file. Use `-`, or omit the operand while piping, to read audio bytes from stdin. |
 
-`status` and `models` run under a **10-second** request budget and report `The API did not respond within 10 seconds.` if it expires; `Ctrl+C` interrupts them cleanly. (Before v0.13.1 they could hang for five minutes and then crash on the timeout.)
+Quick commands run under a **10-second** request budget and report `The API did not respond within 10 seconds.` if it expires; `models load` gets 15 minutes (the server may download and load the model) and `dictation stop` 5 minutes (it waits for the transcription), matching `transcribe`. `Ctrl+C` interrupts any command cleanly, including a stalled stdin pipe (v0.15.2: previously only `status` and `models`); a second `Ctrl+C` terminates immediately. (Before v0.13.1 they could hang for five minutes and then crash on the timeout.)
+
+### Exit codes (v0.15.2)
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success. |
+| `1` | Usage error, unreadable local input, or `Ctrl+C`. |
+| `2` | The app is not running, the API socket is missing, or the request timed out. |
+| `3` | The API answered with an error status, a malformed response, or a failed dictation result. |
+
+Earlier releases exited with `1` for every failure.
 
 Each command accepts only its own options. Passing a `transcribe` option to `status`, or any unrecognized flag, is an error rather than being silently ignored.
 
@@ -65,7 +83,8 @@ Each command accepts only its own options. Passing a `transcribe` option to `sta
 | `--language-hint <code>` | Hint to bias language detection (repeatable). |
 | `--task transcribe\|translate` | Transcribe in the source language, or translate. Any other value is rejected. |
 | `--translate-to <code>` | Target language when translating. |
-| `--response-format json\|verbose_json` | Response shape; `verbose_json` adds per-segment timing. Any other value is rejected. |
+| `--response-format json\|verbose_json\|text\|srt\|vtt` | Response shape; `verbose_json` adds per-segment timing. `text`, `srt` and `vtt` (v0.15.2) print the server's body unchanged and cannot be combined with `--json`. Any other value is rejected. |
+| `--no-corrections` | Skip dictionary corrections on the transcript (v0.15.2). |
 | `--prompt <text>` | Prompt/context passed to the engine. |
 | `--engine <id>` | Override the transcription engine. |
 | `--model <id>` | Override the model. |
@@ -93,6 +112,12 @@ typewhisper-cli transcribe recording.wav --language de --json
 typewhisper-cli transcribe recording.wav --language-hint de --language-hint en
 typewhisper-cli transcribe recording.wav --engine groq --model whisper-large-v3-turbo
 typewhisper-cli transcribe - < audio.wav
+typewhisper-cli transcribe recording.wav --no-corrections --response-format srt > recording.srt
+typewhisper-cli last
+typewhisper-cli history search "meeting notes" --limit 20
+typewhisper-cli dictation start
+typewhisper-cli dictation result 7 --json
+typewhisper-cli models load --engine whisper-cpp --model base --await-download
 ```
 
 ## Provider CLIs versus this client (v0.15.1)
@@ -116,3 +141,4 @@ typewhisper-cli transcribe - < audio.wav
 | 2026-07-27 | v0.13.0: noted that released packages don't bundle the CLI binary, so the Install button is hidden in those builds. |
 | 2026-09-07 | v0.13.1: the API client is now `typewhisper-cli` and ships in every package; documented the Unix-socket-only connection and the removal of `--port`, the `status`/`models` 10 s budget, per-command option grammar and rejected `--task`/`--response-format`/`--language` values, path-based local-file transcription (no upload cap), stdin spooling, and the `--` operand separator. |
 | 2026-09-13 | v0.15.1: distinguished the bundled API client from the new Authenticated CLIs provider plugin. |
+| 2026-09-17 | v0.15.2 (upstream port batch B): exit codes 0/1/2/3, `Ctrl+C` on every command, `history`/`last`, `dictation` commands, `models load|unload|delete`, `--no-corrections`, `text`/`srt`/`vtt` response formats, implicit stdin. |

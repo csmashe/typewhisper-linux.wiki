@@ -11,7 +11,7 @@ Action plugins run custom actions from transcriptions or prompt results.
 | Plugin | Description |
 | --- | --- |
 | `Linear` | Creates a Linear issue from the transcription via a Linear API key, using a configured default team (and optional default project). |
-| `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. Since v0.13.1 the subfolder and daily-note path are **contained to the vault** — a value that would escape it is rejected — and concurrent saves claim their target atomically, so two actions finishing together can no longer overwrite a whole note. |
+| `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. Since v0.13.1 the subfolder and daily-note path are **contained to the vault** — a value that would escape it is rejected — and concurrent saves claim their target atomically, so two actions finishing together can no longer overwrite a whole note. Since v0.15.2 a new note is written to a temporary sibling, flushed, and published without replacing an existing name (hard link, `renameat2`, or an exclusive copy on filesystems such as exFAT, SMB or FUSE that support neither), so a crash or cancellation mid-write cannot leave a truncated note for Obsidian or a sync client. |
 
 ## Post-processing plugins
 
@@ -77,3 +77,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-06-17 | Replaced one-line plugin descriptions with source-verified behavior (Linear, Obsidian, Script, Webhook); added TTS providers section. |
 | 2026-09-07 | v0.13.1: noted Obsidian vault containment and race-safe note saves, and that Webhook header values are now stored as host secrets. |
 | 2026-09-11 | v0.14.1: added the configurable local Filler Words post-processor. |
+| 2026-09-17 | v0.15.2: noted atomic Obsidian new-note publication. |

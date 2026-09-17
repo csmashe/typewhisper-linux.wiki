@@ -171,7 +171,7 @@ For OpenAI-compatible providers, the SDK ships shared helpers so you don't reimp
 | `LlmOutputTokenBudget` | Output cap scaled to the prompt, 2048 to 4096 tokens, with a reasoning reserve and `FitToContext` for local runners with a known context window (v0.13.2). |
 | `LlmResponseTruncationGuard` | Throws `PluginRequestException` for token-limit finish reasons (OpenAI `length`, Anthropic `max_tokens`) and Responses API `incomplete` statuses, so a cut-off reply is never returned as complete (v0.13.2). |
 | `PluginRequestException` | An `InvalidOperationException` carrying a `PluginRequestFailureKind` (`OutputTruncated`, `OutputIncomplete`, and the transport kinds) and an `IsTransient` flag; the host shows its message to the user verbatim (v0.13.2). |
-| `OpenAiTranscriptionHelper` | Whisper-compatible audio transcription calls (for `ITranscriptionEnginePlugin`). |
+| `OpenAiTranscriptionHelper` | Whisper-compatible audio transcription calls (for `ITranscriptionEnginePlugin`). Since v0.15.2 an overload takes an `endpointOverride` and `requestHeaders` (Azure deployment routes, `api-key` headers); the source `language` field is sent on transcription requests only, never on translations. |
 | `OpenAiApiHelper` | Shared HTTP send + error handling for the above. |
 
 ## Key model types
@@ -249,6 +249,12 @@ A plugin referencing these new SDK types needs a compatible host. The bundled Op
 
 Plugins using these new members should declare a suitable `minHostVersion` for the host they target.
 
+## Additions in v0.15.2
+
+- `OpenAiTranscriptionHelper.TranscribeAsync` gains an overload with `endpointOverride` and `requestHeaders`. The previous signature stays as a forwarder, so plugins built against the older SDK keep loading.
+- `OpenAiChatRequestOptions` gains `RequestUri` and `RequestHeaders`. The chat helper reads typed content arrays, treats a reasoning-only reply as a failure instead of an empty answer, and retries once with the other output-token parameter name when a server rejects `max_tokens` or `max_completion_tokens`.
+- The OpenAI realtime WebSocket session and the Responses client live in `plugins/Shared/OpenAi` (file-linked, namespace `TypeWhisper.Plugins.Shared.OpenAi`) with a configurable endpoint, headers and protocol, and the realtime session implements `IStreamingSessionHealth`.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -270,3 +276,4 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 | 2026-09-08 | v0.13.2: documented the `OpenAiChatRequestOptions` overloads and their reserved-field rule, `LlmOutputTokenBudget`, `LlmResponseTruncationGuard`, `PluginRequestException`, per-segment `NoSpeechProbability`, and the `minHostVersion: 0.13.2` declared by the seven plugins built on the new API. |
 | 2026-09-11 | v0.14.1: documented the language-hint methods, term-budget helpers, and OpenAI host compatibility. |
 | 2026-09-13 | v0.15.1: documented streaming prompt context, session health, process-output limits, and failure classification. |
+| 2026-09-17 | v0.15.2: documented the transcription-helper endpoint/header overload, chat request URI/headers, the output-token retry, and the shared OpenAI realtime/Responses code. |

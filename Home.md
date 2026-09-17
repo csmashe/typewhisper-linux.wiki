@@ -6,9 +6,9 @@ Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, 
 
 TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
 
-## New in 0.15.1
+## New in 0.15.2
 
-See [[Release 0.15.1|Release-0.15.1]] for dictation recovery, Microsoft AI and Meta providers, Gemini transcription, and Authenticated CLIs. Recovery recordings are retained locally for **30 days by default**; see [[History]] for retention and Retry.
+See [[Release 0.15.2|Release-0.15.2]] for API and CLI parity (subtitle output, translated segments, model control, dictation and history commands, distinct exit codes), OpenAI Compatible support for Azure deployments, the Responses API and realtime transcription, ElevenLabs live sessions that commit at pauses, and fixes for translation requests, newline corrections, Obsidian notes and SherpaOnnx unloading. Two upgrade notes: OpenAI Compatible endpoints no longer send `temperature: 0.1` by default, and `typewhisper-cli` exit codes are now `0`/`1`/`2`/`3`; see [[LLM Providers|LLM-Providers]] and [[CLI]].
 
 **Sentry crash and performance reporting is off by default.** We would appreciate you enabling it, especially if you are having issues: **Advanced → Data → Send anonymous crash and performance reports**. Reports help diagnose failures and slowdowns without sending audio, transcript text, or prompts. See [[Advanced Settings|Advanced-Settings]] for what is sent and how to turn it off.
 
@@ -67,3 +67,4 @@ Existing screenshots may show earlier layouts.
 | 2026-09-08 | v0.13.2: a maintenance release porting the upstream v1.0.5–v1.0.9 fixes — truncated LLM replies are rejected, reasoning output is stripped with a new OpenAI-Compatible **Thinking Mode**, trailing Whisper hallucinations are trimmed, number normalization works without a reported language, and Soniox async transcription is faster. Updated across the LLM provider, transcription engine, text cleanup, dictation, API, plugin, and SDK pages. |
 | 2026-09-11 | Documented v0.14.1: language hints, spoken formatting, aggregate statistics, focused-field paste, dictionary/profile controls, and provider updates. |
 | 2026-09-13 | Documented v0.15.1: recovery, providers, Authenticated CLIs, and opt-in Sentry reporting. |
+| 2026-09-17 | Documented v0.15.2: API and CLI parity, OpenAI Compatible Azure/Responses/realtime, ElevenLabs manual commits, and shared fixes. |

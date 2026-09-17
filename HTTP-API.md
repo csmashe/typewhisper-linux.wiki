@@ -49,13 +49,20 @@ If the bearer token cannot be protected on disk (see [[Backup & restore|Backup-a
 | Endpoint | Method | Description |
 | --- | --- | --- |
 | `/v1/status` | GET | App status, active model, and acceleration (see below) |
+| `/v1/capabilities` | GET | Routes, response formats, and limits for feature detection (v0.15.2) |
+| `/docs` | GET | Built-in HTML reference; the only route that needs no token (v0.15.2) |
 | `/v1/models` | GET | List available models |
+| `/v1/models/load` | POST | Load a model for an engine (see [Model control](#model-control), v0.15.2) |
+| `/v1/models/unload` | POST | Unload the active model (v0.15.2) |
+| `/v1/models` | DELETE | Delete a model's downloaded files (v0.15.2) |
 | `/v1/transcribe` | POST | Transcribe uploaded audio (see options below) |
 | `/v1/transcribe/local-file` | POST | Transcribe a file already on disk by absolute path (see below) |
 | `/v1/history` | GET | Search history |
 | `/v1/history` | DELETE | Delete history entries |
-| `/v1/profiles` | GET | List profiles |
+| `/v1/profiles` | GET | List profiles (also returned under `rules`) |
 | `/v1/profiles/toggle` | PUT | Toggle a profile on or off (can return `409`, see below) |
+| `/v1/rules` | GET | Alias of `/v1/profiles` (v0.15.2) |
+| `/v1/rules/toggle` | PUT | Alias of `/v1/profiles/toggle` (v0.15.2) |
 | `/v1/dictionary/terms` | GET | List dictionary terms |
 | `/v1/dictionary/terms` | PUT | Add or update dictionary terms |
 | `/v1/dictionary/terms` | DELETE | Delete dictionary terms |
@@ -66,6 +73,8 @@ If the bearer token cannot be protected on disk (see [[Backup & restore|Backup-a
 | `/v1/dictation/stop` | POST | Stop recording |
 | `/v1/dictation/status` | GET | Check dictation state |
 | `/v1/dictation/transcription` | GET | Poll the result of a dictation session (see below) |
+
+Unknown paths return `404`. A known path with the wrong method returns `405` with an `Allow` header listing the supported methods (v0.15.2; earlier versions answered `404`). Every route except `GET /docs` requires the bearer token.
 
 ## Status
 
@@ -106,7 +115,8 @@ The `acceleration` object reports the local-model backend (see [[GPU & CUDA|GPU-
 | `model` | id | Override the model used. |
 | `engine` | id | Override the transcription engine used. |
 | `prompt` | string | Prompt/context passed to the engine. |
-| `response_format` | `json` or `verbose_json` | Response shape (see below). |
+| `response_format` | `json`, `verbose_json`, `text`, `srt`, `vtt` | Response shape (see below). `text`, `srt` and `vtt` since v0.15.2. |
+| `apply_corrections` | boolean | Apply dictionary corrections to the text (default `true`). Accepts `true`/`false`, `1`/`0`, `yes`/`no`, `on`/`off` as a form field or query parameter, or the `x-apply-corrections` header on a raw-body upload. Since v0.15.2. |
 
 > **Changed in v0.13.1:** `task` and `response_format` are validated. An unrecognized value now returns `400` naming the allowed values; earlier releases silently fell back to `transcribe` / `json`. Scripts that relied on that fallback need updating.
 
@@ -116,7 +126,19 @@ Append `?await_download=1` to wait while the active engine restores or downloads
 
 The standard `json` response includes `text`, `language`, `duration`, `noSpeechProbability`, `engine`, and `model`.
 
-When `response_format=verbose_json`, the response additionally includes per-segment timing (`start`, `end`, `text`) and, since v0.13.2, each segment's `noSpeechProbability` (`null` when the engine reports none), so callers can build SRT/VTT output themselves or apply their own silence filtering.
+When `response_format=verbose_json`, the response additionally includes per-segment timing (`start`, `end`, `text`) and, since v0.13.2, each segment's `noSpeechProbability` (`null` when the engine reports none), so callers can apply their own silence filtering.
+
+Since v0.15.2, three more formats are available:
+
+| Format | Content type | Body |
+| --- | --- | --- |
+| `text` | `text/plain; charset=utf-8` | The final transcript only. |
+| `srt` | `application/x-subrip; charset=utf-8` | SubRip subtitles built from the provider's segments. |
+| `vtt` | `text/vtt; charset=utf-8` | WebVTT subtitles built from the provider's segments. |
+
+Subtitle output needs real provider timestamps: at least one segment, finite non-negative times, an end after the start (at millisecond precision), and non-decreasing starts. Otherwise the request fails with `422` `Subtitle output requires valid segment timestamps.` Segment text is trimmed and, since v0.15.2, receives the same dictionary corrections as the joined `text` before any translation; `apply_corrections=false` skips both. Number normalization and variant respelling still apply to the joined `text` only.
+
+When `target_language` is set, the segments of `verbose_json`, `srt` and `vtt` responses are translated as well (v0.15.2). With an LLM provider they are sent in batches of at most 32 segments and 8,000 characters as a JSON array, and the reply must keep every segment; a misaligned reply fails the request with `502` instead of returning source-language subtitles. Without an LLM provider each segment goes through the local translation model. Provider timings are never changed, and `language` then names the target language.
 
 ## Transcribing a local file
 
@@ -126,14 +148,17 @@ When `response_format=verbose_json`, the response additionally includes per-segm
 | --- | --- |
 | `path` | Absolute path to the audio file (required). |
 | `language` | Force a transcription language. |
-| `languageHints` | Array of language hints to bias detection. |
+| `language_hints` | Array of language hints to bias detection. |
 | `task` | `transcribe` or `translate`. |
-| `targetLanguage` | Target language when translating. |
-| `responseFormat` | `json` or `verbose_json`. |
+| `target_language` | Target language when translating. |
+| `response_format` | `json`, `verbose_json`, `text`, `srt`, or `vtt`. |
 | `prompt` | Prompt/context passed to the engine. |
 | `engine` | Override the transcription engine. |
 | `model` | Override the model. |
-| `awaitDownload` | Wait while the engine restores or downloads its model. |
+| `await_download` | Wait while the engine restores or downloads its model. |
+| `apply_corrections` | JSON boolean, default `true`; a string such as `"false"` is rejected with `400`. Since v0.15.2. |
+
+Field names are `snake_case`; earlier versions of this page showed them in camelCase, which the API does not accept.
 
 The path must exist, be a **regular file**, and be a supported audio format:
 
@@ -162,6 +187,18 @@ The response carries a `state`:
 - Otherwise the stored result, with `text`, `rawText`, `language`, `durationSeconds`, `engine`, and `model`.
 
 A typical flow is: `start` → record → `stop` → poll `transcription` until `state` is no longer `in_progress`.
+
+## Model control
+
+Since v0.15.2. Engine and model ids are the ones `GET /v1/models` reports.
+
+| Request | Effect |
+| --- | --- |
+| `POST /v1/models/load` with `{ "engine": "…", "model": "…" }` | Loads the model (the `model` is optional and defaults to the engine's selected or first model). Append `?await_download=1` to download it first. Loading activates the model for the running app but does not change the model selected in Settings. |
+| `POST /v1/models/unload` with `{ "engine": "…" }` (body optional) | Unloads the active model and, for SherpaOnnx, actually frees the recognizer (earlier releases kept it resident). With nothing loaded the answer is `200` with `"model": null`. |
+| `DELETE /v1/models?engine=…&model=…` | Deletes the model's downloaded files. |
+
+Responses carry `engine`, `model` and a `status` of `ready`, `unloaded` or `deleted`. Errors: `400` for a malformed body or missing ids, `404` for an unknown engine or model or a delete of a model that is not downloaded, `409` when a transcription or another model operation is running, when the model is not downloaded (load without `await_download`), when a different engine holds the loaded model, for the model selected in Settings, for a loaded model (unload it first), or for a cloud engine that keeps no files, and `500` when the plugin left files behind after a delete.
 
 ## Enabling a profile
 
@@ -221,3 +258,4 @@ The API's history listing includes successful results; failed recovery entries a
 | 2026-09-08 | v0.13.2: `verbose_json` segments carry `noSpeechProbability`. |
 | 2026-09-11 | v0.14.1: clarified ordered hints, primary-language precedence, and profile inputLanguageHints. |
 | 2026-09-13 | v0.15.1: clarified that failed recovery entries are excluded from API history listings. |
+| 2026-09-17 | v0.15.2 (upstream port batch B): translated segments and `language` with `target_language`, `text`/`srt`/`vtt` formats, `apply_corrections`, `405` with `Allow`, `/v1/capabilities`, `/docs`, `/v1/rules` aliases, model load/unload/delete routes; corrected the local-file field names to `snake_case`. |
