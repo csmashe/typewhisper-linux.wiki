@@ -41,6 +41,10 @@ Each watch folder keeps a processing history of roughly the last 100 entries, re
 
 When the active engine returns segment timing, you can export subtitles to SRT and WebVTT directly from the File transcription page. If the engine does not provide segment timing, subtitle export is not available for that transcription. See [[Transcription engines|Transcription-Engines]] for which engines provide timing.
 
+## Sherpa engine and acoustic boosting (v0.16.0)
+
+File transcription with the Sherpa engine (Parakeet, Canary) failed for every file since v0.10.0 — the transcoded audio carried a streaming WAV header the Sherpa decoder rejected — and is fixed. With Parakeet TDT and the Parakeet CTC Vocabulary plugin enabled, file transcriptions also get [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]].
+
 ## Related pages
 
 - [[Recorder]] — record longer WAV sessions and transcribe them after recording stops.
@@ -58,3 +62,4 @@ When the active engine returns segment timing, you can export subtitles to SRT a
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-06-17 | Corrected the ffmpeg requirement (required for all imports); added supported formats, per-file/per-watch engine-model overrides, watch-folder output folder, and processing history. |
 | 2026-07-27 | v0.13.0: noted deferred/guarded watch-folder auto-start, atomic collision-safe transcript export, and delete-after-commit ordering for source files. |
+| 2026-10-04 | v0.16.0: noted the Sherpa file-transcription fix and acoustic dictionary boosting. |

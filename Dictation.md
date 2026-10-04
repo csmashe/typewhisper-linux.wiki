@@ -128,6 +128,10 @@ You can also choose US/UK English or Swiss German spelling and turn off **Keep p
 
 **Lock paste to the initial text field** is off by default. It restores the field focused when dictation began before pasting; if restoration fails, the text remains on the clipboard. It needs the running accessibility listener provided by **Learn corrections from other apps**. Turning on that prerequisite also enables correction learning. See [[Text insertion|Text-Insertion]].
 
+## Auto-detect-only models and a saved language (v0.16.0)
+
+Parakeet TDT and Cloudflare ASR detect the language themselves and cannot be told one. Before 0.16.0, switching to such a model with a language still saved from another engine failed every dictation, file transcription and API call with "does not support explicit language selection" until you picked **Auto**. The saved language now simply degrades to automatic detection on those models (and is kept out of the language hints that translation and number formatting use); the Dictation page shows a note saying the saved language is not used. Models with no language detection at all still report the error.
+
 ## Recovery recordings (v0.15.1)
 
 Under **Recovery → Keep dictation recordings for recovery (days)**, choose how long TypeWhisper retains the captured WAV files: **30 days by default**, configurable from 1 to 365 days. Set `-1` to delete captures when the app closes. Expired recordings and recordings without a history entry are cleaned up at startup and shutdown.
@@ -161,3 +165,4 @@ Recordings stay in the local `Audio/` directory. Choosing a cloud transcription 
 | 2026-09-08 | v0.13.2: number normalization assumes English when no language is reported; the aggressive short-clip option also bypasses the new trailing-hallucination trim (see [[Transcription engines|Transcription-Engines]]). |
 | 2026-09-11 | v0.14.1: documented ordered language hints, spoken formatting, output variants, and optional focused-field paste. |
 | 2026-09-13 | v0.15.1: documented recovery recording retention and History retry. |
+| 2026-10-04 | v0.16.0: documented the automatic-detection fallback for auto-detect-only models with a saved language. |

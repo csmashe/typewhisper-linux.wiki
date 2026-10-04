@@ -22,6 +22,14 @@ The Recorder keeps a list of your saved recordings, reloaded each time the app l
 
 Unlike dictation captures (`dictation-*.wav`), which are deleted automatically on startup and shutdown, recordings (`recording-*.wav`) persist on disk until you delete them. For where audio and other data live on disk, see [[Data and file paths|Data-and-File-Paths]].
 
+## Pause, resume and playback (v0.16.0)
+
+A recording can be **paused** and **resumed**. Pause stops the microphone stream but keeps what was captured; paused time does not count toward the timer or the 60-minute active-audio limit, and dictation cannot open the microphone while the recorder is paused. Stop joins the segments into one WAV as before.
+
+Saved recordings can be **played back inside the app** from the saved-recordings list. Playback stops when a new capture starts, before a recording is deleted, and on shutdown.
+
+Recordings can also be started and stopped from the [[HTTP API|HTTP-API#recorder-v0160]]; sessions started that way are saved without automatic transcription.
+
 ## Media pause during recording
 
 > Pausing media playback while you record is a **dictation** setting, not a Recorder control — see [[Dictation]].
@@ -43,3 +51,4 @@ Unlike dictation captures (`dictation-*.wav`), which are deleted automatically o
 | 2026-06-17 | Corrected sidecar (always written) and audio-cleanup (recordings persist) claims; moved media-pause note to Dictation; documented saved-recordings list, timer/level meter, and no-mic / no-model behaviors. |
 | 2026-07-27 | v0.13.0: noted collision-safe atomic capture writes and the new save-failure statuses. |
 | 2026-09-07 | v0.13.1: separated the "no transcript" and "transcription failed" statuses and noted the owner-only recordings directory. |
+| 2026-10-04 | v0.16.0: documented pause/resume (paused time excluded from the timer and the 60-minute limit), in-app playback, and the recorder API routes. |

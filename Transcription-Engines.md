@@ -11,7 +11,7 @@ Local engines run on your own hardware and do not require an API key.
 | Engine | Notes |
 | --- | --- |
 | `WhisperCpp` | Bundled whisper.cpp engine. Catalog includes the Large V3 models — `large-v3` (f16, ~3.1 GB) and `large-v3-q5_0` (~1.1 GB) — alongside the `large-v3-turbo` variants; the full models run the 32-layer decoder (more accurate, heavier) versus turbo's distilled 4-layer decoder, a good fit when you have GPU headroom. Has a configurable `noSpeechThreshold` for filtering silent segments to reduce hallucinated phrases. CUDA-capable. |
-| `SherpaOnnx` | Local engine. Offers the Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. |
+| `SherpaOnnx` | Local engine. Offers the Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. Parakeet TDT reports per-word timings, which [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] needs; it is the only engine that can use the Parakeet CTC Vocabulary plugin. |
 | `Qwen3Stt` | Local engine. |
 | `Voxtral` | Local engine. Transcription only — it does not support translation. |
 
@@ -105,6 +105,10 @@ Gemini batch transcription uses Google's Files API and attempts to delete the up
 
 Failed microphone dictations can be retried from [[History]] while their saved capture remains available.
 
+## Detected language from streaming engines (v0.16.0)
+
+Deepgram, ElevenLabs and Soniox report the language of each streamed segment. When every final segment of a dictation agreed on one language, the dictation result carries it, so [[History]] and the readback language follow the detected language rather than the configured one; a segment without a language (or disagreeing segments) leaves the transcript's language unknown and the configured language applies as before. ElevenLabs reports three-letter codes (`deu`, `eng`), which are folded to the two-letter codes the rest of the app uses. Gemini Live reports no language.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -135,3 +139,4 @@ Batch transcription uses the `stt-async-v5` model, polls for the result with a d
 | 2026-09-11 | v0.14.1: documented ElevenLabs controls, Soniox regions, OpenAI discovery, and ordered hints. |
 | 2026-09-13 | v0.15.1: added Microsoft AI, Meta, and Gemini transcription setup, realtime support, and provider data flows. |
 | 2026-09-17 | v0.15.2: ElevenLabs manual segment commits, Deepgram and Groq language lists with the regional-tag fold, and the SherpaOnnx unload fix. |
+| 2026-10-04 | v0.16.0: documented detected-language reporting for Deepgram, ElevenLabs and Soniox streams, and the Parakeet TDT link to acoustic dictionary boosting. |

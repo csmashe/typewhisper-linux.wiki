@@ -222,6 +222,21 @@ Separate from `/v1/dictionary/terms`, the corrections endpoints manage find→re
 | `PUT /v1/dictionary/corrections` | `{ "original", "replacement", "caseSensitive" }` | Add or update a correction (`original` and `replacement` required). |
 | `DELETE /v1/dictionary/corrections` | `{ "original" }` | Delete the correction with that `original`. |
 
+## Recorder (v0.16.0)
+
+Token-protected like every other route; listed in `/docs` and `/v1/capabilities`.
+
+| Route | Description |
+| --- | --- |
+| `POST /v1/recorder/start` | Starts a recorder session with the app's recorder settings and returns its id. Accepts no parameters; answers `409` while a recorder session is already active. |
+| `POST /v1/recorder/stop` | Stops the active session, waits for the save, and returns the saved file path. Answers `409` when no session is active or when nothing was captured. Sessions started from the API are saved without automatic transcription. |
+| `GET /v1/recorder/status` | The recorder `state` (`ready`, `recording`, `paused` or `saving`) and the active session, if any. |
+| `GET /v1/recorder/session?id=…` | Details of one session by id; `400` without an id, `404` for an unknown one. |
+
+## Sherpa engine file transcription (v0.16.0)
+
+`POST /v1/audio/transcriptions` and `/v1/transcribe/local-file` with the Sherpa engine (Parakeet, Canary) failed with `500` for every input since v0.10.0: the app transcodes files through `ffmpeg` to a pipe, which writes streaming WAV headers that the Sherpa decoder rejected. Fixed. A saved explicit language also no longer makes Parakeet answer `400 language_selection_not_supported`; it degrades to automatic detection (see [[Dictation#auto-detect-only-models-and-a-saved-language-v0160|Dictation]]). With the Parakeet engine and the [[Parakeet CTC Vocabulary|Other-Plugins#parakeet-ctc-vocabulary-v0160]] plugin enabled, API transcriptions get [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] like dictation does.
+
 ## Limits
 
 - Uploaded audio conversion uses the same `ffmpeg`-based importer as the [[File transcription|File-Transcription]] page.
@@ -259,3 +274,4 @@ The API's history listing includes successful results; failed recovery entries a
 | 2026-09-11 | v0.14.1: clarified ordered hints, primary-language precedence, and profile inputLanguageHints. |
 | 2026-09-13 | v0.15.1: clarified that failed recovery entries are excluded from API history listings. |
 | 2026-09-17 | v0.15.2 (upstream port batch B): translated segments and `language` with `target_language`, `text`/`srt`/`vtt` formats, `apply_corrections`, `405` with `Allow`, `/v1/capabilities`, `/docs`, `/v1/rules` aliases, model load/unload/delete routes; corrected the local-file field names to `snake_case`. |
+| 2026-10-04 | v0.16.0: documented the recorder routes, the Sherpa file-transcription fix, the auto-language fallback, and acoustic dictionary boosting on API transcriptions. |

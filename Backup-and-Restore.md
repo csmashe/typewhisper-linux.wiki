@@ -51,6 +51,10 @@ Two further limits — total expanded size and entry count — are enforced **wh
 
 Executables are never materialized. This matters because a plugin runtime installer trusts a file that is already on disk without re-verifying its checksum, so a crafted native library placed by a restore would run at the next launch. Executables found under the exported roots are skipped so that older archives still restore; anywhere else they are rejected.
 
+## Timestamps and the dictionary threshold (v0.16.0)
+
+Backups made before 0.16.0 stored file times in UTC in a field that only holds local time, so backup and restore each shifted file modification times by your UTC offset (no content was affected). Fixed; restoring an older backup still works. The dictionary file inside a backup now carries each term's acoustic threshold (`CtcMinSimilarity`); values outside 0.4–0.95 are reset to Auto on load.
+
 ## Where your data lives
 
 Knowing where TypeWhisper keeps its files is useful both for backups and for understanding what a restore affects. TypeWhisper stores its Linux data under the user-local application data directory, with `settings.json` holding your configuration.
@@ -73,3 +77,4 @@ For the full list of paths — settings, database, logs, plugins, audio, and plu
 | 2026-06-17 | Documented backup contents (included/excluded), the ZIP/manifest format, the Plugins restore asymmetry, the restart caveat, and that the buttons live on the About page. |
 | 2026-07-27 | v0.13.0: restore no longer writes to `Plugins/` (correcting the documented asymmetry) and now validates every entry up front — added the Restore validation section and the executable exclusion. |
 | 2026-09-07 | v0.13.1: documented that secrets travel encrypted while the key file never does (and what that means for restoring onto another machine), that export is refused while a secret cannot be decrypted, the expansion/entry-count guards enforced during staging, and the new staged restore that applies at the next start. |
+| 2026-10-04 | v0.16.0: documented the timestamp fix and the dictionary threshold field. |

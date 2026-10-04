@@ -83,6 +83,12 @@ Retry uses the entry's matching profile, recorded transcription task, and app co
 
 Under **Dictation → Recovery → Keep dictation recordings for recovery (days)**, choose 1–365 days (default **30**) or `-1` to delete captures when the app closes. Expired captures and orphans are pruned at startup and shutdown. Deleting an entry also deletes its audio. Recovery recordings are local files and are not sent to Sentry.
 
+## Read aloud and multi-select (v0.16.0)
+
+Each entry has a **Read aloud** action that speaks the transcription through the configured TTS provider; it turns into **Stop reading** while it plays. Collapsing, editing, deleting or clearing that entry stops only its own speech, never a newer readback started elsewhere or the automatic post-dictation readback. A global **read-last-transcription** shortcut does the same for the most recent entry (see [[Global Hotkeys|Global-Hotkeys]]).
+
+A **selection mode** adds a checkbox per entry, **select all shown**, **export the selection** and a confirmed **bulk delete**. The selection is by entry id, so it survives refreshes and filter changes. Delete removes exactly the entries that were listed when the confirmation opened (entries added meanwhile are kept), keeps audio files still referenced by a remaining entry, stops a selected entry that is being read aloud first, and reports how many entries were deleted. Export fails before writing anything if a selected entry no longer exists.
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -104,3 +110,4 @@ Under **Dictation → Recovery → Keep dictation recordings for recovery (days)
 | 2026-09-07 | v0.13.1: History, Dashboard, and About now render timestamps in your local time zone (they were previously shown as UTC). |
 | 2026-09-11 | v0.14.1: clarified that history retention does not clear or disable aggregate usage statistics. |
 | 2026-09-13 | v0.15.1: documented failure entries, Retry, clipboard delivery, and the new 30-day recovery-audio default. |
+| 2026-10-04 | v0.16.0: documented Read aloud / Stop reading, the read-last-transcription shortcut, and selection mode with select-all, export and bulk delete. |

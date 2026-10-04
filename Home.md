@@ -6,13 +6,9 @@ Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, 
 
 TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
 
-## New in 0.15.2
+## New in 0.16.0
 
-See [[Release 0.15.2|Release-0.15.2]] for API and CLI parity (subtitle output, translated segments, model control, dictation and history commands, distinct exit codes), OpenAI Compatible support for Azure deployments, the Responses API and realtime transcription, ElevenLabs live sessions that commit at pauses, and fixes for translation requests, newline corrections, Obsidian notes and SherpaOnnx unloading. Two upgrade notes: OpenAI Compatible endpoints no longer send `temperature: 0.1` by default, and `typewhisper-cli` exit codes are now `0`/`1`/`2`/`3`; see [[LLM Providers|LLM-Providers]] and [[CLI]].
-
-**Sentry crash and performance reporting is off by default.** We would appreciate you enabling it, especially if you are having issues: **Advanced → Data → Send anonymous crash and performance reports**. Reports help diagnose failures and slowdowns without sending audio, transcript text, or prompts. See [[Advanced Settings|Advanced-Settings]] for what is sent and how to turn it off.
-
-Existing screenshots may show earlier layouts.
+See [[Release 0.16.0|Release-0.16.0]] for **acoustic dictionary boosting** (a second small model checks misheard dictionary terms against the audio after local Parakeet transcriptions — opt-in [[Parakeet CTC Vocabulary|Other-Plugins#parakeet-ctc-vocabulary-v0160]] plugin, per-term Boost presets on the [[Dictionary]] page), **recorder pause/resume and in-app playback** with [[recorder routes|HTTP-API#recorder-v0160]] on the API, a **read-last-transcription shortcut** and **Read aloud** plus **multi-select** in [[History]], **detected-language reporting** for Deepgram/ElevenLabs/Soniox streams, and fixes for Sherpa file/API transcription, auto-detect-only models with a saved language, and backup timestamps. Upgrade notes: the CTC plugin downloads ~126 MB once when enabled, and dictionary CSV exports gain an eleventh column.
 
 ## New here? Start with these
 
@@ -68,3 +64,4 @@ Existing screenshots may show earlier layouts.
 | 2026-09-11 | Documented v0.14.1: language hints, spoken formatting, aggregate statistics, focused-field paste, dictionary/profile controls, and provider updates. |
 | 2026-09-13 | Documented v0.15.1: recovery, providers, Authenticated CLIs, and opt-in Sentry reporting. |
 | 2026-09-17 | Documented v0.15.2: API and CLI parity, OpenAI Compatible Azure/Responses/realtime, ElevenLabs manual commits, and shared fixes. |
+| 2026-10-04 | Documented v0.16.0: acoustic dictionary boosting, recorder pause/playback and API routes, read-aloud and multi-select in History, streaming detected language, and the Sherpa/auto-language/backup fixes. |

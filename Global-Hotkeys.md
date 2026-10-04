@@ -12,6 +12,7 @@ Global hotkeys let you trigger TypeWhisper from any application without bringing
 | Prompt palette hotkey | Optional hotkey that opens the prompt palette. |
 | Recent-transcriptions palette | Opens the palette of recent transcriptions. |
 | Copy-last-transcription | Copies your most recent transcription. |
+| Read-last-transcription (v0.16.0) | Reads your most recent transcription aloud through the speech feedback service. Press again to stop; presses never queue, and nothing is written to History or the clipboard. Unassigned by default; takes part in the shortcut collision checks like every other binding. |
 | Transform-selection | Voice-edits the text currently selected in another application. |
 
 See [[Dictation]] for how the main hotkey behaves in Toggle, Push to talk, and Hybrid activation modes.
@@ -132,3 +133,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-06-23 | v0.10.0: replaced the input-group banner with the **Enable keyboard access** flow — a keyboard-scoped `uaccess` udev rule that applies to the active session immediately (no logout), with `input`-group fallback only on non-logind systems. |
 | 2026-07-27 | v0.13.0: documented lock/inactive-session behavior (readers closed, dictation rejected, recording aborted), that the `input`-group fallback now requires proven seat-manager absence, and that setup refuses to overwrite a udev rule it does not own. |
 | 2026-09-07 | v0.13.1: documented the **Revoke keyboard access** action (and the limits of what it can attribute), the focused-only opt-out state, mode-aware auto-setup binds (and `Meta` no longer becoming `Alt`), and the stale-integration warning with its **Refresh desktop integration** action. |
+| 2026-10-04 | v0.16.0: added the read-last-transcription shortcut. |

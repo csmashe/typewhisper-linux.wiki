@@ -26,6 +26,10 @@ Post-processing plugins transform text after transcription.
 
 Enable **Filler Words** from [[Plugins]] to apply a configurable local filler filter after transcription. Edit the word list in its settings and use Reset to restore the defaults. Language-scoped entries use lines such as `en: um, uh` and `de: äh, ähm`; unscoped entries apply across languages. The built-in lists cover English, German, Spanish, and Russian. This configuration is independent of provider-side filler cleanup, such as ElevenLabs' option.
 
+### Parakeet CTC Vocabulary (v0.16.0)
+
+`com.typewhisper.parakeet-ctc` is a utility plugin that gives the Dictionary its [[acoustic boosting|Dictionary#acoustic-dictionary-boosting-v0160]]: after a local Parakeet TDT transcription it scores misheard words against the audio with a small English CTC model and replaces them with a dictionary term only when the recording supports it. It is **disabled by default**; enabling it downloads the model (~126 MB, from GitHub and Hugging Face) once into its plugin data folder and verifies it by checksum. The model loads on first use and unloads after ten idle minutes. It does nothing unless the Parakeet TDT 0.6B engine is active and the Dictionary holds active terms, and it never sends audio or text anywhere.
+
 ## Memory storage plugins
 
 Memory storage plugins persist and recall extracted memory entries. When one is enabled alongside a configured LLM provider, eligible transcriptions are mined for durable facts that future prompt actions can recall as context — see [[Memory]].
@@ -78,3 +82,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-09-07 | v0.13.1: noted Obsidian vault containment and race-safe note saves, and that Webhook header values are now stored as host secrets. |
 | 2026-09-11 | v0.14.1: added the configurable local Filler Words post-processor. |
 | 2026-09-17 | v0.15.2: noted atomic Obsidian new-note publication. |
+| 2026-10-04 | v0.16.0: added the Parakeet CTC Vocabulary plugin (acoustic dictionary boosting; opt-in, English-only, lazy model load). |

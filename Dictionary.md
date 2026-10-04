@@ -60,6 +60,22 @@ TypeWhisper ships built-in term packs that you can enable or disable with toggle
 
 Vocabulary boosting supplies terms to a supporting transcription engine before recognition. Dictionary corrections then rewrite the recognized text during post-processing. Next to the boosting toggle, a status line reports how many terms are eligible — e.g. "N active term(s) available for boosting" (or "No active terms available for boosting" when there are none).
 
+## Acoustic dictionary boosting (v0.16.0)
+
+Text-only vocabulary boosting can only fix words that are *spelled* like a term. **Acoustic dictionary boosting** goes back to the audio: after a local Parakeet transcription, a second small model (NVIDIA Parakeet TDT-CTC 110M, English, ~126 MB) checks every word that could be a misheard term and replaces it only when the recording sounds like the term. It fixes cases such as "custral" → Kestrel or "Fodora" → Fedora, which no spelling match can catch, and it does not touch neighbouring words.
+
+What you need:
+
+- The **Parakeet CTC Vocabulary** plugin enabled on the [[Plugins]] page. It is off by default because enabling it downloads the model once (from GitHub and Hugging Face) into the plugin's data folder.
+- The local **Parakeet TDT 0.6B** engine ([[Transcription Engines|Transcription-Engines]]). It is the only engine that reports word timings, which the acoustic check needs; with any other engine the stage stays inactive and text-only boosting runs as before.
+- At least one active **term** in the Dictionary.
+
+The **Enable acoustic dictionary boosting** toggle on this page switches the stage on and off, and the status line under it tells you why it is or is not active ("Active with Parakeet TDT 0.6B", "Inactive: requires the local Parakeet TDT engine (current: …)", "Parakeet CTC Vocabulary plugin is not enabled.", "No active terms to check."). While the stage is active, text-only boosting is skipped for that transcription; dictionary corrections still run afterwards. The acoustic check also runs for [[File Transcription|File-Transcription]] and the [[HTTP API|HTTP-API]] when the Parakeet engine is selected.
+
+Each term row has a **Boost** button that sets how close the audio must sound before a word becomes that term: **Auto** (the engine default, 60 %), **Strong** (50 %, accepts more pronunciations — use it when a term keeps being missed), **Balanced** (65 %) or **Precise** (80 %, use it when a common word keeps turning into the term). The setting is per term, travels with CSV export/import (column `CtcMinSimilarity`, 0.4–0.95) and backups, and is ignored by engines other than Parakeet. Terms containing hyphens are matched by how they are spoken ("sherpa-onnx" is checked as "sherpa onnx") and inserted with their exact spelling.
+
+The model is English-only and runs on the CPU in roughly 100–400 ms per dictation; it loads on the first use after you enable it and unloads again after ten idle minutes, so it costs no memory while you use another engine. Nothing is sent anywhere.
+
 ## Pattern matching and replacement escapes (v0.14.1)
 
 A correction can opt into **Regular expression** matching. Otherwise the original phrase is literal. Replacement escapes include `\s` (space), `\n` (line break), `\r` (carriage return), `\t` (tab), and `\` (backslash). Escape expansion is tracked per entry; existing literal entries, imports without the flag, API writes, and learned corrections keep their prior literal behavior.
@@ -88,3 +104,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-09-07 | v0.13.1: CSV correction imports merge on a case-insensitive Original (last row wins) instead of skipping duplicates; vocabulary terms still skip. |
 | 2026-09-11 | v0.14.1: documented regex rules, replacement escapes, CSV flags, and provider term budgets. |
 | 2026-09-17 | v0.15.2: newline-only corrections consume the trailing recognizer period. |
+| 2026-10-04 | v0.16.0: acoustic dictionary boosting (Parakeet CTC Vocabulary plugin), the per-term Boost presets, the acoustic toggle and status line, and the `CtcMinSimilarity` CSV column. |
