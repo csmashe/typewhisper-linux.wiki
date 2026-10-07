@@ -6,9 +6,11 @@ Speech-to-text and AI text processing for the Linux desktop. Press a key, talk, 
 
 TypeWhisper for Linux is a Linux desktop port forked from the [TypeWhisper](https://github.com/TypeWhisper) project (which ships macOS and Windows builds). It lets you dictate into other applications, transcribe audio files, record longer WAV sessions, apply dictionary and snippet post-processing, and run prompt-based AI text actions through plugins — tuned to feel as close to [Wispr Flow](https://wisprflow.ai/) as possible on Linux.
 
-## New in 0.16.0
+## New in 0.16.1
 
-See [[Release 0.16.0|Release-0.16.0]] for **acoustic dictionary boosting** (a second small model checks misheard dictionary terms against the audio after local Parakeet transcriptions — opt-in [[Parakeet CTC Vocabulary|Other-Plugins#parakeet-ctc-vocabulary-v0160]] plugin, per-term Boost presets on the [[Dictionary]] page), **recorder pause/resume and in-app playback** with [[recorder routes|HTTP-API#recorder-v0160]] on the API, a **read-last-transcription shortcut** and **Read aloud** plus **multi-select** in [[History]], **detected-language reporting** for Deepgram/ElevenLabs/Soniox streams, and fixes for Sherpa file/API transcription, auto-detect-only models with a saved language, and backup timestamps. Upgrade notes: the CTC plugin downloads ~126 MB once when enabled, and dictionary CSV exports gain an eleventh column.
+See [[Release 0.16.1|Release-0.16.1]] for a maintenance release: the **Claude** plugin replaces its retired default model and loads your account's models on **Validate** (see [[LLM Providers|LLM-Providers#claude-model-discovery-v0161]]), **translate tasks on Whisper models that cannot translate** are refused with an explanation (see [[Transcription Engines|Transcription-Engines#whispercpp-translation-support-v0161]]), [[Snippets]] match **whole words only** and never re-expand their own output, a spoken **"new line"** no longer leaves stray punctuation on the next line ([[Dictionary]]), and OpenAI-compatible servers that send malformed optional metadata no longer lose the transcript. Upgrade note: press **Validate** in the Claude settings once to load your account's model list.
+
+The previous release, [[Release 0.16.0|Release-0.16.0]], added acoustic dictionary boosting, recorder pause/playback, and Read aloud and multi-select in [[History]].
 
 ## New here? Start with these
 
@@ -65,3 +67,4 @@ See [[Release 0.16.0|Release-0.16.0]] for **acoustic dictionary boosting** (a se
 | 2026-09-13 | Documented v0.15.1: recovery, providers, Authenticated CLIs, and opt-in Sentry reporting. |
 | 2026-09-17 | Documented v0.15.2: API and CLI parity, OpenAI Compatible Azure/Responses/realtime, ElevenLabs manual commits, and shared fixes. |
 | 2026-10-04 | Documented v0.16.0: acoustic dictionary boosting, recorder pause/playback and API routes, read-aloud and multi-select in History, streaming detected language, and the Sherpa/auto-language/backup fixes. |
+| 2026-10-07 | Documented v0.16.1: Claude model discovery and the retired default, per-model Whisper translation support, whole-word snippets, "new line" punctuation, and lenient OpenAI-compatible metadata. |

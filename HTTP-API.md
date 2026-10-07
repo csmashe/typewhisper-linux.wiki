@@ -237,6 +237,10 @@ Token-protected like every other route; listed in `/docs` and `/v1/capabilities`
 
 `POST /v1/audio/transcriptions` and `/v1/transcribe/local-file` with the Sherpa engine (Parakeet, Canary) failed with `500` for every input since v0.10.0: the app transcodes files through `ffmpeg` to a pipe, which writes streaming WAV headers that the Sherpa decoder rejected. Fixed. A saved explicit language also no longer makes Parakeet answer `400 language_selection_not_supported`; it degrades to automatic detection (see [[Dictation#auto-detect-only-models-and-a-saved-language-v0160|Dictation]]). With the Parakeet engine and the [[Parakeet CTC Vocabulary|Other-Plugins#parakeet-ctc-vocabulary-v0160]] plugin enabled, API transcriptions get [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] like dictation does.
 
+## Translation support (v0.16.1)
+
+`GET /v1/models` reports `supports_translation` for each model: `true` or `false` where the engine declares it per model (whisper.cpp does), `null` otherwise. `POST /v1/transcribe` and `/v1/transcribe/local-file` with `task=translate` on a model that declares `false` answer `400` with `"reason": "translation_unsupported"` before any download, decode or load. See [[Transcription Engines|Transcription-Engines#whispercpp-translation-support-v0161]] for the affected models.
+
 ## Limits
 
 - Uploaded audio conversion uses the same `ffmpeg`-based importer as the [[File transcription|File-Transcription]] page.
@@ -275,3 +279,4 @@ The API's history listing includes successful results; failed recovery entries a
 | 2026-09-13 | v0.15.1: clarified that failed recovery entries are excluded from API history listings. |
 | 2026-09-17 | v0.15.2 (upstream port batch B): translated segments and `language` with `target_language`, `text`/`srt`/`vtt` formats, `apply_corrections`, `405` with `Allow`, `/v1/capabilities`, `/docs`, `/v1/rules` aliases, model load/unload/delete routes; corrected the local-file field names to `snake_case`. |
 | 2026-10-04 | v0.16.0: documented the recorder routes, the Sherpa file-transcription fix, the auto-language fallback, and acoustic dictionary boosting on API transcriptions. |
+| 2026-10-07 | v0.16.1: `supports_translation` on `/v1/models` and the `translation_unsupported` refusal. |

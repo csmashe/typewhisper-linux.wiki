@@ -117,6 +117,8 @@ When a memory storage plugin is enabled alongside a configured LLM provider, dur
 
 An explicitly selected default provider or per-action provider override must be available. Missing, disabled, unconfigured, or signed-out selections fail with an explanation naming the provider; TypeWhisper does not silently route the action to a different LLM. Fix its configuration or select another provider yourself.
 
+Since v0.16.1, a selected model that the provider no longer offers is reported as such ("{provider} no longer offers the selected model {model}") instead of "The selected AI provider is no longer installed". Refresh the provider's models (for example **Validate** on the Claude plugin) or choose another model; the action is never switched to a different model for you.
+
 **Authenticated CLIs** adds signed-in provider tools as prompt-processing choices. See [[LLM Providers|LLM-Providers]] for setup, model availability, and data handling. Eligible transient failures receive bounded retries; a stream is not restarted after output has begun.
 
 ## Related pages
@@ -141,3 +143,4 @@ An explicitly selected default provider or per-action provider override must be 
 | 2026-07-08 | v0.12.0: documented spoken command mode — the keyphrase, edit-vs-create routing, the command-model picker, terminal/Neovim behavior, and history recording. |
 | 2026-09-07 | v0.13.1: prompt-action hotkeys are validated on entry, and an unavailable action plugin fails with an explanation instead of silently becoming plain text insertion. |
 | 2026-09-13 | v0.15.1: documented required provider selections, Authenticated CLIs, and retry boundaries. |
+| 2026-10-07 | v0.16.1: a selected model the provider no longer offers is reported by name. |

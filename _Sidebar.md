@@ -53,6 +53,7 @@
 - [[Contributing]]
 - [[License]]
 
+- [[Release 0.16.1|Release-0.16.1]]
 - [[Release 0.16.0|Release-0.16.0]]
 - [[Release 0.15.2|Release-0.15.2]]
 - [[Release 0.15.1|Release-0.15.1]]

@@ -124,6 +124,21 @@ Whisper-family cloud engines — `Groq`, `OpenAi`, `OpenAiCompatible`, and `Qwen
 
 Batch transcription uses the `stt-async-v5` model, polls for the result with a delay that starts at 150 ms and backs off to 2 s instead of a fixed second, and deletes the uploaded audio and the transcription in the background after a successful transcript rather than before returning it. A failed transcription still cleans up before the error is reported, and disabling the plugin or quitting the app waits for pending deletions, so uploaded audio never outlives the session.
 
+## whisper.cpp translation support (v0.16.1)
+
+Not every Whisper model can translate. The English-only models (`tiny.en`, `base.en`, `small.en`, `medium.en`) and Large V3 Turbo (`large-v3-turbo`, `large-v3-turbo-q5_0`) were not trained for it: before v0.16.1 a translate task on them did nothing or returned source-language text, which was then labelled as an English translation. Each model now declares whether it translates, and a translate task on one that cannot is refused before the model loads, with a message naming the model:
+
+- **Dictation** saves the recording as a failed [[History]] entry with the reason; **Retry** works once a model that can translate is selected. A profile hotkey that forces such a model is refused before the microphone opens.
+- **Live preview** stops polling instead of failing on every poll.
+- **File transcription** is refused before the audio is decoded.
+- **The [[HTTP API|HTTP-API]] and [[CLI]]** answer `400` with `"reason": "translation_unsupported"`.
+
+To translate with whisper.cpp, pick a multilingual non-Turbo model such as `small`, `medium` or `large-v3`. Other engines do not declare translation per model yet and behave as before.
+
+## OpenAI-compatible response metadata (v0.16.1)
+
+`OpenAiCompatible`, `Groq` and `Qwen3Stt` share one response parser. It lost a valid transcript when a server sent `duration` or segment times as strings (GPUStack sends `"duration":"2.49"`) or any optional field as `null` or the wrong type. Only `text` is required now: numbers sent as strings are read in any locale, and invalid values fall back to defaults. A spoken segment with an invalid silence probability no longer lets the "No speech detected" filter discard the whole transcript.
+
 ---
 
 ## Changelog
@@ -140,3 +155,4 @@ Batch transcription uses the `stt-async-v5` model, polls for the result with a d
 | 2026-09-13 | v0.15.1: added Microsoft AI, Meta, and Gemini transcription setup, realtime support, and provider data flows. |
 | 2026-09-17 | v0.15.2: ElevenLabs manual segment commits, Deepgram and Groq language lists with the regional-tag fold, and the SherpaOnnx unload fix. |
 | 2026-10-04 | v0.16.0: documented detected-language reporting for Deepgram, ElevenLabs and Soniox streams, and the Parakeet TDT link to acoustic dictionary boosting. |
+| 2026-10-07 | v0.16.1: documented per-model whisper.cpp translation support and the lenient OpenAI-compatible metadata parser. |

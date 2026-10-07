@@ -8,7 +8,7 @@ The Dictionary holds corrections and terms that TypeWhisper applies to your tran
 
 There are two kinds of entry, which is what the **All / Terms / Corrections** tabs filter on:
 
-- **Corrections** rewrite recognized text. Each has an **Original** and a **Replacement**, and any occurrence of the original in a transcription is replaced. Since v0.15.2 a plain correction whose replacement is only a line break (for a spoken "new line", say) also swallows the period the recognizer put after it, so the next line no longer starts with a stray `.`; regex corrections and mid-text periods are unaffected.
+- **Corrections** rewrite recognized text. Each has an **Original** and a **Replacement**, and any occurrence of the original in a transcription is replaced. A plain correction whose replacement is only a line break (for a spoken "new line", say) also swallows the punctuation mark the recognizer put after it, so the next line no longer starts with a stray `.`. Since v0.16.1 this applies anywhere in the text (v0.15.2 handled only a final period) and to one following `.`, `,`, `;`, `:`, `!` or `?`; a mark attached to the next word is kept, so "new line .NET" keeps `.NET`. Ordinary and regex corrections keep their punctuation.
 - **Terms** are single entries (Original only, no replacement) that boost recognition of that word or phrase. They do not rewrite text; they help the engine recognize the term in the first place.
 
 You add either kind from the add-entry row by choosing **Correction** or **Term**.
@@ -105,3 +105,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-09-11 | v0.14.1: documented regex rules, replacement escapes, CSV flags, and provider term budgets. |
 | 2026-09-17 | v0.15.2: newline-only corrections consume the trailing recognizer period. |
 | 2026-10-04 | v0.16.0: acoustic dictionary boosting (Parakeet CTC Vocabulary plugin), the per-term Boost presets, the acoustic toggle and status line, and the `CtcMinSimilarity` CSV column. |
+| 2026-10-07 | v0.16.1: newline-only corrections consume one following `. , ; : ! ?` anywhere in the text and keep marks attached to the next word. |

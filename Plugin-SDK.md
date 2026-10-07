@@ -255,6 +255,11 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 - `OpenAiChatRequestOptions` gains `RequestUri` and `RequestHeaders`. The chat helper reads typed content arrays, treats a reasoning-only reply as a failure instead of an empty answer, and retries once with the other output-token parameter name when a server rejects `max_tokens` or `max_completion_tokens`.
 - The OpenAI realtime WebSocket session and the Responses client live in `plugins/Shared/OpenAi` (file-linked, namespace `TypeWhisper.Plugins.Shared.OpenAi`) with a configurable endpoint, headers and protocol, and the realtime session implements `IStreamingSessionHealth`.
 
+## Additions in v0.16.1
+
+- `PluginModelInfo.SupportsTranslation` (`bool?`, init-only, default `null`) lets a catalog entry declare whether the model translates, so the host can refuse a translate task without selecting or loading the model. `null` keeps the engine-wide `SupportsTranslation`. The bundled whisper.cpp plugin sets it and declares `minHostVersion` 0.16.1.
+- `OpenAiTranscriptionHelper` parses `verbose_json` leniently: only `text` is required, numeric strings are accepted in invariant culture, and invalid optional fields fall back to defaults.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -277,3 +282,4 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 | 2026-09-11 | v0.14.1: documented the language-hint methods, term-budget helpers, and OpenAI host compatibility. |
 | 2026-09-13 | v0.15.1: documented streaming prompt context, session health, process-output limits, and failure classification. |
 | 2026-09-17 | v0.15.2: documented the transcription-helper endpoint/header overload, chat request URI/headers, the output-token retry, and the shared OpenAI realtime/Responses code. |
+| 2026-10-07 | v0.16.1: documented `PluginModelInfo.SupportsTranslation` and the lenient transcription-response parser. |

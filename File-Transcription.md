@@ -45,6 +45,10 @@ When the active engine returns segment timing, you can export subtitles to SRT a
 
 File transcription with the Sherpa engine (Parakeet, Canary) failed for every file since v0.10.0 — the transcoded audio carried a streaming WAV header the Sherpa decoder rejected — and is fixed. With Parakeet TDT and the Parakeet CTC Vocabulary plugin enabled, file transcriptions also get [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]].
 
+## Translation on Whisper models (v0.16.1)
+
+A file transcription with the translate task on a whisper.cpp model that cannot translate (the `*.en` models and Large V3 Turbo) is refused before the audio is decoded. See [[Transcription Engines|Transcription-Engines#whispercpp-translation-support-v0161]].
+
 ## Related pages
 
 - [[Recorder]] — record longer WAV sessions and transcribe them after recording stops.
@@ -63,3 +67,4 @@ File transcription with the Sherpa engine (Parakeet, Canary) failed for every fi
 | 2026-06-17 | Corrected the ffmpeg requirement (required for all imports); added supported formats, per-file/per-watch engine-model overrides, watch-folder output folder, and processing history. |
 | 2026-07-27 | v0.13.0: noted deferred/guarded watch-folder auto-start, atomic collision-safe transcript export, and delete-after-commit ordering for source files. |
 | 2026-10-04 | v0.16.0: noted the Sherpa file-transcription fix and acoustic dictionary boosting. |
+| 2026-10-07 | v0.16.1: noted the translation refusal for Whisper models that cannot translate. |

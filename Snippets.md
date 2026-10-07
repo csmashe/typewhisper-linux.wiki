@@ -25,8 +25,18 @@ Each snippet uses one of two trigger modes:
 
 | Mode | Behavior |
 | --- | --- |
-| Anywhere | The trigger fires when it appears anywhere in the dictated text. |
-| Exact Phrase | The trigger fires only on an exact phrase match. |
+| Anywhere | The trigger fires when it appears anywhere in the dictated text as a complete word or phrase (since v0.16.1). |
+| Exact Phrase | The trigger fires only when it is the whole utterance, optionally followed by `.`, `!` or `?`. |
+
+### How triggers match (v0.16.1)
+
+Before v0.16.1 a trigger also matched inside longer words — a `link` snippet turned "hyperlink links" into "hyperURL URLs" — and one snippet could fire on another's replacement (`alpha → beta` plus `beta → expanded` turned "alpha" into "expanded"). Now:
+
+- Triggers match only as **complete words**, and are found in the original transcript, so replacement text is never matched again.
+- Where two triggers overlap, the **longer one wins**; the shorter one still fires at its other occurrences.
+- Word boundaries follow Unicode text elements, so accented letters, emoji and other combined characters are never split. Scripts written without spaces (Chinese, Japanese, Korean, Thai and similar) still match inside running text.
+- Triggers that start or end with a symbol, such as `;sig`, `c++` or `[sig]`, work, and a trigger right after `.`, `!` or `?` is still found.
+- Placeholders such as `{clipboard}` are expanded, and the usage count increased, only for a match that is actually applied.
 
 ![The snippet editor: trigger and replacement fields, the trigger-mode dropdown (Anywhere / Exact Phrase), the Profile IDs scope field, a Case-sensitive toggle, and a live preview](images/snippets-editor.png)
 
@@ -67,3 +77,4 @@ _Per-profile scoping is the **Profile IDs** field in the snippet editor shown ab
 | 2026-06-17 | Added Snippets list and editor screenshots. |
 | 2026-06-17 | Documented date/time/datetime format strings and defaults, tags and the tag filter, JSON import/export, the dictionary-conflict warning, and the per-snippet enable toggle, usage count, and live preview. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
+| 2026-10-07 | v0.16.1: triggers match complete words only, longer overlapping triggers win, replacements are never re-matched, and placeholders expand only for applied matches. |

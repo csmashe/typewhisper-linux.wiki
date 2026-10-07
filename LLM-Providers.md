@@ -8,7 +8,7 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 
 | Provider | Notes |
 | --- | --- |
-| `Claude` | Cloud provider. |
+| `Claude` | Cloud provider. **Validate** loads the models your account offers (v0.16.1). |
 | `OpenAi` | Cloud provider. |
 | `OpenAiCompatible` | Route for a local or LAN OpenAI-compatible server (for example Ollama). Since v0.13.2 each endpoint and additional profile has a **Thinking Mode** setting for reasoning models. |
 | `OpenRouter` | Cloud provider. |
@@ -74,6 +74,14 @@ An explicitly selected provider is required. If it is missing, disabled, signed 
 
 Transient network, timeout, rate-limit, and server errors can be retried up to twice, with provider-suggested delays capped at five seconds. Once streamed output begins, it is not restarted. Before output begins, eligible stream failures can use a batch compatibility attempt; authentication, permission, configuration, and explicitly non-retryable server errors do not trigger that fallback.
 
+## Claude model discovery (v0.16.1)
+
+The Claude plugin's built-in model list started with `claude-sonnet-4-20250514`, which Anthropic has retired, and any request that did not name a model used it. The built-in list is now **Claude Sonnet 5**, **Opus 5**, **Sonnet 4.6** and **Haiku 4.5**, and requests without a model use Sonnet 5.
+
+Press **Validate** in the Claude settings to load the models your account offers, with Anthropic's display names. Sonnet 5 goes first when the account has it; otherwise the account's order is kept. If the refresh fails part-way or the catalog looks wrong, nothing is replaced and the saved list stays as it was. Changing the API key clears the saved list. A rejected key says "Anthropic rejected this API key"; other failures say why and that the saved list is unchanged. A request for a model that has since been retired tells you to validate again and pick an available model.
+
+Replies are read more strictly: thinking blocks are skipped, tool use, unfinished turns and replies with no visible text are reported as errors, and streamed replies that stop for a refusal, tool use or a pause are rejected.
+
 ## Related pages
 
 - [[Prompts]] — prompt actions, provider overrides, and the prompt palette that LLM providers drive.
@@ -129,3 +137,4 @@ Other provider changes in the same batch: **OpenAI** routes GPT-6 Astra and fine
 | 2026-09-11 | v0.14.1: documented OpenAI/Gemini catalog discovery and per-endpoint LLM timeouts. |
 | 2026-09-13 | v0.15.1: added Meta and Authenticated CLIs, clarified batch-only CLI output, and documented provider refusal and bounded retries. |
 | 2026-09-17 | v0.15.2 (upstream port batch C): OpenAI Compatible per-endpoint Text API, reasoning effort, temperature mode, API version, deployment-scoped and realtime transcription; Azure dual auth; output-token retry and typed content in the shared chat helper; OpenAI, OpenRouter and ElevenLabs alignment notes. |
+| 2026-10-07 | v0.16.1: Claude model discovery on Validate, the new default model list, and stricter Claude reply handling. |
