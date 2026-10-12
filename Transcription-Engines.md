@@ -11,7 +11,7 @@ Local engines run on your own hardware and do not require an API key.
 | Engine | Notes |
 | --- | --- |
 | `WhisperCpp` | Bundled whisper.cpp engine. Catalog includes the Large V3 models — `large-v3` (f16, ~3.1 GB) and `large-v3-q5_0` (~1.1 GB) — alongside the `large-v3-turbo` variants; the full models run the 32-layer decoder (more accurate, heavier) versus turbo's distilled 4-layer decoder, a good fit when you have GPU headroom. Has a configurable `noSpeechThreshold` for filtering silent segments to reduce hallucinated phrases. CUDA-capable. |
-| `SherpaOnnx` | Local engine. Offers the Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. Parakeet TDT reports per-word timings, which [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] needs; it is the only engine that can use the Parakeet CTC Vocabulary plugin. |
+| `SherpaOnnx` | Local engine. Offers the Parakeet Ultra 0.6B (recommended, since v0.17.0), Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. The two Parakeet models report per-word timings, which [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] needs; they are the only models that can use the Parakeet CTC Vocabulary plugin. |
 | `Qwen3Stt` | Local engine. |
 | `Voxtral` | Local engine. Transcription only — it does not support translation. |
 
@@ -109,6 +109,27 @@ Failed microphone dictations can be retried from [[History]] while their saved c
 
 Deepgram, ElevenLabs and Soniox report the language of each streamed segment. When every final segment of a dictation agreed on one language, the dictation result carries it, so [[History]] and the readback language follow the detected language rather than the configured one; a segment without a language (or disagreeing segments) leaves the transcript's language unknown and the configured language applies as before. ElevenLabs reports three-letter codes (`deu`, `eng`), which are folded to the two-letter codes the rest of the app uses. Gemini Live reports no language.
 
+## Parakeet Ultra (v0.17.0)
+
+**Parakeet Ultra 0.6B** (~670 MB, int8) is listed first in the SherpaOnnx catalog and marked recommended. It is Moondream's post-trained `parakeet-tdt-0.6b-v3`, with the same 25 languages as Parakeet TDT and lower reported word error rates (for example 11.62 → 9.55 % on FLEURS). It works exactly like Parakeet TDT: it detects the language itself, reports word timings for [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]], and gets the German spoken-formatting hint. Your selected model does not change on upgrade; pick Ultra here to use it. Parakeet TDT and Canary keep their IDs, so saved selections and profiles are unaffected.
+
+The model files are upstream TypeWhisper's int8 sherpa-onnx export, mirrored unchanged to this repository's `model-parakeet-ultra-int8-v1` prerelease. The Sherpa plugin's `THIRD-PARTY-NOTICES.md` gives the CC BY 4.0 attribution for Ultra, TDT and Canary.
+
+## Long Sherpa recordings (v0.17.0)
+
+Sherpa decodes recordings longer than 15 seconds in chunks. Before v0.17.0 the chunks were joined by deleting the longest run of words they shared, which also removed a word you really said twice across the cut ("that that"), and long recordings carried no word timings, so acoustic dictionary boosting skipped them. Now:
+
+- Cuts fall at the quietest moment and the chunks are evenly sized, so no chunk is too short to decode.
+- **Canary** joins non-overlapping chunks directly.
+- **Parakeet** keeps half a second of shared audio at each cut and pairs the words both chunks heard, so each word is kept once. Word timings are carried across the whole recording.
+- If a chunk's timings are unusable, the rest of the recording falls back to joining text without timings.
+
+Parakeet's word durations were also wrong before v0.17.0, because the sherpa-onnx C# binding reads them from the wrong place in the native result; they are now read directly and used only when they match the decoded words.
+
+## Verified model downloads (v0.17.0)
+
+Whisper, Gemma, Sherpa, CTC dictionary and Supertonic models, the GPU runtimes and the CUDA wheels check free space on the disk that will hold them before downloading (see [[Troubleshooting|Troubleshooting#a-model-download-says-not-enough-disk-space]]). Sherpa model files are now pinned to a fixed revision with an exact size and SHA-256, resume after a dropped connection, and are used only once they match. Files you already downloaded are checked and kept. Cancelling a Sherpa download removes its partial files.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -156,3 +177,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-09-17 | v0.15.2: ElevenLabs manual segment commits, Deepgram and Groq language lists with the regional-tag fold, and the SherpaOnnx unload fix. |
 | 2026-10-04 | v0.16.0: documented detected-language reporting for Deepgram, ElevenLabs and Soniox streams, and the Parakeet TDT link to acoustic dictionary boosting. |
 | 2026-10-07 | v0.16.1: documented per-model whisper.cpp translation support and the lenient OpenAI-compatible metadata parser. |
+| 2026-10-12 | v0.17.0: Parakeet Ultra 0.6B, long-recording chunking and word timings for Sherpa, and verified, resumable Sherpa downloads. |

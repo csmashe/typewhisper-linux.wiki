@@ -67,14 +67,18 @@ Text-only vocabulary boosting can only fix words that are *spelled* like a term.
 What you need:
 
 - The **Parakeet CTC Vocabulary** plugin enabled on the [[Plugins]] page. It is off by default because enabling it downloads the model once (from GitHub and Hugging Face) into the plugin's data folder.
-- The local **Parakeet TDT 0.6B** engine ([[Transcription Engines|Transcription-Engines]]). It is the only engine that reports word timings, which the acoustic check needs; with any other engine the stage stays inactive and text-only boosting runs as before.
+- A local **Parakeet** model — **Parakeet Ultra 0.6B** (since v0.17.0) or **Parakeet TDT 0.6B** ([[Transcription Engines|Transcription-Engines]]). They are the only models that report word timings, which the acoustic check needs; with any other engine the stage stays inactive and text-only boosting runs as before. Since v0.17.0 recordings longer than 15 seconds carry word timings too, so the check also runs on long dictations and files; before that it silently skipped them.
 - At least one active **term** in the Dictionary.
 
-The **Enable acoustic dictionary boosting** toggle on this page switches the stage on and off, and the status line under it tells you why it is or is not active ("Active with Parakeet TDT 0.6B", "Inactive: requires the local Parakeet TDT engine (current: …)", "Parakeet CTC Vocabulary plugin is not enabled.", "No active terms to check."). While the stage is active, text-only boosting is skipped for that transcription; dictionary corrections still run afterwards. The acoustic check also runs for [[File Transcription|File-Transcription]] and the [[HTTP API|HTTP-API]] when the Parakeet engine is selected.
+The **Enable acoustic dictionary boosting** toggle on this page switches the stage on and off, and the status line under it tells you why it is or is not active ("Active with the local Parakeet model.", "Inactive: requires a local Parakeet model, Ultra or TDT (current: …)", "Parakeet CTC Vocabulary plugin is not enabled.", "No active terms to check."). While the stage is active, text-only boosting is skipped for that transcription; dictionary corrections still run afterwards. The acoustic check also runs for [[File Transcription|File-Transcription]] and the [[HTTP API|HTTP-API]] when the Parakeet engine is selected.
 
 Each term row has a **Boost** button that sets how close the audio must sound before a word becomes that term: **Auto** (the engine default, 60 %), **Strong** (50 %, accepts more pronunciations — use it when a term keeps being missed), **Balanced** (65 %) or **Precise** (80 %, use it when a common word keeps turning into the term). The setting is per term, travels with CSV export/import (column `CtcMinSimilarity`, 0.4–0.95) and backups, and is ignored by engines other than Parakeet. Terms containing hyphens are matched by how they are spoken ("sherpa-onnx" is checked as "sherpa onnx") and inserted with their exact spelling.
 
 The model is English-only and runs on the CPU in roughly 100–400 ms per dictation; it loads on the first use after you enable it and unloads again after ten idle minutes, so it costs no memory while you use another engine. Nothing is sent anywhere.
+
+## Whole terms for engines that accept a list (v0.17.0)
+
+Most engines receive dictionary terms as one comma-separated hint, and only through the [[HTTP API|HTTP-API]]. An engine can now ask for the terms as a list instead, so a term containing a comma, such as `Washington, D.C.`, stays one term. **Meta** is the first engine to do so: it receives your enabled terms during dictation, live preview, streaming, retry from [[History]] and [[File Transcription|File-Transcription]] as well as through the API, and a term that does not fit Meta's keyword limits (100 keywords, 8 words or 100 characters each, 600 characters in total) is left out whole rather than cut. Disable a term to keep it out. Other engines are unchanged.
 
 ## Pattern matching and replacement escapes (v0.14.1)
 
@@ -106,3 +110,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-09-17 | v0.15.2: newline-only corrections consume the trailing recognizer period. |
 | 2026-10-04 | v0.16.0: acoustic dictionary boosting (Parakeet CTC Vocabulary plugin), the per-term Boost presets, the acoustic toggle and status line, and the `CtcMinSimilarity` CSV column. |
 | 2026-10-07 | v0.16.1: newline-only corrections consume one following `. , ; : ! ?` anywhere in the text and keep marks attached to the next word. |
+| 2026-10-12 | v0.17.0: acoustic boosting also works with Parakeet Ultra and on recordings over 15 seconds; whole dictionary terms for Meta. |

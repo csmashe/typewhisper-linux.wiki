@@ -43,9 +43,16 @@ Inspect panel tells you the capture is off.
 
 ## Model auto-unload
 
-TypeWhisper can unload the active model after an idle period to free resources. **Auto-unload model** is a dropdown of fixed choices — **Never**, **30 seconds**, **1 minute**, **5 minutes**, **15 minutes** (default **Never**, which keeps the model loaded).
+TypeWhisper can unload idle models after a period without use to free memory. **Auto-unload idle models** (called **Auto-unload model** before v0.17.0) is a dropdown of fixed choices — **Never**, **30 seconds**, **1 minute**, **5 minutes**, **15 minutes** (default **Never**, which keeps models loaded).
 
-_The **Auto-unload model** control is shown in the Recording section of the screenshot at the top of this page._
+Since v0.17.0 the setting covers two kinds of model:
+
+- **The active speech model.** It is unloaded and loads again for the next transcription.
+- **The Gemma 4 (Local) text model.** It is released from memory but stays selected and ready, so prompts, translation and memory still offer it, and the next request loads it again (about 2 seconds for the E2B model when its file is in the disk cache). A release waits for a running request, model load or download, and tries again a few seconds later. Its plugin settings show "Model ready. It is not in memory now and loads on its next use." while it is released.
+
+A changed choice applies within a minute, also to a model that is already idle. Other local text providers keep their model loaded.
+
+_The **Auto-unload idle models** control is shown in the Recording section of the screenshot at the top of this page._
 
 ## Memory
 
@@ -99,3 +106,4 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 | 2026-06-17 | Corrected auto-unload to a fixed dropdown and history retention to its real Duration options; added memory privacy caveat, spoken-feedback prerequisite, and save-to-history insertion note. |
 | 2026-07-08 | v0.12.0: documented the opt-in Capture LLM prompt provenance setting (feeds the History Inspect panel, requires history saving) and its privacy caveat. |
 | 2026-09-13 | v0.15.1: documented the default-off Sentry switch, diagnostic contents, immediate opt-out, and separate recovery retention. |
+| 2026-10-12 | v0.17.0: the setting is now "Auto-unload idle models" and also releases the Gemma 4 (Local) text model, which stays ready and loads again on the next request. |

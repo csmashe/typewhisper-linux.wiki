@@ -53,9 +53,19 @@ TTS provider plugins add spoken-feedback voices that read text back. They implem
 
 | Plugin | Description |
 | --- | --- |
-| `Supertonic TTS` | Local, on-device synthesis. Downloads its model assets on demand and runs with ONNX Runtime — no API key. |
+| `Supertonic TTS` | Local, on-device synthesis with ONNX Runtime — no API key. Use **Download model files** in its settings to fetch the model (~401 MB) and **Remove model files** to delete it (since v0.17.0). |
 | `OpenAI` | Cloud TTS via the OpenAI API (the same plugin that provides OpenAI transcription and ChatGPT prompts). |
 | `xAI` | Cloud TTS via the xAI Grok APIs (the same plugin that provides xAI transcription and LLM prompts). |
+
+### Supertonic TTS (v0.17.0)
+
+Supertonic speech did not work in earlier Linux releases: every synthesis failed because the plugin could not find its ONNX Runtime library. It works since v0.17.0.
+
+- **Download model files** fetches the 17 model files (~401 MB), with a progress bar and **Cancel**. Each file is pinned to a fixed revision with an exact size and SHA-256, resumes after a dropped connection, and is used only once it matches. Free disk space is checked first.
+- **Remove model files** asks for confirmation, waits for speech in progress and deletes only the model's own files.
+- **Validate** now only reports whether the model is ready; it no longer downloads.
+- Files downloaded by an earlier version are checked once and kept.
+- Generated speech is capped at two minutes per request.
 
 ## Per-plugin collection settings
 
@@ -83,3 +93,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-09-11 | v0.14.1: added the configurable local Filler Words post-processor. |
 | 2026-09-17 | v0.15.2: noted atomic Obsidian new-note publication. |
 | 2026-10-04 | v0.16.0: added the Parakeet CTC Vocabulary plugin (acoustic dictionary boosting; opt-in, English-only, lazy model load). |
+| 2026-10-12 | v0.17.0: Supertonic works again and has Download / Remove model files buttons with verified, resumable downloads. |

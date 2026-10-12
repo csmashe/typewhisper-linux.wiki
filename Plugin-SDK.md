@@ -117,7 +117,8 @@ Implement these alongside a role to opt into extra host integration:
 | `IModelCatalogProvider` | For providers whose model list is fetched at runtime from a remote endpoint (e.g. an OpenAI-compatible server) and can change. |
 | `IStreamingSession` | An active real-time streaming session (e.g. a WebSocket) created by `StartStreamingAsync`. |
 | `IPluginDataLocationAware` | Receive your on-disk data directory *before* `ActivateAsync`. |
-| `IPluginSettingsActivity` | Report progress/status messages into your settings view. |
+| `IPluginSettingsActivity` | Report progress/status messages into your settings view. Since v0.17.0 the host shows them as a progress bar with **Cancel** while a settings action runs. |
+| `IPluginSettingsActions` | Command buttons in your settings view, such as Download or Remove (v0.17.0). |
 | `IAdditionalLlmProvidersProvider` / `IAdditionalTranscriptionEnginesProvider` | Expose multiple provider/engine roles from one plugin (e.g. extra OpenAI-compatible endpoints as their own providers). |
 
 ### Settings UI
@@ -260,6 +261,15 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 - `PluginModelInfo.SupportsTranslation` (`bool?`, init-only, default `null`) lets a catalog entry declare whether the model translates, so the host can refuse a translate task without selecting or loading the model. `null` keeps the engine-wide `SupportsTranslation`. The bundled whisper.cpp plugin sets it and declares `minHostVersion` 0.16.1.
 - `OpenAiTranscriptionHelper` parses `verbose_json` leniently: only `text` is required, numeric strings are accepted in invariant culture, and invalid optional fields fall back to defaults.
 
+## Additions in v0.17.0
+
+All additions are optional; plugins built against the previous SDK keep loading.
+
+- **`IPluginSettingsActions`**: `GetSettingsActions()` returns `PluginSettingsAction` entries (label, description, enabled state, optional confirmation message) and `ExecuteSettingsActionAsync(id, ct)` runs one. The Plugins page renders them as buttons, confirms inline when the action has a confirmation message, runs one action per plugin without the validation time limit, and cancels the token when the plugin is disabled or replaced. Report progress through `IPluginSettingsActivity`. Supertonic uses it for Download and Remove model files.
+- **`IPluginHostServices.LocalModelIdleTimeout`** (`TimeSpan?`, default `null` = keep loaded): how long a local model may stay idle before your plugin releases it. A released model must load again on its next use, so its role stays available. The setting can change at any time, so read it each time. The Linux host maps it from **Auto-unload idle models**. On an older host the member is missing and reading it throws `MissingMethodException` when the reading method is compiled; read it from a separate `[MethodImpl(MethodImplOptions.NoInlining)]` method and treat that exception as `null`, as Gemma does, if you want to keep an older `minHostVersion`.
+- **`ITranscriptionEngineRole.SupportsStructuredDictionaryTerms`** (default `false`) and **`PluginTranscriptionPrompt`**: an engine that opts in receives a versioned envelope in the existing `prompt` argument, keeping the caller's prompt text apart from the dictionary terms, on dictation, live preview, streaming sessions, retry, file transcription and the API. `PluginTranscriptionPrompt.Parse(prompt)` also accepts plain text; a malformed envelope throws `FormatException`; `ToPlainText()` gives the legacy comma-joined form. Your `DictionaryTermsBudget` is applied to the terms before encoding. Meta opts in.
+- The bundled **Supertonic TTS** and **Meta** plugins declare `minHostVersion` 0.17.0.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -283,3 +293,4 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 | 2026-09-13 | v0.15.1: documented streaming prompt context, session health, process-output limits, and failure classification. |
 | 2026-09-17 | v0.15.2: documented the transcription-helper endpoint/header overload, chat request URI/headers, the output-token retry, and the shared OpenAI realtime/Responses code. |
 | 2026-10-07 | v0.16.1: documented `PluginModelInfo.SupportsTranslation` and the lenient transcription-response parser. |
+| 2026-10-12 | v0.17.0: documented `IPluginSettingsActions`, host progress for `IPluginSettingsActivity`, `LocalModelIdleTimeout` and its older-host fallback, and structured dictionary terms. |

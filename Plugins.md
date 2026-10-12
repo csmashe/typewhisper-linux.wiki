@@ -35,7 +35,7 @@ Each plugin carries a badge saying whether it runs locally or talks to a service
 
 Since v0.13.1 both this badge and the categories come from the plugin's own `manifest.json` (`networkAccess` and `categories`), which is the file the host can actually check. They used to be inferred by the host, which meant a plugin could end up displaying a privacy label that did not match what it does.
 
-Since v0.13.2 seven bundled plugins — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — require host 0.13.2 or later. Installing one of their newer versions from the registry on an older host lists it as incompatible rather than loading it.
+Since v0.13.2 seven bundled plugins — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — require host 0.13.2 or later. Installing one of their newer versions from the registry on an older host lists it as incompatible rather than loading it. Since v0.17.0 **Supertonic TTS** and **Meta** require host 0.17.0, and since v0.16.1 **whisper.cpp** requires 0.16.1.
 
 ## Where plugins are loaded from
 
@@ -70,6 +70,10 @@ Since v0.13.1 the settings UI is steadier while you are editing:
 - **A dropdown shows what Save will send.** Previously a list could display one option while the value queued for saving was a stale one.
 - **Multi-line secrets have a "Show values" toggle**, so a pasted key or credential block can be checked before saving.
 - **A misbehaving plugin cannot take the page down.** Every third-party settings provider is called behind an isolated, time-bounded boundary, so one that throws or hangs is reported instead of breaking the settings UI or blocking shutdown.
+
+### Settings actions (v0.17.0)
+
+A plugin can add command buttons to its settings, such as Supertonic's **Download model files** and **Remove model files**. A button that changes data asks for confirmation inline first. While an action runs, the settings show its progress with a **Cancel** button; only one action runs per plugin at a time, it is not cut off by the validation time limit, and settings you edit meanwhile are kept. Disabling the plugin cancels its action.
 
 ## Known plugin gaps
 
@@ -115,3 +119,4 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 | 2026-09-08 | v0.13.2: noted the seven bundled plugins that now declare a minimum host version. |
 | 2026-09-11 | v0.14.1: documented activation tabs, Filler Words, and the OpenAI host minimum. |
 | 2026-09-13 | v0.15.1: listed the new providers and separated CLI/provider data flows from optional Sentry diagnostics. |
+| 2026-10-12 | v0.17.0: settings action buttons with progress and Cancel, and the Supertonic and Meta host minimums. |

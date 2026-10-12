@@ -27,7 +27,7 @@ The streaming toggle applies to providers that support streamed output. It does 
 ## Local and LAN options
 
 - **`OpenAiCompatible`** is the route for a local or LAN OpenAI-compatible server, such as [Ollama](https://ollama.com/). This lets the cleanup and prompt pipeline run against a model you host yourself.
-- **`GemmaLocal`** is a local provider option.
+- **`GemmaLocal`** runs Google Gemma 4 locally on the CPU with llama.cpp, no server needed. See [[Gemma 4 (Local)|LLM-Providers#gemma-4-local-v0170]] below.
 
 ![The OpenAI Compatible provider settings: Base URL, optional API key, fetched transcription and LLM model dropdowns, and the Stream responses toggle](images/plugins-openai-compatible.png)
 
@@ -126,6 +126,17 @@ Requests to Azure OpenAI hosts (`*.openai.azure.com`, `*.openai.azure.us`, `*.se
 
 Other provider changes in the same batch: **OpenAI** routes GPT-6 Astra and fine-tuned o-series models through the Responses API and no longer lists live or instruct models as text models; **OpenRouter** returns segment timestamps for Groq, Together and OpenAI Whisper models and advertises the OpenAI transcription models' language set; **ElevenLabs** reports a Speech-to-Text-only key without the `user_read` permission as "saved but unverified" instead of invalid, reports an unreachable API as a connection problem rather than an invalid key, and its automatic mode uses the complete recording when audio events or a speaker count other than 1 are set.
 
+## Gemma 4 (Local) (v0.17.0)
+
+Choose **E2B** (~3 GB, recommended), **E4B** (~5 GB) or **26B A4B** (~17 GB) in the plugin's model dropdown; selecting one downloads it if needed and loads it. Downloads are pinned to a fixed Hugging Face revision with an exact size and SHA-256, resume after a dropped connection, check free disk space first, and are used only once they match. A model you downloaded with an earlier version is checked once (about 2 seconds for E2B) and kept; only earlier re-quantizations of the 26B model download again.
+
+Changes in v0.17.0:
+
+- **Correct prompt format.** Earlier versions sent Gemma 3's turn markers, which Gemma 4 does not recognise, so the model saw no turn structure. Gemma now uses the Gemma 4 template with thinking off, stops at the end of its turn and hides any reasoning block. Text you send that looks like a control marker stays literal.
+- **Longer context and cancellation.** The context window is 8,192 tokens (was 4,096), a long prompt can be cancelled, and the loaded model is reused between requests.
+- **Released when idle.** With **[[Advanced Settings|Advanced-Settings#model-auto-unload]] → Auto-unload idle models** set to a duration, the model is released after that idle time but stays selected and ready; the next request loads it again. Settings show "Model ready. It is not in memory now and loads on its next use." A model that then fails to load is reported unavailable until you select it again.
+- A request that arrives before the model finished loading at startup now loads it instead of failing.
+
 ## Changelog
 
 | Date | Change |
@@ -138,3 +149,4 @@ Other provider changes in the same batch: **OpenAI** routes GPT-6 Astra and fine
 | 2026-09-13 | v0.15.1: added Meta and Authenticated CLIs, clarified batch-only CLI output, and documented provider refusal and bounded retries. |
 | 2026-09-17 | v0.15.2 (upstream port batch C): OpenAI Compatible per-endpoint Text API, reasoning effort, temperature mode, API version, deployment-scoped and realtime transcription; Azure dual auth; output-token retry and typed content in the shared chat helper; OpenAI, OpenRouter and ElevenLabs alignment notes. |
 | 2026-10-07 | v0.16.1: Claude model discovery on Validate, the new default model list, and stricter Claude reply handling. |
+| 2026-10-12 | v0.17.0: Gemma 4 (Local) section: models, verified resumable downloads, the corrected prompt format, 8K context, cancellation and idle release. |

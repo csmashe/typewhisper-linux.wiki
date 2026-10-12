@@ -70,6 +70,14 @@ The GPU backend needs an NVIDIA GPU and driver. The CUDA 12 runtime libraries (`
 
 If CUDA was working and then stopped — the runtime fell back to CPU even though the libraries are cached — the cached runtime may be corrupt. A cached library is never re-verified once present, so use the **Clear GPU runtime** button on the Dictation page to delete it, then restart TypeWhisper to re-download a fresh copy. See [[GPU & CUDA|GPU-and-CUDA]].
 
+## A model download says "Not enough disk space"
+
+Since v0.17.0 local model and runtime downloads check the disk that will hold them before they start, keeping 256 MB free. The message names the model, the folder, how much must be free and how much is available, for example "Not enough disk space for the Tiny model: 331.0 MB must be free in …". Free up at least the missing amount, or move model storage to a larger drive, and try again; a partial download is kept and continues where it stopped. Nothing is deleted to make room. If two downloads start at the same time, the second can still run out of space part-way and reports it the same way.
+
+## A downloaded model is downloaded again
+
+Since v0.17.0 Gemma, Sherpa and Supertonic model files are checked against a fixed size and SHA-256 before use. A file that does not match (corrupt, truncated or changed) is removed and fetched again. Files that were complete when you upgraded are checked once and kept. Earlier re-quantizations of the Gemma 26B model are not accepted and download again.
+
 ## "Protected secrets unavailable" after updating
 
 On first start after upgrading to v0.13.1, TypeWhisper re-encrypts your stored API keys and plugin secrets under a new random per-user key. You get a notice saying how many values it could not decrypt. What happens to those depends on what they are:
@@ -141,3 +149,4 @@ You can disable it at any time; reporting stops immediately. See [[Advanced Sett
 | 2026-09-07 | v0.13.1: added the protected-secrets migration notice — including bearer-token replacement and retirement of the legacy `groqApiKey`/`openAiApiKey` fields — plus the backup/API messages that come with it, and a section for CLI connection problems after the move to Unix-socket-only. |
 | 2026-09-08 | v0.13.2: noted that aggressive short-clip transcription also bypasses the trailing-hallucination trim. |
 | 2026-09-13 | v0.15.1: added recovery/provider troubleshooting and encouraged optional Sentry reporting for issues. |
+| 2026-10-12 | v0.17.0: added the "Not enough disk space" and re-download entries. |
