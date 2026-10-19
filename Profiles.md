@@ -43,6 +43,7 @@ When a profile matches, it can override any of these for the dictation:
 | Style preset | Pick a [[Text cleanup|Text-Cleanup]] style preset (Raw, Clean, Concise, Formal email, Casual message, Developer, Terminal-safe, Meeting notes) that bundles a cleanup level plus formatting choices for this context. |
 | Cleanup override | Force a specific cleanup level (None / Light / Medium / High) for this profile, independent of the preset's level. Leave unset to use the preset's level. |
 | Developer formatting override | Force developer-safe formatting on or off for this profile. Leave unset to use the preset's choice. |
+| Memory Recall (v0.18.0) | Which memory source this profile's prompt actions use: the global setting, Off, or one specific source. |
 
 ![Additional per-profile controls: Cleanup Override, Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
 
@@ -110,6 +111,10 @@ When a profile contains both app and website rules, choose **App and website** t
 
 The input-language override can carry an ordered list of language hints instead of a single code. Leave the override unset to inherit the global Dictation list. Provider capability still determines whether all hints can be sent natively; see [[Dictation]].
 
+## Memory Recall (v0.18.0)
+
+**Memory Recall** chooses where this profile's prompt actions get remembered facts from: **Use the global memory setting** (the default, so existing profiles behave as before), **Off**, or one specific memory source such as File Memory. A specific source is the only one asked, even when global memory is off. If it is unavailable or its search fails, the prompt action fails and the dictation is kept in [[History]]. The choice covers the profile's prompt actions, spoken commands and its "process selected text" hotkey. See [[Memory|Memory#memory-recall-per-profile-v0180]].
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -127,3 +132,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-06-17 | Documented per-profile Hotkey behavior (Start dictation / Process selected text) and folded Style preset, Cleanup override, and Developer formatting override into Overrides. |
 | 2026-09-07 | v0.13.1: profile hotkeys are validated (unparseable chords, conflicts, missing prompt-action target) and inactive bindings are listed with a reason; save failures are surfaced. |
 | 2026-09-11 | v0.14.1: added app-and/or-website matching and ordered input-language overrides. |
+| 2026-10-19 | v0.18.0: documented the per-profile Memory Recall choice. |

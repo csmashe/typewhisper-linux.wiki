@@ -109,11 +109,11 @@ A short-speech policy with peak-level and duration thresholds drops accidental t
 
 ## Where the logs live
 
-Logs are stored under `Logs/` in the user data directory (`~/.local/share/TypeWhisper` on typical setups). The Error Log on the [[About]] page also records per-state AT-SPI walk diagnostics for URL detection. See [[Data and file paths|Data-and-File-Paths]].
+Logs are stored under `Logs/` in the user data directory (`~/.local/share/TypeWhisper` on typical setups). The opt-in local diagnostic log (v0.18.0) is `Logs/diagnostics.jsonl`. The Error Log on the [[About]] page also records per-state AT-SPI walk diagnostics for URL detection. See [[Data and file paths|Data-and-File-Paths]].
 
 ## Filing an issue
 
-If you hit a setup-specific issue, please create an issue or pull request including your distribution, desktop environment, display server, reproduction steps, and any relevant logs (including the Error Log's AT-SPI walk diagnostics). See [[Contributing]].
+If you hit a setup-specific issue, please create an issue or pull request including your distribution, desktop environment, display server, reproduction steps, and any relevant logs (including the Error Log's AT-SPI walk diagnostics). Since v0.18.0 you can also attach a **support report** ([[About|About#support-report-v0180]] → **Export Report**) and, if you turned it on before reproducing the problem, the **local diagnostic log** ([[Advanced Settings|Advanced-Settings#local-diagnostic-log-v0180]] → **Export log…**). Neither contains audio, transcripts, prompts, names, paths, keys or error messages. See [[Contributing]].
 
 ## A dictation failed or the selected provider is unavailable
 
@@ -126,6 +126,18 @@ An explicitly selected LLM provider is no longer silently replaced when unavaila
 **Sentry reporting is off by default.** We would appreciate you enabling **Advanced → Data → Send anonymous crash and performance reports**, especially if you are experiencing issues, then reproducing the problem. This sends error types and stack traces, app/system and provider metadata, and timing data; it does not send recordings, transcript or prompt text, clipboard contents, or API keys.
 
 You can disable it at any time; reporting stops immediately. See [[Advanced Settings|Advanced-Settings]] for the full details. Please still file an issue with reproduction steps and your Linux setup: anonymous reports do not include a persistent user/install identifier.
+
+## Local transcription switched to the CPU or paused
+
+Since v0.18.0 whisper.cpp and Sherpa-ONNX run in a separate worker process. If the worker crashes twice in a row on the graphics card, the engine switches to the CPU until you change the acceleration choice, and the engine status says so. After three crashes in a row it pauses for 30 seconds; loading a model explicitly ends the pause. Check the [[GPU & CUDA|GPU-and-CUDA]] page if the GPU keeps crashing. To rule the worker out, start the app with `TYPEWHISPER_TRANSCRIPTION_WORKER=0`, which runs the engines inside the app again (a native crash then closes the app). See [[Transcription Engines|Transcription-Engines#local-engines-run-in-a-worker-process-v0180]].
+
+## Is my microphone working?
+
+Use **Dictation → Microphone → Test microphone** (v0.18.0). It tells you whether no audio arrives, the microphone sends only silence (usually muted), only background noise arrives, or speech is heard. See [[Dictation|Dictation#microphone-test-v0180]].
+
+## Authenticated CLIs fail with "not a private directory"
+
+On systems whose default umask is `0002` (Ubuntu desktop users, for example), plugin data folders used to be created group-writable, and the Authenticated CLIs plugin then refused them when `XDG_RUNTIME_DIR` was unavailable. Since v0.18.0 new plugin data folders are created owner-only. A folder created by an earlier version keeps its mode: run `chmod 700 ~/.local/share/TypeWhisper/PluginData/<plugin-id>` for it.
 
 ## Related pages
 
@@ -150,3 +162,4 @@ You can disable it at any time; reporting stops immediately. See [[Advanced Sett
 | 2026-09-08 | v0.13.2: noted that aggressive short-clip transcription also bypasses the trailing-hallucination trim. |
 | 2026-09-13 | v0.15.1: added recovery/provider troubleshooting and encouraged optional Sentry reporting for issues. |
 | 2026-10-12 | v0.17.0: added the "Not enough disk space" and re-download entries. |
+| 2026-10-19 | v0.18.0: worker CPU fallback and pause, the microphone test, the umask fix for Authenticated CLIs, and the support report and diagnostic log for issues. |

@@ -6,6 +6,8 @@ TypeWhisper integrates with your Linux desktop through a tray icon, XDG autostar
 
 TypeWhisper provides a tray icon where the current desktop environment exposes a compatible system tray. The "close to tray" setting is gated on whether a real system tray is actually registered — detected via a D-Bus probe at startup — so the app can't hide itself with no way back to the UI.
 
+Since v0.18.0 the tray menu has **Paste Last Transcription** and **Copy Last Transcription**. Paste waits for the menu to close and pastes only into an identified app. If the window behind the menu is a panel, the shell, TypeWhisper itself or unknown, the text is copied to the clipboard instead.
+
 On GNOME Wayland, tray icons need the AppIndicator extension. See [[Wayland notes|Wayland-Notes]] for the install steps.
 
 The tray icon is separate from the launcher/dock icon. When running from source with `dotnet run`, GNOME may not match the process to a registered desktop entry, so the dock or app switcher can show a generic icon. The desktop installer registers the `.desktop` file and icon theme entry for that case.
@@ -27,6 +29,7 @@ When the local API is enabled it places a second socket, `api.sock`, in the same
 | Variable | Effect |
 | --- | --- |
 | `TYPEWHISPER_DISABLE_IME=1` | Disables Avalonia X11 IME integration when debugging input-method issues. |
+| `TYPEWHISPER_TRANSCRIPTION_WORKER=0` | Runs whisper.cpp and Sherpa-ONNX inside the app process instead of the recoverable worker process (v0.18.0). For diagnosis only: a native crash then closes the app. See [[Transcription Engines|Transcription-Engines#local-engines-run-in-a-worker-process-v0180]]. |
 
 ## Desktop install script
 
@@ -46,3 +49,4 @@ The desktop install script publishes the app, installs it under the user profile
 | --- | --- |
 | 2026-06-17 | Initial version. |
 | 2026-09-07 | v0.13.1: autostart (and the KDE integration) now refuse to overwrite or delete an entry TypeWhisper does not own; noted the API socket beside the control socket and the socket fallback moving from `/tmp` to `Runtime/` under the base path. |
+| 2026-10-19 | v0.18.0: tray Paste/Copy Last Transcription, and the `TYPEWHISPER_TRANSCRIPTION_WORKER` variable. |

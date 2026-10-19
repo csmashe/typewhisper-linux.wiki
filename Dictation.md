@@ -140,6 +140,26 @@ With history saving enabled, a failed transcription or processing run can be ret
 
 Recordings stay in the local `Audio/` directory. Choosing a cloud transcription engine sends audio to that provider; optional Sentry diagnostics never include the recording.
 
+## Microphone test (v0.18.0)
+
+**Dictation → Microphone → Microphone test** checks the selected microphone without recording anything. Press **Test microphone**, speak normally, and read the result:
+
+| Result | Meaning |
+| --- | --- |
+| Waiting for microphone input… | The test has started. |
+| No audio received | No audio arrived for a second. Check that the microphone is connected. |
+| The microphone sends only silence | Audio arrives but every sample is zero, which usually means it is muted. Check the mute switch and the input volume. |
+| Only background noise so far | The microphone works, but nothing as loud as speech has arrived. Speak normally, or raise the input volume. |
+| Audio signal received | Speech-level sound is reaching TypeWhisper. |
+
+The test names the device it is testing (the Automatic entry when you follow the system default). It stops after 15 seconds, or when you press **Stop test**, leave the page, change the input device, the system default device switches, or a dictation starts. You cannot start it while dictating. Each test reopens the microphone, so one that was unplugged and plugged back in is found again. It reads level frames only: no audio is saved, and nothing is sent to a provider.
+
+Choosing another microphone now also moves the level meter to it right away. Before, the meter kept showing the old device until you reopened the page.
+
+## A recording that cannot be saved (v0.18.0)
+
+If the recovery WAV for a dictation cannot be written (a full disk, for example), the dictation is now transcribed from memory and inserted anyway. Its [[History]] entry has no audio, so it cannot be retried.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -166,3 +186,4 @@ Recordings stay in the local `Audio/` directory. Choosing a cloud transcription 
 | 2026-09-11 | v0.14.1: documented ordered language hints, spoken formatting, output variants, and optional focused-field paste. |
 | 2026-09-13 | v0.15.1: documented recovery recording retention and History retry. |
 | 2026-10-04 | v0.16.0: documented the automatic-detection fallback for auto-detect-only models with a saved language. |
+| 2026-10-19 | v0.18.0: the microphone test, the level meter following a newly chosen microphone, and dictation surviving a recording that cannot be saved. |

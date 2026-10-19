@@ -80,6 +80,23 @@ The model is English-only and runs on the CPU in roughly 100–400 ms per dictat
 
 Most engines receive dictionary terms as one comma-separated hint, and only through the [[HTTP API|HTTP-API]]. An engine can now ask for the terms as a list instead, so a term containing a comma, such as `Washington, D.C.`, stays one term. **Meta** is the first engine to do so: it receives your enabled terms during dictation, live preview, streaming, retry from [[History]] and [[File Transcription|File-Transcription]] as well as through the API, and a term that does not fit Meta's keyword limits (100 keywords, 8 words or 100 characters each, 600 characters in total) is left out whole rather than cut. Disable a term to keep it out. Other engines are unchanged.
 
+## Whole terms for more cloud engines (v0.18.0)
+
+These engines now receive your enabled terms as a list, on every path, with these limits:
+
+| Engine | How terms are sent | Limit |
+| --- | --- | --- |
+| OpenAI GPT Transcribe, GPT Live Transcribe | `keywords` (a term with `<`, `>` or a line break goes into the prompt) | 600 characters in total |
+| OpenAI whisper-1, GPT-4o (mini) Transcribe, GPT Realtime Whisper | prompt text, after the caller's prompt | 600 characters in total |
+| Gemini | custom vocabulary (recordings and Gemini Live) | 100 terms, 4,000 characters |
+| Gladia | custom vocabulary (recordings and live) | 100 terms, 4,000 characters |
+| Speechmatics | additional vocabulary (recordings and live) | 100 terms of at most 6 words, 4,000 characters |
+| Cloudflare Whisper Large V3 Turbo | `initial_prompt` | |
+| ElevenLabs (recordings only), **opt-in** | keyterms | 1,000 terms, under 50 characters and at most 5 words each |
+| AssemblyAI (recordings and live), **opt-in** | keyterms | Universal-2: 200, Universal-3.5 Pro: 1,000, live: 100 terms of up to 6 words |
+
+ElevenLabs and AssemblyAI send terms only when you turn on **Send dictionary terms as keyterms** in their plugin settings, because both charge extra for keyterms. A term that does not fit an engine's limits is left out whole, never cut. Disable a term here to keep it out of every request.
+
 ## Pattern matching and replacement escapes (v0.14.1)
 
 A correction can opt into **Regular expression** matching. Otherwise the original phrase is literal. Replacement escapes include `\s` (space), `\n` (line break), `\r` (carriage return), `\t` (tab), and `\` (backslash). Escape expansion is tracked per entry; existing literal entries, imports without the flag, API writes, and learned corrections keep their prior literal behavior.
@@ -111,3 +128,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-10-04 | v0.16.0: acoustic dictionary boosting (Parakeet CTC Vocabulary plugin), the per-term Boost presets, the acoustic toggle and status line, and the `CtcMinSimilarity` CSV column. |
 | 2026-10-07 | v0.16.1: newline-only corrections consume one following `. , ; : ! ?` anywhere in the text and keep marks attached to the next word. |
 | 2026-10-12 | v0.17.0: acoustic boosting also works with Parakeet Ultra and on recordings over 15 seconds; whole dictionary terms for Meta. |
+| 2026-10-19 | v0.18.0: whole dictionary terms for OpenAI, Gemini, Gladia, Speechmatics, Cloudflare Turbo, and opt-in ElevenLabs and AssemblyAI, with each engine's limits. |

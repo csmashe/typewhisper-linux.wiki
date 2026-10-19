@@ -35,7 +35,7 @@ Cloud engines send audio to an external provider and require an API key.
 | `SmallestAi` | Yes |
 | `Xai` | Yes |
 | `Gladia` | Yes |
-| `CloudflareAsr` | No |
+| `CloudflareAsr` | No (Whisper and, since v0.18.0, Whisper Large V3 Turbo) |
 | `GoogleCloudStt` | No |
 | `MicrosoftAi` | No (Azure Speech fast transcription) |
 | `Meta` | Yes (Muse Voice) |
@@ -107,7 +107,7 @@ Failed microphone dictations can be retried from [[History]] while their saved c
 
 ## Detected language from streaming engines (v0.16.0)
 
-Deepgram, ElevenLabs and Soniox report the language of each streamed segment. When every final segment of a dictation agreed on one language, the dictation result carries it, so [[History]] and the readback language follow the detected language rather than the configured one; a segment without a language (or disagreeing segments) leaves the transcript's language unknown and the configured language applies as before. ElevenLabs reports three-letter codes (`deu`, `eng`), which are folded to the two-letter codes the rest of the app uses. Gemini Live reports no language.
+Deepgram, ElevenLabs and Soniox report the language of each streamed segment. When every final segment of a dictation agreed on one language, the dictation result carries it, so [[History]] and the readback language follow the detected language rather than the configured one; a segment without a language (or disagreeing segments) leaves the transcript's language unknown and the configured language applies as before. ElevenLabs reports three-letter codes (`deu`, `eng`), which are folded to the two-letter codes the rest of the app uses. Gemini Live reports no language. Since v0.18.0 Reson8 and Gladia report it too, and Soniox actually does: before v0.18.0 it never asked Soniox for language identification, so no language arrived.
 
 ## Parakeet Ultra (v0.17.0)
 
@@ -129,6 +129,60 @@ Parakeet's word durations were also wrong before v0.17.0, because the sherpa-onn
 ## Verified model downloads (v0.17.0)
 
 Whisper, Gemma, Sherpa, CTC dictionary and Supertonic models, the GPU runtimes and the CUDA wheels check free space on the disk that will hold them before downloading (see [[Troubleshooting|Troubleshooting#a-model-download-says-not-enough-disk-space]]). Sherpa model files are now pinned to a fixed revision with an exact size and SHA-256, resume after a dropped connection, and are used only once they match. Files you already downloaded are checked and kept. Cancelling a Sherpa download removes its partial files.
+
+## Local engines run in a worker process (v0.18.0)
+
+whisper.cpp and Sherpa-ONNX load models and transcribe in a separate process (`typewhisper --transcription-worker`), so a native crash, a GPU driver abort or an out-of-memory kill during transcription no longer closes the app. Model downloads, removal, settings and [[CUDA provisioning|GPU-and-CUDA]] stay in the app.
+
+- A crashed request is retried in a new worker, up to three attempts. Cancelling is never retried.
+- After two crashes in a row on the graphics card the engine switches to the CPU until you change the acceleration choice, and the engine status says so.
+- After three crashes in a row it pauses for 30 seconds. Loading a model explicitly ends the pause.
+- A worker that stops responding is ended after an inactivity window. That request is not retried, because you already waited out the timeout.
+- Changing an engine setting (for example Whisper's no-speech threshold) starts a new worker, which loads the selected model again.
+- A transcription that still fails goes to [[History]] with its recording and **Retry**, as before.
+
+To keep the engines in the app process while diagnosing a problem, start TypeWhisper with `TYPEWHISPER_TRANSCRIPTION_WORKER=0` (see [[Desktop Integration|Desktop-Integration#environment-variables]]). CTC, text-to-speech and local LLM plugins still run in the app process.
+
+## Quiet audio with Parakeet (v0.18.0)
+
+Parakeet (Ultra and TDT) decodes some chunks of very quiet speech to nothing, and those chunks used to be dropped as silence, so long dictations from a quiet microphone came back cut short. Sherpa now raises each quiet chunk to a usable level before decoding (at most 20×, so near-silence is not turned into noise), and retries a non-silent chunk that still comes back empty once at a higher gain. Both cases are logged as warnings. Louder audio is untouched.
+
+## Dictionary terms for cloud engines (v0.18.0)
+
+More cloud engines now receive your [[Dictionary]] terms as a list on every path (dictation, live preview, streaming, retry, file transcription and the HTTP API), so a term like `Washington, D.C.` stays whole. See [[Dictionary|Dictionary#whole-terms-for-more-cloud-engines-v0180]] for the per-engine limits. **ElevenLabs** and **AssemblyAI** only send them when you turn on **Send dictionary terms as keyterms** in their settings, because both charge extra for keyterms.
+
+## AssemblyAI (v0.18.0)
+
+- **Models:** **Universal-3.5 Pro** (default, recommended) and **Universal-2**. AssemblyAI no longer lists `universal-3-pro`, so a saved selection moves to 3.5 Pro in the plugin and in the global, file and watch-folder model settings. A profile that still names the old model is sent to 3.5 Pro. Each model lists the languages it supports, so an unsupported language is refused before upload.
+- **Live dictation** always names its model. With Universal-3.5 Pro it uses Universal-3.6 Pro streaming, with language detection. With Universal-2 it uses Universal-Streaming English or Multilingual, which support six languages. **Automatic** or another language falls back to transcribing the recording.
+- **Label speakers** (off by default, extra cost): recordings come back as `Speaker A: …` lines. Turning it on turns off live text.
+- **Send dictionary terms as keyterms** (off by default). AssemblyAI adds about $0.05/hour on recordings and $0.04/hour on Universal-Streaming English when keyterms are sent.
+
+## Speechmatics (v0.18.0)
+
+- **Models:** **Speechmatics Enhanced** and **Speechmatics Standard**.
+- **Region:** EU (default), US or Australia. Recordings and live dictation both use the chosen region.
+- **Automatic language** works for recordings, and the detected language is reported. A recording with no speech returns an empty transcript.
+- **Live transcription language:** Speechmatics live dictation cannot detect the language, so this setting is used when dictation runs on **Automatic**. It can also be a bilingual pack such as `cmn_en`, which reports no detected language. If it is **None**, the recording is transcribed after you stop.
+- Recordings used to come back without spaces between words (`hellothere.`). Words now use the language's word delimiter and punctuation attaches to the right word.
+
+## Cloudflare Whisper Large V3 Turbo (v0.18.0)
+
+The Cloudflare ASR plugin adds **Whisper Large V3 Turbo** (`@cf/openai/whisper-large-v3-turbo`) next to Whisper. Turbo takes an explicit spoken language and your dictionary terms; Whisper still only detects the language. Recordings over 74 MB (Turbo) or 100 MB (Whisper) are refused before upload. The account ID must be the 32-character hex ID from the Cloudflare dashboard. **Validate** now checks the account and token with a model listing that sends no audio.
+
+## Live completion and provider fixes (v0.18.0)
+
+Several live engines now finish a dictation only when the provider confirms the whole transcript. If it does not, the recording is transcribed instead, so no words are silently lost:
+
+- **Gemini Live** uses manual activity detection and waits up to 15 seconds for Google to confirm the final transcript covering all the audio. Before, it waited a fixed 1.5 seconds and could drop a quiet ending.
+- **Gladia** asks for its `end_session` event. Before, it never did, so every live dictation was also transcribed from the recording and billed twice. Gladia finals now carry the detected language.
+- **Soniox** sends the API key in a header (key-in-message stops working on 15 January 2027), uses `stt-rt-v5`, and reports the detected language.
+- **Meta** dictation with speaker labels completes on Meta's normal close. Before, it always fell back to the recording.
+- **xAI** settles each utterance once, so words before a pause are no longer dropped or typed twice.
+- **Reson8** reports the detected language, and streamed previews give up after a deadline instead of waiting forever. A failed custom-model refresh keeps your list and selection, and a list loaded for another base URL, auth header or key is hidden until you validate again.
+- **Voxtral** with an explicit language no longer sends timestamp options Mistral rejects with it, so its result has no segments.
+
+Live sessions get 2 seconds after you stop to finish (Gemini asks for 15). A provider that takes longer falls back to transcribing the recording.
 
 ## Related pages
 
@@ -178,3 +232,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-10-04 | v0.16.0: documented detected-language reporting for Deepgram, ElevenLabs and Soniox streams, and the Parakeet TDT link to acoustic dictionary boosting. |
 | 2026-10-07 | v0.16.1: documented per-model whisper.cpp translation support and the lenient OpenAI-compatible metadata parser. |
 | 2026-10-12 | v0.17.0: Parakeet Ultra 0.6B, long-recording chunking and word timings for Sherpa, and verified, resumable Sherpa downloads. |
+| 2026-10-19 | v0.18.0: local engines in a recoverable worker process, quiet-audio recovery for Parakeet, dictionary terms for more cloud engines, AssemblyAI Universal-3.5 Pro and speaker labels, Speechmatics Standard/regions/automatic language, Cloudflare Whisper Turbo, and confirmed live completion for Gemini, Gladia, Soniox, Meta and xAI. |

@@ -50,6 +50,22 @@ In those entries, `matched-app=none` means the browser is not exposing AT-SPI, a
 
 About provides project/support links and an **Open install location** action. Use the install-location action to find the application files associated with the running build; it is separate from the user data directory described in [[Data and file paths|Data-and-File-Paths]].
 
+## Support Report (v0.18.0)
+
+**Support Report → Export Report** saves a JSON file that describes the app's current state for a bug report:
+
+- app and system versions, distribution, desktop session (Wayland or X11) and hotkey backend;
+- microphones, numbered, with default and selected flags but no names;
+- the engine, model, readiness, streaming and acceleration;
+- plugin enabled and ready states, profile and prompt metadata, behaviour settings and data counts;
+- the [[local diagnostic log|Advanced-Settings#local-diagnostic-log-v0180]] entries, if that log is on.
+
+It never includes audio, transcripts, prompts, names, file paths, API keys or error messages. Model IDs from an OpenAI-compatible server, a script or a third-party plugin are left out. Collecting the report loads no model, activates no plugin and makes no network call, and nothing is sent anywhere. If part of the report cannot be collected, the rest is still saved and the failed part is listed. **Export Diagnostics** in the Error Log is unchanged; it includes error message text.
+
+## Export All Data (v0.18.0)
+
+The Settings Backup card has an **All Data** section with **Export All Data**. See [[Backup & Restore|Backup-and-Restore#export-all-data-v0180]].
+
 ## Related pages
 
 - [[Roadmap]] — planned work, including in-place self-update.
@@ -66,3 +82,4 @@ About provides project/support links and an **Open install location** action. Us
 | 2026-06-17 | Added About page screenshot. |
 | 2026-06-17 | Corrected license to GPL-3.0-or-later; documented the four update states, the Export Diagnostics button, and the Clear error-log button. |
 | 2026-09-11 | v0.14.1: documented project/support links and opening the install location. |
+| 2026-10-19 | v0.18.0: documented the Support Report export and the Export All Data entry point. |

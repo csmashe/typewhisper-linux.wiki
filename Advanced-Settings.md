@@ -90,6 +90,16 @@ See the [Privacy Policy](https://github.com/csmashe/typewhisper-linux/blob/linux
 
 Recovery audio retention is a separate local-data setting under **Dictation → Recovery**; see [[Dictation]] and [[History]].
 
+## Local diagnostic log (v0.18.0)
+
+**Advanced → Data → Keep a local diagnostic log** (off by default) records what each dictation did, step by step, to `~/.local/share/TypeWhisper/Logs/diagnostics.jsonl` (mode `0600`), so you can attach it to a support request without sending anything. It is independent of Sentry reporting: you can use either, both or neither.
+
+- **What it records:** app start, window shown, exit and crashes; each dictation's steps (audio capture, model load, transcription, vocabulary rescoring, post-processing, insertion, streaming finalize) with timings and outcomes; engine and model names; error types and method names.
+- **What it never records:** audio, transcripts, prompts, clipboard contents, window titles, file names, API keys or error messages. Every entry is checked against a fixed list of allowed fields when it is written, pruned and exported, and anything else is dropped.
+- **Keep entries for:** 1, 3, 7 (default), 14 or 30 days. The file is also capped at 2 MB.
+- **Export log…** saves a copy, and **Delete log** empties it. Turning the log off deletes it.
+- It is never sent anywhere and is not part of settings backups. While it is on, the [[support report|About#support-report-v0180]] includes its entries.
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -107,3 +117,4 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 | 2026-07-08 | v0.12.0: documented the opt-in Capture LLM prompt provenance setting (feeds the History Inspect panel, requires history saving) and its privacy caveat. |
 | 2026-09-13 | v0.15.1: documented the default-off Sentry switch, diagnostic contents, immediate opt-out, and separate recovery retention. |
 | 2026-10-12 | v0.17.0: the setting is now "Auto-unload idle models" and also releases the Gemma 4 (Local) text model, which stays ready and loads again on the next request. |
+| 2026-10-19 | v0.18.0: documented the opt-in local diagnostic log. |

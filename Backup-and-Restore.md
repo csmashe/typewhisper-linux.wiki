@@ -61,6 +61,20 @@ Knowing where TypeWhisper keeps its files is useful both for backups and for und
 
 For the full list of paths — settings, database, logs, plugins, audio, and plugin data — see [[Data and file paths|Data-and-File-Paths]].
 
+## Export All Data (v0.18.0)
+
+**About → Settings Backup → All Data → Export All Data** writes one `.zip` with everything TypeWhisper keeps in its data folder, so you can keep or move your data. The **Include recordings** checkbox (on by default) adds the dictation recovery recordings. A progress line and **Cancel** are shown while it runs.
+
+The archive contains:
+
+- `data/`: your settings, history, dictionary, profiles, snippets, prompt actions, statistics, error log, plugin settings and collections, logs and GNOME shortcut backups, plus recordings if you chose them;
+- `settings-backup.zip`: a settings backup that **Restore** accepts;
+- `typewhisper-export.json` and `README.txt`: what was included, what was left out and why.
+
+It never contains credentials. The protection key and every API key, bearer token and plugin secret are removed from each settings copy, including the backup copies the app keeps. A settings file that cannot be read is left out and reported, not copied. Models, runtimes, installed plugins and the CLI are left out because they can be downloaded again. Files in the data folder that TypeWhisper did not create are left out and listed by name. Links are never followed.
+
+The archive is written owner-only (`0600`) and replaces an existing file only once it is complete, so a cancelled or failed export leaves the previous file as it was. You cannot save it inside the data folder. Files TypeWhisper keeps outside the data folder (the autostart entry, `environment.d` files, browser launcher copies, the API discovery file) are not included.
+
 ## Related pages
 
 - [[Data and file paths|Data-and-File-Paths]] — where settings and data are stored on disk.
@@ -78,3 +92,4 @@ For the full list of paths — settings, database, logs, plugins, audio, and plu
 | 2026-07-27 | v0.13.0: restore no longer writes to `Plugins/` (correcting the documented asymmetry) and now validates every entry up front — added the Restore validation section and the executable exclusion. |
 | 2026-09-07 | v0.13.1: documented that secrets travel encrypted while the key file never does (and what that means for restoring onto another machine), that export is refused while a secret cannot be decrypted, the expansion/entry-count guards enforced during staging, and the new staged restore that applies at the next start. |
 | 2026-10-04 | v0.16.0: documented the timestamp fix and the dictionary threshold field. |
+| 2026-10-19 | v0.18.0: documented Export All Data. |

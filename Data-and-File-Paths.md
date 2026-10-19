@@ -17,12 +17,12 @@ Everything below is relative to that base path unless otherwise noted.
 | `settings.json` | Your app settings (the JSON document edited through the settings UI). |
 | `history.json` | Retained transcription history. |
 | `usage-statistics.json` | Daily aggregate usage counts and breakdowns (v0.14.1). History deletion or retention changes do not remove these aggregates. |
-| `Logs/` | Application log files. |
+| `Logs/` | Application log files. Since v0.18.0 also `diagnostics.jsonl`, the opt-in [[local diagnostic log|Advanced-Settings#local-diagnostic-log-v0180]] (mode `0600`, not part of settings backups, deleted when you turn it off). |
 | `Plugins/` | Installed and bundled plugins. See [[Plugins]]. |
 | `Audio/` | Dictation recovery captures (`dictation-*.wav`), retained for 30 days by default since v0.15.1. Excluded from settings backups. |
 | `Models/` | Downloaded local transcription models. Excluded from settings backup (re-downloadable). |
 | `Runtimes/` | NVIDIA CUDA runtime libraries fetched on demand the first time you use CUDA. Absent until then; re-downloadable, so safe to exclude from backups. The **Clear GPU runtime** action on the Dictation page deletes this cache to recover from a corrupt runtime. See [[GPU & CUDA|GPU-and-CUDA]]. |
-| `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. |
+| `PluginData/` | Per-plugin editable collections, stored under `PluginData/<plugin-id>/`. Since v0.18.0 a new plugin folder is created `0700` whatever your umask. |
 | `Cli/typewhisper-cli` | The API client, when you install the per-user copy from General settings. The launcher that execs it goes to `~/.local/bin/typewhisper-cli`. See [[CLI]]. |
 | `secret-protection.key` | The random 32-byte key that encrypts your plugin secrets, API keys, and the local API bearer token. Mode `0600`, created atomically on first use. An existing key is never replaced — an invalid or unreadable one is reported, not overwritten — but if the file is **missing** a fresh key is generated, and it cannot decrypt anything protected by the lost key. Back it up if you care about your stored credentials. **Not included in settings backups** — see [[Backup & restore|Backup-and-Restore]]. |
 
@@ -68,6 +68,14 @@ Expired captures and files without a history record are pruned at startup and sh
 
 Sentry crash and performance reporting is **off by default** and keeps no offline report cache on disk. Enabling it sends diagnostic metadata and timings, never audio or transcript text. Turning it off immediately discards queued reports. Local application logs and recovery recordings have their own storage rules above. See [[Advanced Settings|Advanced-Settings]] and the [Privacy Policy](https://github.com/csmashe/typewhisper-linux/blob/linux/docs/PRIVACY.md).
 
+## Exporting everything (v0.18.0)
+
+**Export All Data** on the [[About]] page writes this folder's user data to one archive, without credentials, models or runtimes. See [[Backup & Restore|Backup-and-Restore#export-all-data-v0180]] for what is included.
+
+## Transcription worker sockets (v0.18.0)
+
+The whisper.cpp and Sherpa-ONNX worker processes talk to the app over Unix sockets in the app's private runtime directory (under `XDG_RUNTIME_DIR`). If that path would be too long for a socket, a fresh owner-only temporary directory is used instead.
+
 ## Related pages
 
 - [[Backup & restore|Backup-and-Restore]] — what to copy to preserve your setup
@@ -88,3 +96,4 @@ Sentry crash and performance reporting is **off by default** and keeps no offlin
 | 2026-09-07 | v0.13.1: added `secret-protection.key` (and what happens if it goes missing), the API socket and discovery file, and the installed CLI payload; noted owner-only recordings and TTS output, and that the socket fallback moved from `/tmp/typewhisper-$UID` to `Runtime/` under the base path. |
 | 2026-09-11 | v0.14.1: added the aggregate usage-statistics file and corrected the history storage path. |
 | 2026-09-13 | v0.15.1: updated recovery audio retention and explained Sentry reporting has no offline cache. |
+| 2026-10-19 | v0.18.0: the diagnostic log file, owner-only plugin folders, Export All Data, and the transcription worker sockets. |

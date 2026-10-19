@@ -17,9 +17,9 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 | `AuthenticatedCli` | Signed-in Codex, Claude Code, and OpenCode CLIs; see setup below. |
 | `GemmaLocal` | Local option. |
 | `Groq` | Cloud provider. Qwen models are asked to hide their reasoning (v0.13.2). |
-| `Cerebras` | Cloud provider. |
+| `Cerebras` | Cloud provider. **Validate** loads your account's models (since v0.18.0). |
 | `Cohere` | Cloud provider. |
-| `Fireworks` | Cloud provider. |
+| `Fireworks` | Cloud provider. **Validate** loads your account's chat models (since v0.18.0). |
 | `Xai` | Cloud provider. |
 
 The streaming toggle applies to providers that support streamed output. It does not turn a batch-only CLI invocation into a live response.
@@ -81,6 +81,23 @@ The Claude plugin's built-in model list started with `claude-sonnet-4-20250514`,
 Press **Validate** in the Claude settings to load the models your account offers, with Anthropic's display names. Sonnet 5 goes first when the account has it; otherwise the account's order is kept. If the refresh fails part-way or the catalog looks wrong, nothing is replaced and the saved list stays as it was. Changing the API key clears the saved list. A rejected key says "Anthropic rejected this API key"; other failures say why and that the saved list is unchanged. A request for a model that has since been retired tells you to validate again and pick an available model.
 
 Replies are read more strictly: thinking blocks are skipped, tool use, unfinished turns and replies with no visible text are reported as errors, and streamed replies that stop for a refusal, tool use or a pause are rejected.
+
+## CLI profiles for authenticated CLIs (v0.18.0)
+
+The **Authenticated CLIs** plugin has a **CLI profiles** list for further sessions of the same CLIs, for example a second account. Each profile has:
+
+- a **name**, which is also the LLM provider's name;
+- a **CLI** (Codex, Claude Code or OpenCode) and an **installation** (Automatic or one found on `PATH`);
+- an optional **session directory**, one `NAME=VALUE` line: `CODEX_HOME` for Codex, `CLAUDE_CONFIG_DIR` for Claude Code, `XDG_DATA_HOME` for OpenCode. The value must be an existing absolute directory, and other variables are refused.
+
+Each profile shows up as its own LLM provider with a stable ID, so renaming it keeps prompt actions working. Status, refresh and the OpenCode free-model list are kept per profile. Changing a profile's CLI, installation or session directory clears its status, and a request already running under the old settings is refused. If a profile's session directory goes missing, nothing is launched and the status says so. You can have up to 32 profiles. The built-in **Codex CLI**, **Claude Code CLI** and **OpenCode Zen** providers are unchanged. Codex and Claude profiles use the provider's default model, like the built-ins.
+
+## Cerebras and Fireworks model discovery (v0.18.0)
+
+**Validate** now loads the models your key can use and saves the list with that key, so another key sees the default list and switching back restores it. If loading fails, the saved list is kept and Validate says why. Both have a **Temperature** setting: the provider default, or a custom value from 0 to 2 (default 0.1, the value sent before).
+
+- **Cerebras:** the default model `llama-4-scout-17b-16e-instruct` no longer exists. The defaults are now `gpt-oss-120b` and `qwen-3.8-27b`.
+- **Fireworks:** requests used to go to Fireworks's control-plane URL, where every chat request failed and Validate always reported an invalid key. They now go to `/inference/v1/`. The defaults are `accounts/fireworks/models/gpt-oss-120b` and `glm-5p3-flash`, and only chat models are listed.
 
 ## Related pages
 
@@ -150,3 +167,4 @@ Changes in v0.17.0:
 | 2026-09-17 | v0.15.2 (upstream port batch C): OpenAI Compatible per-endpoint Text API, reasoning effort, temperature mode, API version, deployment-scoped and realtime transcription; Azure dual auth; output-token retry and typed content in the shared chat helper; OpenAI, OpenRouter and ElevenLabs alignment notes. |
 | 2026-10-07 | v0.16.1: Claude model discovery on Validate, the new default model list, and stricter Claude reply handling. |
 | 2026-10-12 | v0.17.0: Gemma 4 (Local) section: models, verified resumable downloads, the corrected prompt format, 8K context, cancellation and idle release. |
+| 2026-10-19 | v0.18.0: CLI profiles for the Authenticated CLIs plugin, and account model discovery and temperature for Cerebras and Fireworks (with the Fireworks endpoint fix). |

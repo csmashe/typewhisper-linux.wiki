@@ -270,6 +270,18 @@ All additions are optional; plugins built against the previous SDK keep loading.
 - **`ITranscriptionEngineRole.SupportsStructuredDictionaryTerms`** (default `false`) and **`PluginTranscriptionPrompt`**: an engine that opts in receives a versioned envelope in the existing `prompt` argument, keeping the caller's prompt text apart from the dictionary terms, on dictation, live preview, streaming sessions, retry, file transcription and the API. `PluginTranscriptionPrompt.Parse(prompt)` also accepts plain text; a malformed envelope throws `FormatException`; `ToPlainText()` gives the legacy comma-joined form. Your `DictionaryTermsBudget` is applied to the terms before encoding. Meta opts in.
 - The bundled **Supertonic TTS** and **Meta** plugins declare `minHostVersion` 0.17.0.
 
+## Additions in v0.18.0
+
+All additions are optional; plugins built against the previous SDK keep loading.
+
+- **`IStreamingSessionFinalizeTimeout.FinalizeTimeout`** (`TimeSpan`): for a streaming session whose provider confirms the transcript only after the end of audio. The host waits up to this long for `FinalizeAsync` when finalizing a dictation, clamped between its 2-second default and 30 seconds. Cancel and cleanup keep their own timeouts. Gemini asks for 15 seconds.
+- **`IWebSocketCloseAwareAdapter.HandleClose(status, description)`**: for `WebSocketSessionPump` adapters whose protocol can end with a close frame. When the server closes while a required terminal signal is missing, a result carrying `WebSocketSessionSignal.Terminal` completes the session, a fault fails it, and anything else keeps the pump's default fault. A close that interrupts a fragmented message never completes. Meta uses it for speaker-labelled sessions.
+- **`PluginCollectionDefinition.IsSearchable`** (default `false`): shows a search box above the collection that hides rows whose visible text does not match. Hidden, secret and boolean fields are not searched, and Save still sends every item. File Memory uses it.
+- `WebSocketTerminalPolicy.None` no longer has an in-tree user but stays available.
+- The host now creates `PluginDataDirectory` as `0700` whatever the umask. Existing folders keep their mode.
+- Running a settings action keeps unsaved collection edits; before, the row reloaded from disk and dropped them.
+- **`minHostVersion`:** the bundled Gemini, Meta and File Memory plugins need 0.18.0 for the interfaces above. OpenAI, ElevenLabs, AssemblyAI, Gladia, Speechmatics and Cloudflare ASR need 0.17.0 for `PluginTranscriptionPrompt`.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -294,3 +306,4 @@ All additions are optional; plugins built against the previous SDK keep loading.
 | 2026-09-17 | v0.15.2: documented the transcription-helper endpoint/header overload, chat request URI/headers, the output-token retry, and the shared OpenAI realtime/Responses code. |
 | 2026-10-07 | v0.16.1: documented `PluginModelInfo.SupportsTranslation` and the lenient transcription-response parser. |
 | 2026-10-12 | v0.17.0: documented `IPluginSettingsActions`, host progress for `IPluginSettingsActivity`, `LocalModelIdleTimeout` and its older-host fallback, and structured dictionary terms. |
+| 2026-10-19 | v0.18.0: IStreamingSessionFinalizeTimeout, IWebSocketCloseAwareAdapter, PluginCollectionDefinition.IsSearchable, owner-only plugin data folders, and the new minHostVersion floors. |

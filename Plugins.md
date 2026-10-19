@@ -97,6 +97,14 @@ The updated OpenAI plugin requires host **0.14.1 or later** because it reference
 
 See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Providers]] for setup. The app's optional Sentry reporting is controlled separately in [[Advanced Settings|Advanced-Settings]] and is off by default.
 
+## Changed in v0.18.0
+
+- **Transcription:** dictionary terms for OpenAI, Gemini, Gladia, Speechmatics and Cloudflare Turbo, and opt-in for ElevenLabs and AssemblyAI; AssemblyAI Universal-3.5 Pro and speaker labels; Speechmatics Standard, regions and automatic language; Cloudflare Whisper Large V3 Turbo; confirmed live completion for Gemini, Gladia, Soniox, Meta and xAI. See [[Transcription Engines|Transcription-Engines]].
+- **LLM:** CLI profiles for Authenticated CLIs; account model discovery and temperature for Cerebras and Fireworks. See [[LLM Providers|LLM-Providers]].
+- **Actions and companions:** Webhook test messages and delivery budget, Linear team/project discovery and its authentication fix, the File Memory editor. See [[Other Plugins|Other-Plugins]].
+- **Searchable collections:** a plugin's collection settings can show a search box (File Memory does).
+- Several bundled plugins now require TypeWhisper 0.18.0 or 0.17.0; see [[Plugin SDK|Plugin-SDK#additions-in-v0180]].
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -120,3 +128,4 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 | 2026-09-11 | v0.14.1: documented activation tabs, Filler Words, and the OpenAI host minimum. |
 | 2026-09-13 | v0.15.1: listed the new providers and separated CLI/provider data flows from optional Sentry diagnostics. |
 | 2026-10-12 | v0.17.0: settings action buttons with progress and Cancel, and the Supertonic and Meta host minimums. |
+| 2026-10-19 | v0.18.0: summary of the plugin changes. |

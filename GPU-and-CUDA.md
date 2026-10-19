@@ -48,6 +48,8 @@ Once a runtime is cached, the Dictation page shows a **Clear GPU runtime** butto
 
 CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canary) engines. Other bundled local engines stay on CPU.
 
+Since v0.18.0 both engines transcribe in a separate worker process. A GPU driver abort or out-of-memory kill during transcription no longer closes the app. The request is retried, and after two crashes in a row on the GPU the engine switches to the CPU until you change the acceleration choice. See [[Transcription Engines|Transcription-Engines#local-engines-run-in-a-worker-process-v0180]].
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the engines available, including bundled whisper.cpp.
@@ -65,3 +67,4 @@ CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canar
 | 2026-06-23 | v0.10.0: CUDA runtime is now fetched on demand (no longer bundled) and cached under `Runtimes/`; added the Download CUDA runtime action; extended CUDA to the sherpa-onnx engine (Parakeet, Canary). |
 | 2026-06-24 | v0.11.0: added the **Clear GPU runtime** action for corrupt-cache recovery; runtime downloads are now resumable and watchdog-guarded; refined the restart-to-switch wording now that the pinned runtime is tracked separately from the compute backend. |
 | 2026-09-07 | v0.13.1: added the **Remove CUDA path** action in the CUDA environment section, and noted that the shared CUDA cache now honours the configured asset-storage location. |
+| 2026-10-19 | v0.18.0: GPU crashes are retried in a new worker and fall back to the CPU after two in a row. |

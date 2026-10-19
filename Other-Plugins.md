@@ -10,7 +10,7 @@ Action plugins run custom actions from transcriptions or prompt results.
 
 | Plugin | Description |
 | --- | --- |
-| `Linear` | Creates a Linear issue from the transcription via a Linear API key, using a configured default team (and optional default project). |
+| `Linear` | Creates a Linear issue from the transcription via a Linear API key, using a configured default team (and optional default project). See [Linear (v0.18.0)](#linear-v0180). |
 | `Obsidian` | Saves the transcription as a note into a configured Obsidian vault path and subfolder (default `TypeWhisper`), either appending to a daily note or writing a new file from a filename template. Since v0.13.1 the subfolder and daily-note path are **contained to the vault** — a value that would escape it is rejected — and concurrent saves claim their target atomically, so two actions finishing together can no longer overwrite a whole note. Since v0.15.2 a new note is written to a temporary sibling, flushed, and published without replacing an existing name (hard link, `renameat2`, or an exclusive copy on filesystems such as exFAT, SMB or FUSE that support neither), so a crash or cancellation mid-write cannot leave a truncated note for Obsidian or a sync client. |
 
 ## Post-processing plugins
@@ -36,7 +36,7 @@ Memory storage plugins persist and recall extracted memory entries. When one is 
 
 | Plugin | Description |
 | --- | --- |
-| `FileMemory` | Local JSON storage. |
+| `FileMemory` | Local JSON storage, with an editor and a **Remember in File Memory** action since v0.18.0. |
 | `OpenAiVectorMemory` | Embedding-backed recall. |
 
 ## Companion plugins
@@ -75,6 +75,29 @@ The **Webhook** and **Script** plugins own user-editable collections and expose 
 
 This keeps their entries surviving plugin reinstalls and lets the host edit them through the settings UI. See [[Plugins]] for more on the plugin model and where plugin data lives.
 
+## Webhook (v0.18.0)
+
+- **Delivery budget:** all webhooks for one transcription share a 10-second budget and are sent in parallel. Before, one slow endpoint could hold the queue for minutes.
+- **Retries:** a webhook is retried once, and only when the request certainly did not arrive (the connection was never made, or the server answered 429 or 503). Timeouts and other errors are not retried, because the endpoint may already have acted.
+- **No redirects:** a redirect is logged as a failed delivery, so header secrets only ever reach the saved URL. A URL with a user name or password in it is refused.
+- **Settings actions:** **Send test message to *name*** sends a sample payload to a saved webhook, even a disabled or filtered one. Nothing is saved, and unsaved edits are never sent. **Show recent deliveries** lists name, outcome and status code. The log never contains URLs, headers, payloads or error text.
+- **Profile filter:** choose **All profiles and dictation without a profile** or **Only the listed profiles**. Listing a name that no profile has is refused. Existing webhooks keep their meaning: a non-empty list means "only the listed profiles".
+- The plugin requires TypeWhisper 0.17.0 or later.
+
+## Linear (v0.18.0)
+
+- **Linear requests work now.** Before v0.18.0 the plugin sent personal API keys in a form Linear rejects, so loading teams and creating issues failed.
+- **Validate** loads every team and project (Linear pages them) without creating anything. The **default project** is now a dropdown with **No project** first. If loading fails, the previous list is kept.
+- The list belongs to the API key that loaded it: another key hides it, and switching back shows it again. Lists from earlier versions are ignored, so press **Validate** once after upgrading.
+- An issue is never retried. If Linear does not confirm it (a timeout, a server error or a broken reply), you are told it may still have been created, so check Linear before trying again.
+- The issue title is the first non-blank line of the text.
+
+## File Memory editor (v0.18.0)
+
+The File Memory card on the Plugins page lists every remembered fact, with a search box, and lets you add, edit and remove them. Empty and duplicate facts are refused. A fact stored while the editor was open (by automatic extraction, for example) is kept when you save.
+
+Pick **Remember in File Memory** as a prompt action's target to save that action's output as a fact. Recall ranks facts by the words they share with your dictation. See [[Memory]].
+
 ## Related pages
 
 - [[Memory]] — how memory storage plugins feed long-term recall.
@@ -94,3 +117,4 @@ This keeps their entries surviving plugin reinstalls and lets the host edit them
 | 2026-09-17 | v0.15.2: noted atomic Obsidian new-note publication. |
 | 2026-10-04 | v0.16.0: added the Parakeet CTC Vocabulary plugin (acoustic dictionary boosting; opt-in, English-only, lazy model load). |
 | 2026-10-12 | v0.17.0: Supertonic works again and has Download / Remove model files buttons with verified, resumable downloads. |
+| 2026-10-19 | v0.18.0: Webhook delivery budget, retries, test message and explicit profile filter; Linear authentication fix, full team/project discovery and duplicate-safe issue creation; the File Memory editor and action. |

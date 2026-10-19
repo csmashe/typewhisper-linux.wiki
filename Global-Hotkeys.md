@@ -13,6 +13,7 @@ Global hotkeys let you trigger TypeWhisper from any application without bringing
 | Recent-transcriptions palette | Opens the palette of recent transcriptions. |
 | Copy-last-transcription | Copies your most recent transcription. |
 | Read-last-transcription (v0.16.0) | Reads your most recent transcription aloud through the speech feedback service. Press again to stop; presses never queue, and nothing is written to History or the clipboard. Unassigned by default; takes part in the shortcut collision checks like every other binding. |
+| Paste-last-transcription (v0.18.0) | Inserts your most recent transcription again, using the per-app insertion rules. It fires when you release the whole chord, so the paste is not combined with keys you still hold. Terminals get Ctrl+Shift+V, and multiline text is never typed line by line; when no window information is available (Wayland without a window provider), multiline text is only copied. It adds no History entry and makes no LLM call, and is refused with a message while a dictation, transform or prompt action is running or the recorder holds the microphone. Unassigned by default. Also in the tray menu. |
 | Transform-selection | Voice-edits the text currently selected in another application. |
 
 See [[Dictation]] for how the main hotkey behaves in Toggle, Push to talk, and Hybrid activation modes.
@@ -134,3 +135,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-07-27 | v0.13.0: documented lock/inactive-session behavior (readers closed, dictation rejected, recording aborted), that the `input`-group fallback now requires proven seat-manager absence, and that setup refuses to overwrite a udev rule it does not own. |
 | 2026-09-07 | v0.13.1: documented the **Revoke keyboard access** action (and the limits of what it can attribute), the focused-only opt-out state, mode-aware auto-setup binds (and `Meta` no longer becoming `Alt`), and the stale-integration warning with its **Refresh desktop integration** action. |
 | 2026-10-04 | v0.16.0: added the read-last-transcription shortcut. |
+| 2026-10-19 | v0.18.0: the Paste last transcription shortcut. |
