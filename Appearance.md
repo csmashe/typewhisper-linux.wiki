@@ -37,6 +37,14 @@ Each content slot picks from a fixed set of widgets:
 
 For how these widgets behave during a recording — including live partial transcripts and token-by-token LLM streaming — see [[Dictation]].
 
+## Theme (v0.19.0)
+
+**Theme** offers **System** (follows your desktop's light or dark setting), **Light** and **Dark** (the default). It applies immediately to every window, dialog and menu. The recording overlay and the correction toast always stay dark.
+
+## Floating live text (v0.19.0)
+
+**Live text → Live text position** shows the text you are dictating **In the overlay** (as before) or in a **Floating window** you can move and resize. The window remembers its position and size and is kept on screen. The live text preview needs **Live transcription preview** on the [[Dictation]] page.
+
 ## Related pages
 
 - [[Dictation]] — activation modes, the recording overlay, and dictation settings.
@@ -51,3 +59,4 @@ For how these widgets behave during a recording — including live partial trans
 | 2026-06-17 | Added Appearance / overlay screenshot. |
 | 2026-06-17 | Added recording-overlay screenshot. |
 | 2026-06-17 | Replaced inaccurate widget list and theme reference with the real overlay options, Position/Left/Right/Auto-hide/Window controls, and the tiling-WM notification note. |
+| 2026-10-25 | v0.19.0: added the Theme setting and the floating live text window. |

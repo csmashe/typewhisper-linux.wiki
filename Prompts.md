@@ -121,6 +121,10 @@ Since v0.16.1, a selected model that the provider no longer offers is reported a
 
 **Authenticated CLIs** adds signed-in provider tools as prompt-processing choices. See [[LLM Providers|LLM-Providers]] for setup, model availability, and data handling. Eligible transient failures receive bounded retries; a stream is not restarted after output has begun.
 
+## Default LLM (v0.19.0)
+
+**Default LLM (cleanup and prompts)** chooses the provider and model for Medium and High cleanup, prompt actions and spoken commands that don't set their own. **Automatic** names the first available provider and model it will use. A provider that is temporarily unavailable stays visible in the picker that owns it.
+
 ## Related pages
 
 - [[LLM providers|LLM-Providers]] — the providers prompt actions and cleanup run against.
@@ -144,3 +148,4 @@ Since v0.16.1, a selected model that the provider no longer offers is reported a
 | 2026-09-07 | v0.13.1: prompt-action hotkeys are validated on entry, and an unavailable action plugin fails with an explanation instead of silently becoming plain text insertion. |
 | 2026-09-13 | v0.15.1: documented required provider selections, Authenticated CLIs, and retry boundaries. |
 | 2026-10-07 | v0.16.1: a selected model the provider no longer offers is reported by name. |
+| 2026-10-25 | v0.19.0: added Default LLM. |

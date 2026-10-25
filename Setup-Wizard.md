@@ -38,6 +38,10 @@ The global-hotkey task installs the keyboard `uaccess` udev rule, which grants y
 
 The wizard appears on first launch and marks onboarding complete once you finish. To run it again later — after switching desktops, reinstalling, or installing missing helpers — click **Open Wizard** in the top-right of any page.
 
+## Default model (v0.19.0)
+
+With no saved model, the wizard preselects **Parakeet Ultra 0.6B** when the interface language is one of its 25 European languages, and otherwise a recommended local model (whisper.cpp **Base**), never a cloud model ahead of a local one. A model you pick, or a saved one, is kept. The model list is locked while the chosen model downloads.
+
 ## Related pages
 
 - [[Quick Start|Quick-Start]] — the manual version of the same first-dictation flow.
@@ -56,3 +60,4 @@ The wizard appears on first launch and marks onboarding complete once you finish
 | 2026-06-17 | Added wizard plugins (step 2) and setup-checklist (step 4) screenshots. |
 | 2026-06-17 | Documented the step 1 Writing-focus vocabulary picker, the step 5 mic test and paste smoke test, the optional CUDA check, and the input-group re-login notice. |
 | 2026-06-23 | v0.10.0: the global-hotkey task now installs the keyboard `uaccess` rule (immediate, no logout); the re-login notice applies only to the non-logind `input`-group fallback. |
+| 2026-10-25 | v0.19.0: documented the Parakeet Ultra default. |

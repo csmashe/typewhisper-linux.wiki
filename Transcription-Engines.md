@@ -184,6 +184,22 @@ Several live engines now finish a dictation only when the provider confirms the 
 
 Live sessions get 2 seconds after you stop to finish (Gemini asks for 15). A provider that takes longer falls back to transcribing the recording.
 
+## Qwen3-ASR 0.6B and 1.7B (v0.19.0)
+
+The Sherpa-ONNX plugin adds **Qwen3-ASR 0.6B** (about 990 MB) and **Qwen3-ASR 1.7B** (about 2.4 GB), each file verified by size and SHA-256. Both accept any of 30 languages; 0.6B can also detect the language, 1.7B needs one set on the [[Dictation]] page. They don't translate or return token timings. Qwen always runs on the CPU, also when CUDA is selected. Measured on CPU: 0.6B about 2.5 GB RAM, 1.7B about 4.4 GB. The first CUDA use after updating downloads the new Sherpa-ONNX GPU runtime (sherpa-onnx 1.13.8).
+
+## whisper.cpp languages and Vulkan (v0.19.0)
+
+whisper.cpp models now declare their languages: multilingual models offer Whisper's 99, and **Large V3** and **Large V3 Turbo** also Cantonese (100). English-only `.en` models declare none, so a saved non-English language is not rejected. A language Whisper doesn't know is refused before transcription, and a regional tag such as `de-DE` is sent as `de`. whisper.cpp can also run on **Vulkan**; see [[GPU & CUDA|GPU-and-CUDA]]. whisper.cpp now marks only **Base** as recommended.
+
+## Cohere Transcribe (v0.19.0)
+
+The Cohere plugin adds cloud transcription (`cohere-transcribe-03-2026`) beside Command. Choose the language explicitly; Auto is not supported. It accepts 14 languages and files up to 25 MB.
+
+## Dictionary terms for xAI and Reson8 (v0.19.0)
+
+xAI receives [[Dictionary]] terms as `keyterm` values in batch and live dictation, and Reson8 as phrases, with ordered language hints.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -233,3 +249,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-10-07 | v0.16.1: documented per-model whisper.cpp translation support and the lenient OpenAI-compatible metadata parser. |
 | 2026-10-12 | v0.17.0: Parakeet Ultra 0.6B, long-recording chunking and word timings for Sherpa, and verified, resumable Sherpa downloads. |
 | 2026-10-19 | v0.18.0: local engines in a recoverable worker process, quiet-audio recovery for Parakeet, dictionary terms for more cloud engines, AssemblyAI Universal-3.5 Pro and speaker labels, Speechmatics Standard/regions/automatic language, Cloudflare Whisper Turbo, and confirmed live completion for Gemini, Gladia, Soniox, Meta and xAI. |
+| 2026-10-25 | v0.19.0: added Qwen3-ASR, whisper.cpp language lists and Vulkan, Cohere Transcribe, and dictionary terms for xAI and Reson8. |

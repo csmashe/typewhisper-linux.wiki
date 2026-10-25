@@ -160,6 +160,18 @@ Choosing another microphone now also moves the level meter to it right away. Bef
 
 If the recovery WAV for a dictation cannot be written (a full disk, for example), the dictation is now transcribed from memory and inserted anyway. Its [[History]] entry has no audio, so it cannot be retried.
 
+## Local models (v0.19.0)
+
+**Local models** lists a card for each whisper.cpp and Sherpa-ONNX model with its size, engine and a status badge: **Active**, **Downloaded**, **Recommended**, **Not downloaded**, **Downloading**, **Loading** or **Failed**. From a card you can **Download** a model without switching to it (dictation keeps working), **Cancel** a download, **Use model** (or **Try again** after a failure) and **Remove** it. Download progress survives leaving the page. Downloaded, selected, busy and recommended models are listed; **Show all N models** lists the rest. **Model storage → Change…** is disabled while any model downloads or loads.
+
+## Every language the engine supports (v0.19.0)
+
+**Spoken language** and **Additional languages** list every language the active engine declares, by native name (for example *Українська* or *English (United States)*), sorted, with **Auto detect** first when the engine supports it. whisper.cpp offers Whisper's 99 languages (Large V3 and Large V3 Turbo also Cantonese); its English-only `.en` models keep accepting any saved choice. Engines that declare no list, and the page before a model is active, offer 18 common languages, and the saved language always stays selectable. See [[Transcription Engines|Transcription-Engines]].
+
+## Live cleanup while you speak (v0.19.0)
+
+**Auto cleanup → Clean drafts while recording** (off by default) sends revisable drafts to your AI provider during pauses in speech and reuses a matching result when you stop, so Medium and High cleanup finish sooner. It needs **Live transcription preview** and **Medium** or **High** cleanup. Cloud providers can charge per draft. Translated dictation and profile prompt actions use final processing, and text is inserted once, after you stop. It is unavailable while a text processor that runs before cleanup is enabled (for example **Filler Words**); the page names it, and your preference is kept.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -187,3 +199,4 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 | 2026-09-13 | v0.15.1: documented recovery recording retention and History retry. |
 | 2026-10-04 | v0.16.0: documented the automatic-detection fallback for auto-detect-only models with a saved language. |
 | 2026-10-19 | v0.18.0: the microphone test, the level meter following a newly chosen microphone, and dictation surviving a recording that cannot be saved. |
+| 2026-10-25 | v0.19.0: added local model cards, the full per-engine language list, and live cleanup while recording. |

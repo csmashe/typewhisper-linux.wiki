@@ -8,9 +8,9 @@ The General page covers interface language, startup and window behaviour, the lo
 
 | Setting | What it does |
 | --- | --- |
-| Interface Language | Dropdown for the UI language: **Auto (System)**, **English**, **Deutsch**, **Español**, or **Русский**. The change applies immediately — the whole interface (and bundled plugins' settings panels) re-renders in the chosen language, no restart needed. |
+| Interface Language | Dropdown for the UI language: **Auto (System)**, **English**, **Deutsch**, **Español**, **Русский**, **日本語** or **简体中文**. The change applies immediately — the whole interface (and bundled plugins' settings panels) re-renders in the chosen language, no restart needed. |
 
-**Auto (System)** follows your OS UI locale, captured once at startup, and falls back to English when the system language isn't one of the shipped translations. Any string a translation is missing also falls back to English.
+**Auto (System)** follows your OS UI locale, captured once at startup, and falls back to English when the system language isn't one of the shipped translations. A Traditional Chinese system (zh-TW, zh-HK, zh-MO) stays in English on Auto, since only Simplified Chinese ships; choose 简体中文 to use it anyway. Every shipped translation covers every string.
 
 ## Startup
 
@@ -60,6 +60,12 @@ typewhisper-cli transcribe recording.wav
 
 The client was called `typewhisper` before v0.13.1 and was renamed because the main app owns that command. See [[CLI]] for the full command and option reference.
 
+## Japanese and Simplified Chinese (v0.19.0)
+
+The interface, and every bundled plugin, is available in **日本語** and **简体中文**. They need a CJK font such as Noto Sans CJK (`fonts-noto-cjk` on Debian/Ubuntu, `google-noto-sans-cjk-fonts` on Fedora); Ubuntu, Fedora Workstation and Debian desktops already install one. Without it, the text shows as boxes; **English** in the language dropdown stays readable so you can switch back.
+
+A language change now also updates status lines that were worked out once (the CLI install status and the **Local API** status on this page, the browser status on [[Profiles]], the Plugins summary and cards, the spoken-feedback provider on [[Advanced Settings|Advanced-Settings]]) and plugin settings and descriptions, without a restart. The Local API status is translated too.
+
 ## Related pages
 
 - [[HTTP API|HTTP-API]] — endpoints, request fields, and limitations.
@@ -77,3 +83,4 @@ The client was called `typewhisper` before v0.13.1 and was renamed because the m
 | 2026-06-17 | Corrected bearer token to auto-generated/read-only; added Language, Startup, Window sections, port range, Refresh button, and API/CLI visibility notes. |
 | 2026-06-19 | Interface Language now ships and live-switches (Auto/English/Deutsch/Español/Русский) — updated the Language section for v0.9.0. |
 | 2026-09-07 | v0.13.1: renamed the CLI client to `typewhisper-cli`, noted that it now ships on `PATH` in the `.deb`/`.rpm` and that Install refuses foreign launchers, and added the owner-only Unix socket alongside the loopback TCP endpoint. |
+| 2026-10-25 | v0.19.0: added 日本語 and 简体中文, the Traditional Chinese fallback on Auto, the CJK font note, and live updating of status lines and plugin text. |

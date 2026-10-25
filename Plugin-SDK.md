@@ -266,7 +266,7 @@ Plugins using these new members should declare a suitable `minHostVersion` for t
 All additions are optional; plugins built against the previous SDK keep loading.
 
 - **`IPluginSettingsActions`**: `GetSettingsActions()` returns `PluginSettingsAction` entries (label, description, enabled state, optional confirmation message) and `ExecuteSettingsActionAsync(id, ct)` runs one. The Plugins page renders them as buttons, confirms inline when the action has a confirmation message, runs one action per plugin without the validation time limit, and cancels the token when the plugin is disabled or replaced. Report progress through `IPluginSettingsActivity`. Supertonic uses it for Download and Remove model files.
-- **`IPluginHostServices.LocalModelIdleTimeout`** (`TimeSpan?`, default `null` = keep loaded): how long a local model may stay idle before your plugin releases it. A released model must load again on its next use, so its role stays available. The setting can change at any time, so read it each time. The Linux host maps it from **Auto-unload idle models**. On an older host the member is missing and reading it throws `MissingMethodException` when the reading method is compiled; read it from a separate `[MethodImpl(MethodImplOptions.NoInlining)]` method and treat that exception as `null`, as Gemma does, if you want to keep an older `minHostVersion`.
+- **`IPluginHostServices.LocalModelIdleTimeout`** (`TimeSpan?`, default `null` = keep loaded): how long a local model may stay idle before your plugin releases it. A released model must load again on its next use, so its role stays available. The setting can change at any time, so read it each time. The Linux host maps it from **Auto-unload idle models**.
 - **`ITranscriptionEngineRole.SupportsStructuredDictionaryTerms`** (default `false`) and **`PluginTranscriptionPrompt`**: an engine that opts in receives a versioned envelope in the existing `prompt` argument, keeping the caller's prompt text apart from the dictionary terms, on dictation, live preview, streaming sessions, retry, file transcription and the API. `PluginTranscriptionPrompt.Parse(prompt)` also accepts plain text; a malformed envelope throws `FormatException`; `ToPlainText()` gives the legacy comma-joined form. Your `DictionaryTermsBudget` is applied to the terms before encoding. Meta opts in.
 - The bundled **Supertonic TTS** and **Meta** plugins declare `minHostVersion` 0.17.0.
 
@@ -281,6 +281,15 @@ All additions are optional; plugins built against the previous SDK keep loading.
 - The host now creates `PluginDataDirectory` as `0700` whatever the umask. Existing folders keep their mode.
 - Running a settings action keeps unsaved collection edits; before, the row reloaded from disk and dropped them.
 - **`minHostVersion`:** the bundled Gemini, Meta and File Memory plugins need 0.18.0 for the interfaces above. OpenAI, ElevenLabs, AssemblyAI, Gladia, Speechmatics and Cloudflare ASR need 0.17.0 for `PluginTranscriptionPrompt`.
+
+## Additions in v0.19.0
+
+- `IPluginCollectionItemTester` with `PluginCollectionDefinition.Templates` and `ItemTest` (`PluginCollectionTemplate`, `PluginCollectionItemTest`, `PluginCollectionItemTestResult`): a settings collection can offer templates and a draft test run.
+- `ILlmProviderEndpoint.LlmEndpoint` and `Helpers.LoopbackEndpoint.IsLoopback`: an LLM role reports its endpoint so the host can recognize a server on this machine (`localhost` or a loopback IP literal, never resolved).
+- `TranscriptionAccelerationBackend.Vulkan`, `TranscriptionAccelerationPreference.Vulkan` and `VulkanAvailability`.
+- `LlmResponseTruncationGuard` also treats Mistral's `model_length` finish reason as truncation.
+- `PluginSettingOption` and `PluginCollectionTemplate` `ToString()` return their label, so screen readers announce it instead of the type name. Binary compatible; no host floor.
+- `minHostVersion`: every bundled plugin declares 0.19.0. A plugin references the SDK assembly version it was built against, and an older host can't load it, so set `minHostVersion` to at least the release whose SDK you build with, not only the release that added the members you use.
 
 ## Related pages
 
@@ -307,3 +316,4 @@ All additions are optional; plugins built against the previous SDK keep loading.
 | 2026-10-07 | v0.16.1: documented `PluginModelInfo.SupportsTranslation` and the lenient transcription-response parser. |
 | 2026-10-12 | v0.17.0: documented `IPluginSettingsActions`, host progress for `IPluginSettingsActivity`, `LocalModelIdleTimeout` and its older-host fallback, and structured dictionary terms. |
 | 2026-10-19 | v0.18.0: IStreamingSessionFinalizeTimeout, IWebSocketCloseAwareAdapter, PluginCollectionDefinition.IsSearchable, owner-only plugin data folders, and the new minHostVersion floors. |
+| 2026-10-25 | v0.19.0: documented the collection templates and tester, LLM endpoint locality and Vulkan members. |

@@ -114,6 +114,10 @@ _The **Read keyboard events globally on Wayland** toggle is shown in the Shortcu
 
 For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Notes]].
 
+## Recording a shortcut (v0.19.0)
+
+**Record keys** captures a shortcut by pressing it. Press **Esc** or cancel to stop. Unsupported keys and a shortcut already bound to another action get a message.
+
 ## Related pages
 
 - [[Dictation]] — activation modes for the main dictation hotkey.
@@ -136,3 +140,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-09-07 | v0.13.1: documented the **Revoke keyboard access** action (and the limits of what it can attribute), the focused-only opt-out state, mode-aware auto-setup binds (and `Meta` no longer becoming `Alt`), and the stale-integration warning with its **Refresh desktop integration** action. |
 | 2026-10-04 | v0.16.0: added the read-last-transcription shortcut. |
 | 2026-10-19 | v0.18.0: the Paste last transcription shortcut. |
+| 2026-10-25 | v0.19.0: added the shortcut recorder. |

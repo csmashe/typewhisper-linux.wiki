@@ -105,6 +105,18 @@ Regex replacement capture tokens such as `$1` and `$&` remain literal text. Inva
 
 Vocabulary terms are supplied to supporting transcription engines before recognition, subject to the engine's term budget. This differs from corrections, which rewrite recognized text.
 
+## Suggest aliases (v0.19.0)
+
+**Suggest aliases…** asks a local language model how a term might be misheard. Enter the correct spelling, choose the spoken language and a **Local language model**, and **Generate suggestions**. Suggestions arrive unchecked; **Save** adds the checked ones as corrections. Only models on this computer are offered: **Gemma (Local)**, or an OpenAI-compatible server reached at `localhost` or a loopback address (such as Ollama). Ollama's `:cloud` models are hidden, and requests to a loopback server never follow redirects or use a proxy. If none is ready, the panel says so.
+
+## Import from Handy and Wispr Flow (v0.19.0)
+
+**Import** adds **From Handy…** (custom words, read from `~/.local/share/com.pais.handy/settings_store.json`, or pick the file for a portable Handy) and **From Wispr Flow…** (pick a `flow.sqlite` copied from Wispr Flow on another computer; terms plus phrase-to-spelling corrections; deleted entries and snippets are left out). You review new entries, duplicates and conflicts before anything is written; nothing changes until **Add**, and a dictionary edited meanwhile stops the import. The Wispr Flow import uses the system SQLite library.
+
+## Terms for xAI and Reson8 (v0.19.0)
+
+xAI and Reson8 now receive dictionary terms during dictation; see [[Transcription Engines|Transcription-Engines]].
+
 ## Related pages
 
 - [[History]] — where correction suggestions are generated and auto-learned into the dictionary.
@@ -129,3 +141,4 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 | 2026-10-07 | v0.16.1: newline-only corrections consume one following `. , ; : ! ?` anywhere in the text and keep marks attached to the next word. |
 | 2026-10-12 | v0.17.0: acoustic boosting also works with Parakeet Ultra and on recordings over 15 seconds; whole dictionary terms for Meta. |
 | 2026-10-19 | v0.18.0: whole dictionary terms for OpenAI, Gemini, Gladia, Speechmatics, Cloudflare Turbo, and opt-in ElevenLabs and AssemblyAI, with each engine's limits. |
+| 2026-10-25 | v0.19.0: added Suggest aliases, Handy and Wispr Flow import, and terms for xAI and Reson8. |

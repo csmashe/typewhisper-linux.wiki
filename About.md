@@ -66,6 +66,10 @@ It never includes audio, transcripts, prompts, names, file paths, API keys or er
 
 The Settings Backup card has an **All Data** section with **Export All Data**. See [[Backup & Restore|Backup-and-Restore#export-all-data-v0180]].
 
+## Delete All Data (v0.19.0)
+
+**Delete All Data…** removes everything TypeWhisper stores on this computer after a confirmation; **Also delete downloaded models and GPU runtimes** extends it to those. Confirming stops dictation and other work, then restarts TypeWhisper, which deletes the data as it starts and opens setup like a new installation; a deletion that is interrupted finishes at the following start. Installed plugins, the command line tool, the autostart entry, shortcuts TypeWhisper set up, and a model folder you chose outside the data folder stay. Consider **Export All Data** first.
+
 ## Related pages
 
 - [[Roadmap]] — planned work, including in-place self-update.
@@ -83,3 +87,4 @@ The Settings Backup card has an **All Data** section with **Export All Data**. S
 | 2026-06-17 | Corrected license to GPL-3.0-or-later; documented the four update states, the Export Diagnostics button, and the Clear error-log button. |
 | 2026-09-11 | v0.14.1: documented project/support links and opening the install location. |
 | 2026-10-19 | v0.18.0: documented the Support Report export and the Export All Data entry point. |
+| 2026-10-25 | v0.19.0: added Delete All Data. |

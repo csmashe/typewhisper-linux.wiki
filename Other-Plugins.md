@@ -98,6 +98,14 @@ The File Memory card on the Plugins page lists every remembered fact, with a sea
 
 Pick **Remember in File Memory** as a prompt action's target to save that action's output as a fact. Recall ranks facts by the words they share with your dictation. See [[Memory]].
 
+## Script Runner templates (v0.19.0)
+
+**Template** and **Add template** insert a ready-made bash script, added disabled and unsaved until **Save**. **Test script** runs the current draft against the test input without saving it (five-second limit, 1 MB output); `TYPEWHISPER_APP_NAME`, `TYPEWHISPER_LANGUAGE` and `TYPEWHISPER_PROFILE` are empty during a test.
+
+## Smallest AI Lightning (v0.19.0)
+
+The Smallest AI plugin (formerly Smallest AI Pulse) adds a voice for **Spoken feedback** on the [[Advanced Settings|Advanced-Settings]] page. Voices load after **Validate** or **Refresh voices** (the previous list is kept on failure). **Speech speed** goes from 0.5× to 2×. A request is limited to 8,000 characters, 12 MB of audio and two minutes.
+
 ## Related pages
 
 - [[Memory]] — how memory storage plugins feed long-term recall.
@@ -118,3 +126,4 @@ Pick **Remember in File Memory** as a prompt action's target to save that action
 | 2026-10-04 | v0.16.0: added the Parakeet CTC Vocabulary plugin (acoustic dictionary boosting; opt-in, English-only, lazy model load). |
 | 2026-10-12 | v0.17.0: Supertonic works again and has Download / Remove model files buttons with verified, resumable downloads. |
 | 2026-10-19 | v0.18.0: Webhook delivery budget, retries, test message and explicit profile filter; Linear authentication fix, full team/project discovery and duplicate-safe issue creation; the File Memory editor and action. |
+| 2026-10-25 | v0.19.0: added Script Runner templates and test run, and Smallest AI Lightning text-to-speech. |

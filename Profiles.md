@@ -133,3 +133,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-09-07 | v0.13.1: profile hotkeys are validated (unparseable chords, conflicts, missing prompt-action target) and inactive bindings are listed with a reason; save failures are surfaced. |
 | 2026-09-11 | v0.14.1: added app-and/or-website matching and ordered input-language overrides. |
 | 2026-10-19 | v0.18.0: documented the per-profile Memory Recall choice. |
+| 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages. |

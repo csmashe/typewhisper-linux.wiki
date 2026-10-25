@@ -96,6 +96,10 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 
 ---
 
+## Dependencies added in v0.19.0
+
+The `.deb` and `.rpm` packages now depend on the system SQLite library (`libsqlite3-0`, `libsqlite3.so.0`) for the Wispr Flow dictionary import, and suggest a Noto CJK font for the Japanese and Chinese interface (`fonts-noto-cjk`, `google-noto-sans-cjk-fonts`). The AppImage and tarball use the system SQLite if present.
+
 ## Changelog
 
 | Date | Change |
@@ -108,3 +112,4 @@ See [[Wayland notes|Wayland-Notes]] for the per-distro steps, and [[Global hotke
 | 2026-06-23 | v0.10.0: Wayland global hotkeys now use the keyboard `uaccess` udev rule instead of `input`-group membership. |
 | 2026-07-27 | v0.12.1: documented that uninstall and in-place reinstall preserve user data by default, with `--purge` to remove it. |
 | 2026-09-07 | v0.13.1: `typewhisper-cli` now ships in every format (on `PATH` for `.deb`/`.rpm`); documented the ALSA/JACK package dependencies and the smaller installed footprint. |
+| 2026-10-25 | v0.19.0: noted the SQLite dependency and the suggested CJK font. |

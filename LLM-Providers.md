@@ -99,6 +99,26 @@ Each profile shows up as its own LLM provider with a stable ID, so renaming it k
 - **Cerebras:** the default model `llama-4-scout-17b-16e-instruct` no longer exists. The defaults are now `gpt-oss-120b` and `qwen-3.8-27b`.
 - **Fireworks:** requests used to go to Fireworks's control-plane URL, where every chat request failed and Validate always reported an invalid key. They now go to `/inference/v1/`. The defaults are `accounts/fireworks/models/gpt-oss-120b` and `glm-5p3-flash`, and only chat models are listed.
 
+## GitHub Copilot (v0.19.0)
+
+The **GitHub Copilot** plugin uses your Copilot subscription for prompts and cleanup. **Download Copilot runtime** fetches about 51 MB once (verified, kept in the plugin folder). Sign in with `npx -y @github/copilot` and `/login` (a `gh` login alone is not enough), then **Refresh accounts**. Choose a default account and add profiles, each bound to one account with no fallback. **Remove runtime** keeps the sign-in.
+
+## ChatGPT sign-in (v0.19.0)
+
+The OpenAI plugin's **Sign in with ChatGPT** uses OpenAI's token-sharing flow. Models are discovered and filtered by your ChatGPT plan, and plan limits or unsupported features get a clear message. Transcription and text-to-speech still need an API key. Sign in again after updating.
+
+## Mistral text processing (v0.19.0)
+
+The Voxtral plugin adds Mistral chat models for prompts and cleanup, with an account model catalog separate from the transcription models and the same API key.
+
+## OpenRouter catalog refresh (v0.19.0)
+
+**Refresh** loads OpenRouter's LLM and transcription models. Opening a settings panel no longer fetches catalogs or saves settings.
+
+## Default LLM (v0.19.0)
+
+See [[Prompts & AI Actions|Prompts]] for **Default LLM (cleanup and prompts)**. A local OpenAI-compatible server can also suggest [[Dictionary]] aliases.
+
 ## Related pages
 
 - [[Prompts]] — prompt actions, provider overrides, and the prompt palette that LLM providers drive.
@@ -168,3 +188,4 @@ Changes in v0.17.0:
 | 2026-10-07 | v0.16.1: Claude model discovery on Validate, the new default model list, and stricter Claude reply handling. |
 | 2026-10-12 | v0.17.0: Gemma 4 (Local) section: models, verified resumable downloads, the corrected prompt format, 8K context, cancellation and idle release. |
 | 2026-10-19 | v0.18.0: CLI profiles for the Authenticated CLIs plugin, and account model discovery and temperature for Cerebras and Fireworks (with the Fireworks endpoint fix). |
+| 2026-10-25 | v0.19.0: added GitHub Copilot, the new ChatGPT sign-in, Mistral text, OpenRouter refresh and the Default LLM pointer. |

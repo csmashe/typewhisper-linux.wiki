@@ -105,6 +105,10 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 - **Searchable collections:** a plugin's collection settings can show a search box (File Memory does).
 - Several bundled plugins now require TypeWhisper 0.18.0 or 0.17.0; see [[Plugin SDK|Plugin-SDK#additions-in-v0180]].
 
+## Opening a plugin from the command line (v0.19.0)
+
+`typewhisper --page plugin:<id>` opens this page at that plugin (for example `plugin:com.typewhisper.openai`) and expands its settings when it is enabled; a disabled plugin is shown on the **Disabled** tab. New bundled plugin: **GitHub Copilot** ([[LLM Providers|LLM-Providers]]).
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -129,3 +133,4 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 | 2026-09-13 | v0.15.1: listed the new providers and separated CLI/provider data flows from optional Sentry diagnostics. |
 | 2026-10-12 | v0.17.0: settings action buttons with progress and Cancel, and the Supertonic and Meta host minimums. |
 | 2026-10-19 | v0.18.0: summary of the plugin changes. |
+| 2026-10-25 | v0.19.0: added --page plugin:<id> and GitHub Copilot. |
