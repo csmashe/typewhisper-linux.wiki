@@ -2,7 +2,7 @@
 
 Profiles let TypeWhisper apply different settings automatically based on the active application or the URL pattern of the focused browser tab. When a profile's rules match the context you are dictating into, its overrides take effect for that dictation.
 
-![The Profiles page: the profile list with enable toggles, the Enable browser URL detection banner, and the rule-matching fields (Apps and URL patterns)](images/profiles.png)
+![The Profiles page: the profile list with enable toggles, and the selected profile's name and rule-matching fields (Apps and URL patterns), each with a Capture current button below](images/profiles.png)
 
 ## What profiles do
 
@@ -18,7 +18,7 @@ In the Linux branch, profiles support:
 - A per-profile hotkey with a Start dictation / Process selected text behavior
 - A live-context view for checking what app context TypeWhisper sees
 
-![The profile override controls: Task, Translation, Model, Prompt Action, Whisper Mode, and Style Preset](images/profiles-overrides.png)
+![The profile override controls, each value under its label: Language, Task, Translation, Model, and Prompt Action](images/profiles-overrides.png)
 
 ## Matching rules
 
@@ -45,7 +45,7 @@ When a profile matches, it can override any of these for the dictation:
 | Developer formatting override | Force developer-safe formatting on or off for this profile. Leave unset to use the preset's choice. |
 | Memory Recall (v0.18.0) | Which memory source this profile's prompt actions use: the global setting, Off, or one specific source. |
 
-![Additional per-profile controls: Cleanup Override, Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
+![Additional per-profile controls: Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
 
 ## Hotkey behavior
 
@@ -133,4 +133,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-09-07 | v0.13.1: profile hotkeys are validated (unparseable chords, conflicts, missing prompt-action target) and inactive bindings are listed with a reason; save failures are surfaced. |
 | 2026-09-11 | v0.14.1: added app-and/or-website matching and ordered input-language overrides. |
 | 2026-10-19 | v0.18.0: documented the per-profile Memory Recall choice. |
-| 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages. |
+| 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages; new screenshots. |
