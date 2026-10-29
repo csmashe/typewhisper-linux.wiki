@@ -6,7 +6,7 @@ The File transcription page lets you import audio files, run them through the ac
 
 ## Importing and transcribing files
 
-Bring an audio file into TypeWhisper by dragging and dropping it onto the File transcription page, then transcribe it with the active engine. By default the same transcription model selected on the [[Dictation]] page is used, but you can pick a different engine and model just for file transcription with the per-file engine/model overrides.
+Bring an audio file into TypeWhisper by dragging and dropping it onto the File transcription page (from a file manager or another app; on X11 this needs v0.19.1 or later), then transcribe it with the active engine. By default the same transcription model selected on the [[Dictation]] page is used, but you can pick a different engine and model just for file transcription with the per-file engine/model overrides.
 
 Every file is converted to mono 16 kHz WAV via `ffmpeg` before transcription (video files have their audio extracted), so `ffmpeg` is **required for all imports** — if it is not installed, importing is disabled entirely and the page reports `Unavailable: ffmpeg is not installed on this system.` Install `ffmpeg` through your distribution to enable file transcription.
 
@@ -68,3 +68,4 @@ A file transcription with the translate task on a whisper.cpp model that cannot 
 | 2026-07-27 | v0.13.0: noted deferred/guarded watch-folder auto-start, atomic collision-safe transcript export, and delete-after-commit ordering for source files. |
 | 2026-10-04 | v0.16.0: noted the Sherpa file-transcription fix and acoustic dictionary boosting. |
 | 2026-10-07 | v0.16.1: noted the translation refusal for Whisper models that cannot translate. |
+| 2026-10-30 | v0.19.1: drops from other apps work on X11; subtitle cues never start below zero or end before they start. |

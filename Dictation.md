@@ -42,7 +42,7 @@ The Linux UI exposes these dictation settings:
 | Silence auto-stop | Automatically stops recording after detected silence. |
 | Sound feedback | Plays a cue when recording starts/stops. |
 | Audio ducking | Lowers other audio while you record. |
-| Media pause | Pauses media playback during recording. |
+| Media pause | Pauses media playback during recording. Since v0.19.1 each player instance is paused and resumed separately, so a player that was already paused stays paused. |
 | Aggressive short-clip transcription | Transcribes short, quiet utterances that would otherwise be discarded as silence. |
 | Normalize spoken numbers to digits | Converts spoken numbers into digits before insertion and export — "twenty three" → `23`, "dreiundzwanzig" → `23`, "veintitrés" → `23`. **On by default**; English, German, and Spanish only, with English assumed when the engine reports no language (v0.13.2). See [[Text cleanup|Text-Cleanup]]. |
 | Auto-learn approved history corrections | Saves clear phrase-level corrections from your [[History]] edits into the [[Dictionary]]. **Off by default** — turn it on if you want history edits to build dictionary corrections. |
@@ -200,3 +200,4 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 | 2026-10-04 | v0.16.0: documented the automatic-detection fallback for auto-detect-only models with a saved language. |
 | 2026-10-19 | v0.18.0: the microphone test, the level meter following a newly chosen microphone, and dictation surviving a recording that cannot be saved. |
 | 2026-10-25 | v0.19.0: added local model cards, the full per-engine language list, and live cleanup while recording. |
+| 2026-10-30 | v0.19.1: media pause works per player instance. |

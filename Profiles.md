@@ -34,8 +34,8 @@ When a profile matches, it can override any of these for the dictation:
 
 | Override | Effect |
 | --- | --- |
-| Language | Transcribe in a specific language for this context. |
-| Task | `transcribe` or `translate`. |
+| Language | Use global default, Auto detect, or a specific language, listed by its native name. |
+| Task | Use global default, Transcribe, or Translate to English. |
 | Translation | Target language for translation. |
 | Model | Use a different transcription model for this app. |
 | Whisper mode | Optimize for quiet/whispered speech in this context. |
@@ -134,3 +134,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-09-11 | v0.14.1: added app-and/or-website matching and ordered input-language overrides. |
 | 2026-10-19 | v0.18.0: documented the per-profile Memory Recall choice. |
 | 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages; new screenshots. |
+| 2026-10-30 | v0.19.1: the Task and Language overrides show labels, Activation shows its state once, and Revert browser URL detection shows its result. |

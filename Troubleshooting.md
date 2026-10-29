@@ -135,6 +135,10 @@ Since v0.18.0 whisper.cpp and Sherpa-ONNX run in a separate worker process. If t
 
 Use **Dictation → Microphone → Test microphone** (v0.18.0). It tells you whether no audio arrives, the microphone sends only silence (usually muted), only background noise arrives, or speech is heard. See [[Dictation|Dictation#microphone-test-v0180]].
 
+## Authenticated CLIs show Ready but every request fails
+
+Update to v0.19.1. Codex failed with "codex CLI exited without a valid result" and Claude Code with "no structured text result"; both are fixed. Codex needs 0.147 or later. A signed-in OpenCode 1.19 that showed "Login status cannot be checked safely" is also recognized now. See [[LLM Providers|LLM-Providers]].
+
 ## Authenticated CLIs fail with "not a private directory"
 
 On systems whose default umask is `0002` (Ubuntu desktop users, for example), plugin data folders used to be created group-writable, and the Authenticated CLIs plugin then refused them when `XDG_RUNTIME_DIR` was unavailable. Since v0.18.0 new plugin data folders are created owner-only. A folder created by an earlier version keeps its mode: run `chmod 700 ~/.local/share/TypeWhisper/PluginData/<plugin-id>` for it.
@@ -163,3 +167,4 @@ On systems whose default umask is `0002` (Ubuntu desktop users, for example), pl
 | 2026-09-13 | v0.15.1: added recovery/provider troubleshooting and encouraged optional Sentry reporting for issues. |
 | 2026-10-12 | v0.17.0: added the "Not enough disk space" and re-download entries. |
 | 2026-10-19 | v0.18.0: worker CPU fallback and pause, the microphone test, the umask fix for Authenticated CLIs, and the support report and diagnostic log for issues. |
+| 2026-10-30 | v0.19.1: Authenticated CLIs showing Ready but failing every request. |

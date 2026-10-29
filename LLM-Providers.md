@@ -62,6 +62,8 @@ The **Authenticated CLIs** plugin uses provider tools installed on your machine.
 
 No API key is entered in TypeWhisper for these providers. The plugin checks the executable, supported controls, and login status before sending requests. Requests run non-interactively with tools disabled and return structured text; these CLIs are not bundled with TypeWhisper.
 
+Since v0.19.1 the Codex provider needs **Codex 0.147 or later**; an older install shows the unsupported-version status. If a CLI rejects TypeWhisper's settings, the plugin says so and asks you to update TypeWhisper or use an older CLI release. OpenCode logins are recognized under both its current "OpenCode" name and the older "OpenCode Zen".
+
 Codex and Claude Code use their provider-default model. OpenCode lists only models in its currently verified fully free Zen catalog and offers a preferred-model setting. Offers can change; a model that is no longer verified as free is refused. Some free models may allow training on prompts and replies, so check the selected model's terms before sending sensitive text. Running a CLI locally does **not** mean its LLM processing stays local.
 
 ## Meta (v0.15.1)
@@ -101,7 +103,7 @@ Each profile shows up as its own LLM provider with a stable ID, so renaming it k
 
 ## GitHub Copilot (v0.19.0)
 
-The **GitHub Copilot** plugin uses your Copilot subscription for prompts and cleanup. **Download Copilot runtime** fetches about 51 MB once (verified, kept in the plugin folder). Sign in with `npx -y @github/copilot` and `/login` (a `gh` login alone is not enough), then **Refresh accounts**. Choose a default account and add profiles, each bound to one account with no fallback. **Remove runtime** keeps the sign-in.
+The **GitHub Copilot** plugin uses your Copilot subscription for prompts and cleanup. **Download Copilot runtime** fetches about 51 MB once (verified, kept in the plugin folder). Sign in with `npx -y @github/copilot` and `/login` (a `gh` login alone is not enough), then **Refresh accounts**. Since v0.19.1 the runtime cannot see your `gh` CLI login, which used to make the account list fail to load. Choose a default account and add profiles, each bound to one account with no fallback. **Remove runtime** keeps the sign-in.
 
 ## ChatGPT sign-in (v0.19.0)
 
@@ -189,3 +191,4 @@ Changes in v0.17.0:
 | 2026-10-12 | v0.17.0: Gemma 4 (Local) section: models, verified resumable downloads, the corrected prompt format, 8K context, cancellation and idle release. |
 | 2026-10-19 | v0.18.0: CLI profiles for the Authenticated CLIs plugin, and account model discovery and temperature for Cerebras and Fireworks (with the Fireworks endpoint fix). |
 | 2026-10-25 | v0.19.0: added GitHub Copilot, the new ChatGPT sign-in, Mistral text, OpenRouter refresh and the Default LLM pointer. |
+| 2026-10-30 | v0.19.1: Codex 0.147+ requirement and the settings-rejected message, current OpenCode login names, Copilot hiding the gh login. |

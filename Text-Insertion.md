@@ -50,7 +50,7 @@ When a target uses the **Auto** strategy, TypeWhisper picks per-target:
 
 _The resolved backend chain and the one-click `ydotool` / `input`-group setup are shown in the screenshot at the top of this page._
 
-The Text-insertion settings panel surfaces the current backend chain for your session and offers a one-click setup flow for the `ydotool` daemon and `input`-group membership when those are needed.
+The Text-insertion settings panel surfaces the current backend chain for your session and offers a one-click setup flow for the `ydotool` daemon and `input`-group membership when those are needed. Since v0.19.1, when the ydotool test keystroke fails, the panel points at **Set up ydotool**, which grants only your session access to `/dev/uinput`, rather than at joining the `input` group.
 
 The privileged part of `ydotool` setup **refuses to modify files it does not own**. Both of its targets — the `/dev/uinput` udev rule and the `uinput` module-load file — are checked inside the privileged script immediately before writing: a symlink, a non-regular file, or a regular file lacking TypeWhisper's ownership marker causes setup to abort with an explanation rather than truncate whatever was there. If an existing file already achieves the goal, it's left alone and setup reports success.
 
@@ -95,3 +95,4 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 | 2026-09-07 | v0.13.1: `xdotool` dropped from the Wayland typing chain (still a last-resort active-window provider), paste confirmation narrowed to the actual paste, non-text clipboard contents disclosed instead of lossily restored, helper subprocesses time-bounded, and the terminal Ctrl+Shift+V fallback message documented. |
 | 2026-09-11 | v0.14.1: documented opt-in focused-field paste and its accessibility/correction-learning prerequisite. |
 | 2026-10-19 | v0.18.0: insertions are serialized, and the recent-transcriptions palette follows per-app rules. |
+| 2026-10-30 | v0.19.1: the ydotool probe-failure advice points at setup, and GTK plain-text clipboards are restored after a Wayland paste. |

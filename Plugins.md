@@ -35,7 +35,7 @@ Each plugin carries a badge saying whether it runs locally or talks to a service
 
 Since v0.13.1 both this badge and the categories come from the plugin's own `manifest.json` (`networkAccess` and `categories`), which is the file the host can actually check. They used to be inferred by the host, which meant a plugin could end up displaying a privacy label that did not match what it does.
 
-Since v0.13.2 seven bundled plugins — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — require host 0.13.2 or later. Installing one of their newer versions from the registry on an older host lists it as incompatible rather than loading it. Since v0.17.0 **Supertonic TTS** and **Meta** require host 0.17.0, and since v0.16.1 **whisper.cpp** requires 0.16.1.
+Since v0.13.2 seven bundled plugins — Claude, Gemma Local, Groq, OpenAI, OpenAI-Compatible, OpenRouter, and xAI — require host 0.13.2 or later; an older host lists a newer copy as incompatible rather than loading it. Since v0.17.0 **Supertonic TTS** and **Meta** require host 0.17.0, and since v0.16.1 **whisper.cpp** requires 0.16.1.
 
 ## Where plugins are loaded from
 
@@ -52,6 +52,7 @@ Bundled plugins live as source projects under `plugins/` and reach the user plug
 - Release builds run `scripts/deploy-linux-plugins.sh` to publish and bundle the Linux-capable plugins.
 - The install script also bundles plugins into the published app.
 - On first run, bundled plugins are copied into the user plugin directory if they are missing.
+- Since v0.19.1 there is no online plugin registry: the app never fetches a plugin catalog, and every plugin ships bundled with the release.
 - Repair compares deployed plugins by **content**, not just presence, so a plugin whose binaries changed between versions is refreshed rather than left as a mix of old and new files.
 
 ## Per-plugin collection settings
@@ -134,3 +135,4 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 | 2026-10-12 | v0.17.0: settings action buttons with progress and Cancel, and the Supertonic and Meta host minimums. |
 | 2026-10-19 | v0.18.0: summary of the plugin changes. |
 | 2026-10-25 | v0.19.0: added --page plugin:<id> and GitHub Copilot. |
+| 2026-10-30 | v0.19.1: the online plugin registry is removed; plugins ship bundled only. |

@@ -19,7 +19,7 @@ Run from the main app's `typewhisper` entry point. With no instance running, the
 | `typewhisper record toggle` | Start if idle, stop otherwise. |
 | `typewhisper record cancel` | Drop in-flight audio with no transcription. |
 | `typewhisper status` | Print the control-socket state as JSON. |
-| `typewhisper --minimized` | Launch the GUI minimized to the tray. |
+| `typewhisper --minimized` | Launch the GUI minimized to the tray, if one is available. Since v0.19.1, without a tray host the app waits up to 10 seconds for one, then puts the window back on the taskbar. |
 | `typewhisper --help` | Show usage. |
 
 These map cleanly to compositor key binds (Hyprland, Sway) — see [[Global hotkeys|Global-Hotkeys]] and [[Desktop integration|Desktop-Integration]].
@@ -143,3 +143,4 @@ typewhisper-cli models load --engine whisper-cpp --model base --await-download
 | 2026-09-13 | v0.15.1: distinguished the bundled API client from the new Authenticated CLIs provider plugin. |
 | 2026-09-17 | v0.15.2 (upstream port batch B): exit codes 0/1/2/3, `Ctrl+C` on every command, `history`/`last`, `dictation` commands, `models load|unload|delete`, `--no-corrections`, `text`/`srt`/`vtt` response formats, implicit stdin. |
 | 2026-10-04 | v0.16.0: `typewhisper-cli transcribe` with the Sherpa engine no longer fails on every file (API-side streaming WAV fix); a saved explicit language degrades to automatic detection on Parakeet instead of a 400. |
+| 2026-10-30 | v0.19.1: `--minimized` falls back to the taskbar when no tray host appears. |
