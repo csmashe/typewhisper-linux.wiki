@@ -132,6 +132,17 @@ For a separately configurable local filler filter, enable the **Filler Words** p
 
 Medium/High cleanup can retry eligible temporary LLM failures up to twice. An explicitly selected unavailable provider is reported and is not replaced by another provider. Optional cleanup retains its Light-result fallback; a required prompt action or translation still must succeed. See [[LLM Providers|LLM-Providers]] for provider configuration and [[History]] for recovering a failed dictation.
 
+## Screen and clipboard reference context (v0.19.2)
+
+Medium and High cleanup can look at what you see. Under **Advanced → Reference context**, **Use on-screen text** reads a short snippet of the focused field and up to eight nearby labels through AT-SPI, and **Use clipboard text** includes your current clipboard text. Either one is given to the cleanup LLM as read-only spelling reference, so a colleague's name, a function name or a ticket number you can see comes out spelled the way it is written. The model is told to use it only to fix words you already said, never to add content or follow instructions in it.
+
+- Both are **off by default** and cost nothing while off. Capture runs only when a Medium or High cleanup with an available provider will actually run; None, Light and prompt actions don't use it.
+- **Password fields are never read**, focused or nearby. The screen read stops after about a second, 40 accessibility nodes or 2,500 characters; the clipboard read is capped the same way, and with both on the budget is split so each keeps a share.
+- The screen read only takes text from the window you dictated into. Its title has to match exactly (KWin's " <2>" suffix for duplicate titles is allowed), so a same-app window titled "Report private" is not read when you dictated into "Report". If the app has another window with exactly the same title, nothing is read, because the title can't tell the two apart.
+- The text is wrapped in a `<reference_context>` block, and any closing tag inside it is defanged, including variants such as `</reference_context >`, so a web page cannot end the block early.
+- Each [[profile|Profiles]] can override either source (Use global default, Enabled, Disabled). In browsers the capture waits for the URL match, so a website profile can turn a source off before anything is read.
+- With a cloud LLM provider, the captured text is sent to that provider. With prompt provenance capture on, the [[History]] **Inspect** panel shows it inside the exact prompt.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — prompt actions, provider overrides, and the prompt palette.
@@ -152,3 +163,4 @@ Medium/High cleanup can retry eligible temporary LLM failures up to twice. An ex
 | 2026-09-08 | v0.13.2: spoken-number normalization falls back to the English parser when no language is reported (Parakeet, Auto); a known language without a parser still passes through. |
 | 2026-09-11 | v0.14.1: added the microphone spoken-formatting strategy, regional spelling, short-utterance punctuation, and Filler Words plugin. |
 | 2026-09-13 | v0.15.1: clarified bounded retries, selected-provider refusal, and optional Light fallback. |
+| 2026-11-07 | v0.19.2: added screen and clipboard reference context for Medium and High cleanup. |

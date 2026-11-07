@@ -117,6 +117,10 @@ Vocabulary terms are supplied to supporting transcription engines before recogni
 
 xAI and Reson8 now receive dictionary terms during dictation; see [[Transcription Engines|Transcription-Engines]].
 
+## Page scrolling (v0.19.2)
+
+The Dictionary page scrolls like the other settings pages, so the Original / Replacement boxes and **+ Add** are reachable in a 1280×800 window. The entry list keeps its own scrolling. In a narrow window (800×600) each entry row stacks its name, badges and actions, so **Delete** stays reachable.
+
 ## Related pages
 
 - [[History]] — where correction suggestions are generated and auto-learned into the dictionary.
@@ -142,3 +146,4 @@ xAI and Reson8 now receive dictionary terms during dictation; see [[Transcriptio
 | 2026-10-12 | v0.17.0: acoustic boosting also works with Parakeet Ultra and on recordings over 15 seconds; whole dictionary terms for Meta. |
 | 2026-10-19 | v0.18.0: whole dictionary terms for OpenAI, Gemini, Gladia, Speechmatics, Cloudflare Turbo, and opt-in ElevenLabs and AssemblyAI, with each engine's limits. |
 | 2026-10-25 | v0.19.0: added Suggest aliases, Handy and Wispr Flow import, and terms for xAI and Reson8. |
+| 2026-11-07 | v0.19.2: the page scrolls so the add form is reachable, and entry rows stack in a narrow window. |

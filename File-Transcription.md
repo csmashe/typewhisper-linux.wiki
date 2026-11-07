@@ -49,6 +49,10 @@ File transcription with the Sherpa engine (Parakeet, Canary) failed for every fi
 
 A file transcription with the translate task on a whisper.cpp model that cannot translate (the `*.en` models and Large V3 Turbo) is refused before the audio is decoded. See [[Transcription Engines|Transcription-Engines#whispercpp-translation-support-v0161]].
 
+## Fixes (v0.19.2)
+
+Picking `Case.wav` and `case.wav` together queues both files. SRT and VTT exports list cues in start-time order even when a provider returns segments out of order. Cohere, Gemini and Cloudflare's base Whisper model report the real audio length instead of 0.0 s, Google Cloud STT the measured length instead of billed whole seconds, and local whisper.cpp the file's length instead of where the last speech ended. Clearing **Folder to watch** while the watch folder runs now stops it; before, it kept transcribing new files in the old folder.
+
 ## Related pages
 
 - [[Recorder]] — record longer WAV sessions and transcribe them after recording stops.
@@ -69,3 +73,4 @@ A file transcription with the translate task on a whisper.cpp model that cannot 
 | 2026-10-04 | v0.16.0: noted the Sherpa file-transcription fix and acoustic dictionary boosting. |
 | 2026-10-07 | v0.16.1: noted the translation refusal for Whisper models that cannot translate. |
 | 2026-10-30 | v0.19.1: drops from other apps work on X11; subtitle cues never start below zero or end before they start. |
+| 2026-11-07 | v0.19.2: case-distinct files, subtitle cue order, real durations, watch folder stops when its path is cleared. |

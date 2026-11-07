@@ -105,6 +105,8 @@ Each profile shows up as its own LLM provider with a stable ID, so renaming it k
 
 The **GitHub Copilot** plugin uses your Copilot subscription for prompts and cleanup. **Download Copilot runtime** fetches about 51 MB once (verified, kept in the plugin folder). Sign in with `npx -y @github/copilot` and `/login` (a `gh` login alone is not enough), then **Refresh accounts**. Since v0.19.1 the runtime cannot see your `gh` CLI login, which used to make the account list fail to load. Choose a default account and add profiles, each bound to one account with no fallback. **Remove runtime** keeps the sign-in.
 
+Since v0.19.2 chat requests work with every model the account has enabled; before, they failed with "The model … is not available to this account". The session starts on the requested model, and the model is still checked against the bound account before any text is sent.
+
 ## ChatGPT sign-in (v0.19.0)
 
 The OpenAI plugin's **Sign in with ChatGPT** uses OpenAI's token-sharing flow. Models are discovered and filtered by your ChatGPT plan, and plan limits or unsupported features get a clear message. Transcription and text-to-speech still need an API key. Sign in again after updating.
@@ -120,6 +122,10 @@ The Voxtral plugin adds Mistral chat models for prompts and cleanup, with an acc
 ## Default LLM (v0.19.0)
 
 See [[Prompts & AI Actions|Prompts]] for **Default LLM (cleanup and prompts)**. A local OpenAI-compatible server can also suggest [[Dictionary]] aliases.
+
+## OpenCode without a credential (v0.19.2)
+
+With no saved OpenCode credential, the OpenCode Zen provider said "Login status cannot be checked safely". It now says there is no saved OpenCode Zen credential and that keyless free use doesn't accept TypeWhisper's tool-free requests (OpenCode's free tier refuses requests that deny every tool, which TypeWhisper needs for isolation). Save a credential with `opencode auth login` to use it.
 
 ## Related pages
 
@@ -192,3 +198,4 @@ Changes in v0.17.0:
 | 2026-10-19 | v0.18.0: CLI profiles for the Authenticated CLIs plugin, and account model discovery and temperature for Cerebras and Fireworks (with the Fireworks endpoint fix). |
 | 2026-10-25 | v0.19.0: added GitHub Copilot, the new ChatGPT sign-in, Mistral text, OpenRouter refresh and the Default LLM pointer. |
 | 2026-10-30 | v0.19.1: Codex 0.147+ requirement and the settings-rejected message, current OpenCode login names, Copilot hiding the gh login. |
+| 2026-11-07 | v0.19.2: GitHub Copilot accepts enabled models again; OpenCode explains a missing credential. |

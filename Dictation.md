@@ -87,7 +87,7 @@ Learning logs are redacted, so your dictated and corrected text never reaches th
 
 ### Reviewing what was learned
 
-Each time something is learned you get a brief toast — `Learned "teh" → "the"`, or `Learned 3 corrections` for a batch — with an **Undo** action that removes that whole batch from the dictionary again. On tiling window managers, where a positioned toast doesn't fit the session, it falls back to a desktop notification. If the undo itself cannot be saved, the toast now says so ("Couldn't undo — try again.") instead of appearing to have worked.
+Each time something is learned you get a brief toast — `Learned "teh" → "the"`, or `Learned 3 corrections` for a batch — with an **Undo** action that removes that whole batch from the dictionary again. On tiling window managers, where a positioned toast doesn't fit the session, it falls back to a desktop notification. If the undo itself cannot be saved, the toast now says so ("Couldn't undo — try again.") instead of appearing to have worked. Since v0.19.2 the toast never takes keyboard focus, so typing keeps going to your app after you click **Undo** (on KDE it used to go nowhere). On GNOME Wayland with the Window Calls extension, the toast appears under the window you corrected in, on that window's monitor, including scaled monitors; without it, it uses the bottom-center position on the primary monitor.
 
 Learned entries land in the [[Dictionary]] as ordinary corrections, so you can review, disable, or delete them there at any time.
 
@@ -172,6 +172,13 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 
 **Auto cleanup → Clean drafts while recording** (off by default) sends revisable drafts to your AI provider during pauses in speech and reuses a matching result when you stop, so Medium and High cleanup finish sooner. It needs **Live transcription preview** and **Medium** or **High** cleanup. Cloud providers can charge per draft. Translated dictation and profile prompt actions use final processing, and text is inserted once, after you stop. It is unavailable while a text processor that runs before cleanup is enabled (for example **Filler Words**); the page names it, and your preference is kept.
 
+## Overlay position, microphones and failed stops (v0.19.2)
+
+- **Dragging the overlay on KDE.** The overlay moved while you held the mouse but snapped back afterwards, because the window manager took over the drag before TypeWhisper saw any movement. The drop position is now saved once the overlay settles, a pause mid-drag no longer ends the drag, and the overlay reopens where you left it after a restart.
+- **A new default microphone.** With the microphone following the system default, a new default input is picked up while the level-meter preview or a microphone test runs; before, recording stayed on the old input until the preview restarted. A change during a recording applies to the next one, a running microphone test ends with "device changed", and picking a microphone from the list stays correct after the device list is renumbered.
+- **Audio ducking.** A ducked stream that ends during dictation no longer logs three restore errors with pactl 16 on PipeWire.
+- **A failed capture stop.** If stopping the microphone capture failed, the session never finished, the [[HTTP API|HTTP-API]] reported `in_progress` forever and History recovery stayed blocked. The dictation now ends as failed with the usual failure feedback, and the next one works.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -201,3 +208,4 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 | 2026-10-19 | v0.18.0: the microphone test, the level meter following a newly chosen microphone, and dictation surviving a recording that cannot be saved. |
 | 2026-10-25 | v0.19.0: added local model cards, the full per-engine language list, and live cleanup while recording. |
 | 2026-10-30 | v0.19.1: media pause works per player instance. |
+| 2026-11-07 | v0.19.2: the KDE overlay drag is saved, the learned-correction toast keeps focus away and follows your monitor on GNOME, a new default microphone is picked up during the preview, ducking restore errors, and a failed capture stop ends the session. |

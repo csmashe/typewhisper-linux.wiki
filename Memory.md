@@ -52,6 +52,10 @@ The profile's choice applies to its dictation prompt actions, spoken commands an
 
 You can view, search, add, edit and remove File Memory facts on its plugin card, and save a prompt action's output as a fact with the **Remember in File Memory** action. See [[Other Plugins|Other-Plugins#file-memory-editor-v0180]].
 
+## Extraction uses your Default LLM (v0.19.2)
+
+Memory extraction used to send each dictation to the first available provider and model. It now uses the **Default LLM** you picked in [[Prompts & AI Actions|Prompts]]. If that default can't serve the request (signed out, removed, or the model left the catalog), extraction is skipped rather than sent to a provider you didn't pick. With no default set, it uses the first available provider as before.
+
 ## Related pages
 
 - [[Other plugins|Other-Plugins]] — the `FileMemory` and `OpenAiVectorMemory` storage plugins.
@@ -67,3 +71,4 @@ You can view, search, add, edit and remove File Memory facts on its plugin card,
 | 2026-06-17 | Initial version. |
 | 2026-06-17 | Documented eligibility (30-char minimum, 30-second cooldown), what is extracted/excluded, and automatic top-10 recall into prompt actions. |
 | 2026-10-19 | v0.18.0: recall returns at most five facts and File Memory ranks by shared words; per-profile memory recall; the File Memory editor. |
+| 2026-11-07 | v0.19.2: extraction uses the Default LLM. |

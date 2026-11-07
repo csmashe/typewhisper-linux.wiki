@@ -43,7 +43,7 @@ For how these widgets behave during a recording — including live partial trans
 
 ## Floating live text (v0.19.0)
 
-**Live text → Live text position** shows the text you are dictating **In the overlay** (as before) or in a **Floating window** you can move and resize. The window remembers its position and size and is kept on screen. The live text preview needs **Live transcription preview** on the [[Dictation]] page.
+**Live text → Live text position** shows the text you are dictating **In the overlay** (as before) or in a **Floating window** you can move and resize. The window remembers its position and size and is kept on screen. Since v0.19.2 a drag or edge resize is actually saved; before, the window went back to its default spot when you stopped and re-showed the preview. The live text preview needs **Live transcription preview** on the [[Dictation]] page.
 
 ## Related pages
 
@@ -60,3 +60,4 @@ For how these widgets behave during a recording — including live partial trans
 | 2026-06-17 | Added recording-overlay screenshot. |
 | 2026-06-17 | Replaced inaccurate widget list and theme reference with the real overlay options, Position/Left/Right/Auto-hide/Window controls, and the tiling-WM notification note. |
 | 2026-10-25 | v0.19.0: added the Theme setting and the floating live text window. |
+| 2026-11-07 | v0.19.2: the floating live text window saves its dragged position and size. |

@@ -39,6 +39,10 @@ The desktop install script publishes the app, installs it under the user profile
 
 `typewhisper --page <page>` opens a settings page, starting the app if needed: dashboard, dictation, shortcuts, text-insertion, file-transcription, recorder, history, dictionary, snippets, profiles, prompts, plugins, general, appearance, advanced or about. `--page plugin:<id>` opens one plugin ([[Plugins]]). An unknown page is refused with `unknown settings page '<name>'`.
 
+## Close to tray after the tray goes away (v0.19.2)
+
+The tray check used to run only at startup. If the tray host went away later (a panel restart, or the StatusNotifier watcher exiting), closing the window still hid it, leaving no tray icon and no taskbar entry. The tray is now checked again when you close the window: with a tray, the window hides as before; without one, the app quits. The tray hint on [[General Settings|General-Settings]] follows the change too.
+
 ## Related pages
 
 - [[Installation]] — install formats and the desktop install script.
@@ -55,3 +59,4 @@ The desktop install script publishes the app, installs it under the user profile
 | 2026-09-07 | v0.13.1: autostart (and the KDE integration) now refuse to overwrite or delete an entry TypeWhisper does not own; noted the API socket beside the control socket and the socket fallback moving from `/tmp` to `Runtime/` under the base path. |
 | 2026-10-19 | v0.18.0: tray Paste/Copy Last Transcription, and the `TYPEWHISPER_TRANSCRIPTION_WORKER` variable. |
 | 2026-10-25 | v0.19.0: added typewhisper --page. |
+| 2026-11-07 | v0.19.2: close to tray quits when the tray host has gone away. |

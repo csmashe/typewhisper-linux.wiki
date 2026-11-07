@@ -45,6 +45,7 @@ When a target uses the **Auto** strategy, TypeWhisper picks per-target:
 - Types **directly into supported browsers** — but falls back to clipboard paste when the window title looks like a webmail composer.
 - Types **directly into terminals and the Codex CLI**, where a synthesized Ctrl+V is not interpreted as paste.
 - On **Wayland sessions where the focused app can't be identified**, prefers **direct typing for ASCII** text and **clipboard paste for non-ASCII** text.
+- Since v0.19.2 browsers, terminals and Codex windows are only typed into when the text is ASCII or the typing chain can type Unicode (`wtype`, `xdotool`). With `ydotool`, which drops non-ASCII characters and still reports success, non-ASCII text is pasted instead (Ctrl+Shift+V in terminals). On X11, `xdotool` can drop characters such as the é in "café" in Firefox and gnome-terminal, so Auto no longer trusts it with non-ASCII text either. xterm has no default paste shortcut, so for xterm such text stays on the clipboard and the notice says so.
 
 ## Backend chain and setup
 
@@ -77,6 +78,13 @@ The option is off by default and needs a running AT-SPI listener. In this releas
 
 Dictation, the prompt palette, prompt actions, transforms and paste-last used to be able to insert at the same moment and restore each other's clipboard. Insertions now run one at a time. A queued insertion checks again that the session is unlocked, and if it cannot re-activate its target window it only copies the text. Text inserted from the recent-transcriptions palette now follows the per-app strategy and terminal rules too.
 
+## Unicode, focus changes and clipboard restore (v0.19.2)
+
+- **Streamed command results.** A spoken command used to type its LLM answer chunk by chunk, so with `ydotool` accented letters, curly quotes and CJK text were lost. With `ydotool` or `xdotool` in the chain, commands now insert the finished result in one go: non-ASCII results are pasted, ASCII results are typed. You no longer see the answer appear chunk by chunk in browsers and Codex windows on GNOME and KDE Wayland or on X11. Setting the app to **Direct Typing** brings streaming back.
+- **Focus moved before the result arrived.** The window focused when recording started is compared with the focused window right before auto-paste or auto-Enter. If they differ, the result goes to the clipboard instead. Spoken edits check the window before copying your selection, so another app's selection never reaches the AI provider, and cancel with "Edit canceled: focus moved to another window". With correction learning on, the focused field is checked too, so a result does not land in another field of the same window.
+- **Recent Transcriptions on KDE.** After the palette closed, KWin focused TypeWhisper's main window and the pick was only copied. TypeWhisper now asks KWin to re-activate the window the palette was opened over, and falls back to the clipboard if that window can't be confirmed.
+- **Clipboard restore.** Plain text copied from a native GTK app on KDE (which lists `SAVE_TARGETS`) or from an Xwayland app on GNOME (which lists `TARGETS`) is restored after a paste again. HTML, images and file lists still block the restore.
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — typing backend selection and Wayland setup.
@@ -96,3 +104,4 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 | 2026-09-11 | v0.14.1: documented opt-in focused-field paste and its accessibility/correction-learning prerequisite. |
 | 2026-10-19 | v0.18.0: insertions are serialized, and the recent-transcriptions palette follows per-app rules. |
 | 2026-10-30 | v0.19.1: the ydotool probe-failure advice points at setup, and GTK plain-text clipboards are restored after a Wayland paste. |
+| 2026-11-07 | v0.19.2: Unicode-safe Auto typing and streamed commands with ydotool and xdotool, focus-moved checks, the KDE recent-palette focus return, and the SAVE_TARGETS/TARGETS clipboard restore. |

@@ -125,6 +125,12 @@ Since v0.16.1, a selected model that the provider no longer offers is reported a
 
 **Default LLM (cleanup and prompts)** chooses the provider and model for Medium and High cleanup, prompt actions and spoken commands that don't set their own. **Automatic** names the first available provider and model it will use. A provider that is temporarily unavailable stays visible in the picker that owns it.
 
+## Provider fixes (v0.19.2)
+
+Picking another provider for a prompt whose saved provider is gone (shown as "(unavailable)") no longer fails with "Operation failed: Index was out of range"; the new choice saves on the first try.
+
+When a provider refuses a prompt action with HTTP 402 (credits used up) or an authentication or permission error, the app no longer retries the same request as a batch request; the error shows right away, and on GNOME the warning opens on top of the app you were in instead of behind it.
+
 ## Related pages
 
 - [[LLM providers|LLM-Providers]] — the providers prompt actions and cleanup run against.
@@ -149,3 +155,4 @@ Since v0.16.1, a selected model that the provider no longer offers is reported a
 | 2026-09-13 | v0.15.1: documented required provider selections, Authenticated CLIs, and retry boundaries. |
 | 2026-10-07 | v0.16.1: a selected model the provider no longer offers is reported by name. |
 | 2026-10-25 | v0.19.0: added Default LLM. |
+| 2026-11-07 | v0.19.2: replacing an unavailable provider no longer crashes; credit refusals are not sent twice. |

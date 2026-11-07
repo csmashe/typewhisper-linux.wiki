@@ -89,6 +89,12 @@ Each entry has a **Read aloud** action that speaks the transcription through the
 
 A **selection mode** adds a checkbox per entry, **select all shown**, **export the selection** and a confirmed **bulk delete**. The selection is by entry id, so it survives refreshes and filter changes. Delete removes exactly the entries that were listed when the confirmation opened (entries added meanwhile are kept), keeps audio files still referenced by a remaining entry, stops a selected entry that is being read aloud first, and reports how many entries were deleted. Export fails before writing anything if a selected entry no longer exists.
 
+## Fixes (v0.19.2)
+
+- If History export can't write the file, an error dialog now names the problem. Before, the picker closed and nothing happened.
+- A search or app filter that hides every entry says "No matching recordings." instead of "No recordings yet.".
+- When the speech provider refuses **Read aloud**, the row says "Could not read aloud. Check the speech provider and voice in Advanced." with the provider's error, instead of silently going back to idle.
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -111,3 +117,4 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 | 2026-09-11 | v0.14.1: clarified that history retention does not clear or disable aggregate usage statistics. |
 | 2026-09-13 | v0.15.1: documented failure entries, Retry, clipboard delivery, and the new 30-day recovery-audio default. |
 | 2026-10-04 | v0.16.0: documented Read aloud / Stop reading, the read-last-transcription shortcut, and selection mode with select-all, export and bulk delete. |
+| 2026-11-07 | v0.19.2: export failures show an error dialog, "No matching recordings." for empty searches, and Read aloud failures are explained. |

@@ -143,6 +143,18 @@ Update to v0.19.1. Codex failed with "codex CLI exited without a valid result" a
 
 On systems whose default umask is `0002` (Ubuntu desktop users, for example), plugin data folders used to be created group-writable, and the Authenticated CLIs plugin then refused them when `XDG_RUNTIME_DIR` was unavailable. Since v0.18.0 new plugin data folders are created owner-only. A folder created by an earlier version keeps its mode: run `chmod 700 ~/.local/share/TypeWhisper/PluginData/<plugin-id>` for it.
 
+## Accented, Greek or CJK characters go missing when typed
+
+On GNOME and KDE Wayland, `ydotool` drops non-ASCII characters and still reports success, and on X11 `xdotool` can drop some too. Update to v0.19.2: Auto insertion and spoken commands paste such text instead of typing it. If you set an app to **Direct Typing**, switch it to Auto or Clipboard Paste. See [[Text Insertion|Text-Insertion]].
+
+## The window freezes when turning off the local API
+
+Update to v0.19.2. Switching **Enable local API** off deadlocked the window; the API now stops in the background. See [[HTTP API|HTTP-API]].
+
+## A shortcut switched the screen to a text console
+
+Ctrl+Alt+F1–F12 switch the Linux virtual terminal; press Ctrl+Alt+F1, F2 or F7 (depending on your distribution) to get back to the desktop. Since v0.19.2 TypeWhisper refuses these chords as shortcuts and stops binding saved ones. See [[Global Hotkeys|Global-Hotkeys]].
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — the Wayland-specific causes behind most of these symptoms.
@@ -168,3 +180,4 @@ On systems whose default umask is `0002` (Ubuntu desktop users, for example), pl
 | 2026-10-12 | v0.17.0: added the "Not enough disk space" and re-download entries. |
 | 2026-10-19 | v0.18.0: worker CPU fallback and pause, the microphone test, the umask fix for Authenticated CLIs, and the support report and diagnostic log for issues. |
 | 2026-10-30 | v0.19.1: Authenticated CLIs showing Ready but failing every request. |
+| 2026-11-07 | v0.19.2: missing non-ASCII characters with ydotool or xdotool, the local API switch freeze, and Ctrl+Alt+F-key shortcuts. |

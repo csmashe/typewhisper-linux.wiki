@@ -118,6 +118,13 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 
 **Record keys** captures a shortcut by pressing it. Press **Esc** or cancel to stop. Unsupported keys and a shortcut already bound to another action get a message.
 
+## Hotkey messages and saved chords (v0.19.2)
+
+- **Ctrl+Alt+F1–F12 are refused** everywhere a shortcut can be set (Shortcuts, Profiles, Prompts, the wizard and the HTTP API profile toggle), with or without extra modifiers, because they switch the Linux virtual terminal. The editor says "Ctrl+Alt+F1–F12 switch the Linux virtual terminal and can't be used as shortcuts." A saved main hotkey with one of them resets to Ctrl+Shift+Space at startup; a saved prompt, profile or secondary hotkey is skipped, and the desktop shortcut integration won't install one. Ctrl+Alt+F13 and up, Ctrl+F9, Alt+F9 and Meta+Alt+F9 still work.
+- A valid chord that another shortcut already uses now says "'Ctrl+Alt+J' conflicts with another shortcut." in **Shortcuts** and in the [[Setup Wizard|Setup-Wizard]], instead of "Could not parse…". The Prompt Palette chord gets the same message. Text that really doesn't parse still gets the parse hint.
+- A dictation hotkey saved as **Ctrl+Shift+F9** is kept at startup. Before, startup took it for the old upstream default and reset it to Ctrl+Shift+Space. A blank hotkey still gets Ctrl+Shift+Space.
+- When the wizard changes the dictation hotkey, **Shortcuts** shows the new chord straight away, without overwriting a chord you typed but haven't applied.
+
 ## Related pages
 
 - [[Dictation]] — activation modes for the main dictation hotkey.
@@ -141,3 +148,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-10-04 | v0.16.0: added the read-last-transcription shortcut. |
 | 2026-10-19 | v0.18.0: the Paste last transcription shortcut. |
 | 2026-10-25 | v0.19.0: added the shortcut recorder. |
+| 2026-11-07 | v0.19.2: Ctrl+Alt+F1–F12 refused, collision messages, Ctrl+Shift+F9 kept at startup, and Shortcuts follows the wizard. |

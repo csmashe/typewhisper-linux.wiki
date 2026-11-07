@@ -63,6 +63,10 @@ Snippets can be scoped per profile by profile id, so a snippet only applies with
 
 _Per-profile scoping is the **Profile IDs** field in the snippet editor shown above — enter one or more profile ids to limit the snippet to those profiles._
 
+## Import and export errors (v0.19.2)
+
+Snippets import and export show an error dialog when the file can't be read or written, has been removed, or isn't valid snippets JSON, instead of closing the picker silently. A file whose snippets leave out `Tags` imports and lists correctly; before, the list broke with "Object reference not set…", even after a restart.
+
 ## Related pages
 
 - [[Profiles]] — how profiles are matched and how snippet profile scoping ties in.
@@ -78,3 +82,4 @@ _Per-profile scoping is the **Profile IDs** field in the snippet editor shown ab
 | 2026-06-17 | Documented date/time/datetime format strings and defaults, tags and the tag filter, JSON import/export, the dictionary-conflict warning, and the per-snippet enable toggle, usage count, and live preview. |
 | 2026-06-17 | Removed unused screenshot placeholders. |
 | 2026-10-07 | v0.16.1: triggers match complete words only, longer overlapping triggers win, replacements are never re-matched, and placeholders expand only for applied matches. |
+| 2026-11-07 | v0.19.2: import and export failures show an error dialog; imports without Tags work. |

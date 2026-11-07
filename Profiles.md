@@ -44,6 +44,8 @@ When a profile matches, it can override any of these for the dictation:
 | Cleanup override | Force a specific cleanup level (None / Light / Medium / High) for this profile, independent of the preset's level. Leave unset to use the preset's level. |
 | Developer formatting override | Force developer-safe formatting on or off for this profile. Leave unset to use the preset's choice. |
 | Memory Recall (v0.18.0) | Which memory source this profile's prompt actions use: the global setting, Off, or one specific source. |
+| On-screen Context Override (v0.19.2) | Use global default, Enabled or Disabled for on-screen text as cleanup reference. See [[Text Cleanup|Text-Cleanup]]. |
+| Clipboard Context Override (v0.19.2) | Use global default, Enabled or Disabled for clipboard text as cleanup reference. |
 
 ![Additional per-profile controls: Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
 
@@ -115,6 +117,15 @@ The input-language override can carry an ordered list of language hints instead 
 
 **Memory Recall** chooses where this profile's prompt actions get remembered facts from: **Use the global memory setting** (the default, so existing profiles behave as before), **Off**, or one specific memory source such as File Memory. A specific source is the only one asked, even when global memory is off. If it is unavailable or its search fails, the prompt action fails and the dictation is kept in [[History]]. The choice covers the profile's prompt actions, spoken commands and its "process selected text" hotkey. See [[Memory|Memory#memory-recall-per-profile-v0180]].
 
+## Website matching and URL detection (v0.19.2)
+
+- **Unicode and punycode domains match.** A pattern saved as `bücher.test` matches `https://xn--bcher-kva.test` and the other way round, including subdomains and `*.` wildcards. IP addresses are compared as before.
+- **URL capture is more reliable.** Unicode addresses are decoded correctly, Chrome launched as `google-chrome` is recognized, the address bar is found with one accessibility query, a freshly started Chrome on KWin and Firefox's address bar both return a URL, and a URL-like field on the page is no longer mistaken for the address bar.
+- **Packaged Firefox, Fedora's Chromium and localhost.** Mozilla's packaged Firefox runs as `firefox-bin`, and Fedora's Chromium as `chromium-browse` / `chromium-browser`; both are now recognized as browsers, so their URLs are read. A local page shown as `localhost:19797/path` counts as a URL too.
+- **The right tab's URL.** Dictation always reads the address bar instead of a cache keyed on the window title, so two tabs with the same title no longer share a URL. If the window or tab changes while the URL is read, the URL is dropped rather than recorded against the wrong tab. The live-context view still uses the cache.
+- **Partial browser setup is reported.** If **Enable browser URL detection** can't write a Firefox profile's `user.js`, the panel names the profile and says to fix the folder's permissions and click the button again. A `user.js` with a UTF-8 BOM comes back byte for byte after setup and removal, and a file that isn't UTF-8 is left alone and listed as not reverted.
+- **Small windows.** The browser-setup buttons and **Install Window Calls extension** wrap inside an 800×600 window instead of running off the edge.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -135,3 +146,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-10-19 | v0.18.0: documented the per-profile Memory Recall choice. |
 | 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages; new screenshots. |
 | 2026-10-30 | v0.19.1: the Task and Language overrides show labels, Activation shows its state once, and Revert browser URL detection shows its result. |
+| 2026-11-07 | v0.19.2: reference context overrides, Unicode/punycode matching, packaged Firefox/Fedora Chromium/localhost URLs, per-tab URLs, partial browser-setup reporting and wrapping setup buttons. |

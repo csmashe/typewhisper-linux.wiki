@@ -200,6 +200,14 @@ The Cohere plugin adds cloud transcription (`cohere-transcribe-03-2026`) beside 
 
 xAI receives [[Dictionary]] terms as `keyterm` values in batch and live dictation, and Reson8 as phrases, with ordered language hints.
 
+## Provider fixes (v0.19.2)
+
+- **Smallest AI Pulse** with the language on Automatic failed with "Language 'multi' has not been enabled in this region". It now sends `language=auto`, and History shows the detected language. Streaming is unchanged.
+- **Qwen3 STT** with a chosen language put `<asr_text>` and leftover prompt text into the transcript (qwen3_asr_rs). Those are removed now, and the language you picked is reported.
+- **Gladia** deletes the job after a cancel, a poll error or a timeout, not only after success. While Gladia still reports the job queued or processing, the delete is retried in the background for up to 30 minutes.
+- **Cohere**, **Gemini** and **Cloudflare ASR**'s base Whisper model reported 0 seconds of audio for file transcriptions, **Google Cloud STT** reported billed time rounded up to whole seconds, and local **whisper.cpp** reported where the last speech ended. All of them now report the measured length of the audio.
+- **Parakeet CTC Vocabulary** refuses to activate when a `ModelDirectory` override has no `model.int8.onnx`, instead of reporting ready and failing on the first request.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -250,3 +258,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-10-12 | v0.17.0: Parakeet Ultra 0.6B, long-recording chunking and word timings for Sherpa, and verified, resumable Sherpa downloads. |
 | 2026-10-19 | v0.18.0: local engines in a recoverable worker process, quiet-audio recovery for Parakeet, dictionary terms for more cloud engines, AssemblyAI Universal-3.5 Pro and speaker labels, Speechmatics Standard/regions/automatic language, Cloudflare Whisper Turbo, and confirmed live completion for Gemini, Gladia, Soniox, Meta and xAI. |
 | 2026-10-25 | v0.19.0: added Qwen3-ASR, whisper.cpp language lists and Vulkan, Cohere Transcribe, and dictionary terms for xAI and Reson8. |
+| 2026-11-07 | v0.19.2: Smallest AI automatic language, Qwen3 STT markers, Gladia job cleanup, real durations for Cohere/Gemini/Cloudflare/Google Cloud STT/whisper.cpp, Parakeet CTC activation check. |

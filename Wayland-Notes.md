@@ -41,7 +41,7 @@ Profile matching by process name (for example `firefox`, `code`, `soffice.bin`) 
 
 `xdotool` is tried last on any session where it is installed, including Wayland. There it can only see XWayland windows, so on a native-Wayland surface it is a fallback rather than a real answer. It stays in the chain because a missing answer is worse than a partial one — but note that the detected process feeds more than [[Profiles]] matching: it also decides whether the target is treated as a terminal, how multi-line text is delivered, and whether paste goes out as `Ctrl+V` or `Ctrl+Shift+V`. On GNOME Wayland, installing the Window Calls extension is what actually fixes this.
 
-On GNOME Wayland there is no built-in way for an unprivileged app to ask "what's the active window." Install the user-level **Window Calls** GNOME Shell extension from <https://extensions.gnome.org/extension/4974/window-calls/> (the [[Profiles]] section has an **Install Window Calls extension** button that opens this page when the extension is missing), then restart TypeWhisper — no logout required.
+On GNOME Wayland there is no built-in way for an unprivileged app to ask "what's the active window." Install the user-level **Window Calls** GNOME Shell extension from <https://extensions.gnome.org/extension/4724/window-calls/> (the [[Profiles]] section has an **Install Window Calls extension** button that opens this page when the extension is missing), then restart TypeWhisper — no logout required. Before v0.19.2 the button opened Window Calls Extended (4974) instead. Both give active-window detection, but only Window Calls has the window geometry the learned-correction toast uses to appear on the monitor you corrected in.
 
 Without the extension, GNOME Wayland users can still use URL-only profile rules and any global (no-match) profile, but app-name matching will not fire.
 
@@ -100,3 +100,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | 2026-06-17 | Initial version. |
 | 2026-06-23 | v0.10.0: global-hotkey keyboard access is now granted by a keyboard-scoped `uaccess` udev rule (immediate, no logout) instead of `input`-group membership. |
 | 2026-09-07 | v0.13.1: `xdotool` is no longer part of the Wayland typing chain (XTEST reaches only XWayland and can report false success), and the X11-only rows are labelled as such. |
+| 2026-11-07 | v0.19.2: the Window Calls link points at extension 4724; Window Calls Extended lacks the geometry the toast uses. |

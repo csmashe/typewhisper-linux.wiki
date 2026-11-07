@@ -263,6 +263,10 @@ The API's history listing includes successful results; failed recovery entries a
 
 `POST /v1/text/process` runs transcript text through profile matching and the dictation pipeline without recording, inserting or adding to history, and without counting toward usage statistics. Enabled post-processing plugins still run, so a Script Runner script or similar plugin acts on the text as it would after a dictation. Send JSON `{"text": "...", "language": "en"}` (`language` optional, `auto` or a BCP-47 tag). To choose the profile, add `app_process` and `url` to match as if that app or site were focused, or `profile_id` to use one profile directly. The reply has `text` (final), `raw_text`, `language`, `profile_id`, `profile_name`, `cleanup_level`, `engine`, `model`, `steps` (each with `name`, `milliseconds`, `changed`, `succeeded`) and `llm_calls` (each with `stage`, `provider`, `model`, `ran_locally`, `succeeded`). A missing body gets `400` with `Missing JSON body`, malformed JSON `400` with `Invalid JSON body`, missing or blank `text` `400` with `Missing required field: text`, and an invalid language `400` with reason `invalid_language_selection`. Other failures carry a `reason`: `404 profile_not_found` (unknown `profile_id`), `409 processing_failed` (for example a disabled profile or an unavailable prompt action), `501 not_supported` and `502 provider_failed` (a provider request failed).
 
+## Turning the API off (v0.19.2)
+
+Switching **Enable local API** off used to freeze the window, with the switch stuck on On. Starting and stopping the API now runs in the background, one change at a time, so the window stays responsive even while a request is still running; changing the port works the same way. The `/docs` page now uses `typewhisper-cli` in its examples, points at **Settings → General → Services**, and explains how `language` and language hints combine for each request type.
+
 ## Related pages
 
 - [[General settings|General-Settings]] — enable the API, set the port, and configure the bearer token.
@@ -285,3 +289,4 @@ The API's history listing includes successful results; failed recovery entries a
 | 2026-10-04 | v0.16.0: documented the recorder routes, the Sherpa file-transcription fix, the auto-language fallback, and acoustic dictionary boosting on API transcriptions. |
 | 2026-10-07 | v0.16.1: `supports_translation` on `/v1/models` and the `translation_unsupported` refusal. |
 | 2026-10-25 | v0.19.0: added POST /v1/text/process. |
+| 2026-11-07 | v0.19.2: turning the API off no longer freezes the window; /docs corrected. |

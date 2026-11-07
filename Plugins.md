@@ -110,6 +110,10 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 
 `typewhisper --page plugin:<id>` opens this page at that plugin (for example `plugin:com.typewhisper.openai`) and expands its settings when it is enabled; a disabled plugin is shown on the **Disabled** tab. New bundled plugin: **GitHub Copilot** ([[LLM Providers|LLM-Providers]]).
 
+## Validate in settings panels (v0.19.2)
+
+After **Validate**, a settings panel no longer shows every control twice (for example two API-key boxes), and a failed validation keeps its error on screen instead of reverting to "Edit the values below and click Save.".
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -136,3 +140,4 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 | 2026-10-19 | v0.18.0: summary of the plugin changes. |
 | 2026-10-25 | v0.19.0: added --page plugin:<id> and GitHub Copilot. |
 | 2026-10-30 | v0.19.1: the online plugin registry is removed; plugins ship bundled only. |
+| 2026-11-07 | v0.19.2: no duplicate controls after Validate; validation errors stay visible. |

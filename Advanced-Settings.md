@@ -104,6 +104,10 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 
 **Spoken feedback provider** can use **Smallest AI** Lightning voices ([[Other Plugins|Other-Plugins]]). The Linux system voice and its default-voice entry are now translated.
 
+## Reference context (v0.19.2)
+
+**Use on-screen text** and **Use clipboard text** give Medium and High cleanup a short snippet of the focused field and nearby labels, or your clipboard text, as spelling reference for names and identifiers. Both are off by default; password fields are never read, and with a cloud provider the text is sent to it. Profiles can override each one. See [[Text Cleanup|Text-Cleanup]] for the limits and how the text is framed.
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -123,3 +127,4 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 | 2026-10-12 | v0.17.0: the setting is now "Auto-unload idle models" and also releases the Gemma 4 (Local) text model, which stays ready and loads again on the next request. |
 | 2026-10-19 | v0.18.0: documented the opt-in local diagnostic log. |
 | 2026-10-25 | v0.19.0: noted the Smallest AI voice and translated system voice name. |
+| 2026-11-07 | v0.19.2: added the Reference context switches. |
