@@ -143,6 +143,10 @@ Medium and High cleanup can look at what you see. Under **Advanced → Reference
 - Each [[profile|Profiles]] can override either source (Use global default, Enabled, Disabled). In browsers the capture waits for the URL match, so a website profile can turn a source off before anything is read.
 - With a cloud LLM provider, the captured text is sent to that provider. With prompt provenance capture on, the [[History]] **Inspect** panel shows it inside the exact prompt.
 
+## Screen reference from Firefox textareas (v0.19.3)
+
+With **Use on-screen text** on, dictating into an ordinary Firefox textarea sent no screen text, because the focused-field lookup used a match rule at-spi2-atk never matches and the fallback walk ran out of nodes in the browser chrome. The focused textarea is now found in one call.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — prompt actions, provider overrides, and the prompt palette.
@@ -164,3 +168,4 @@ Medium and High cleanup can look at what you see. Under **Advanced → Reference
 | 2026-09-11 | v0.14.1: added the microphone spoken-formatting strategy, regional spelling, short-utterance punctuation, and Filler Words plugin. |
 | 2026-09-13 | v0.15.1: clarified bounded retries, selected-provider refusal, and optional Light fallback. |
 | 2026-11-07 | v0.19.2: added screen and clipboard reference context for Medium and High cleanup. |
+| 2026-11-17 | v0.19.3: screen reference works in Firefox textareas. |

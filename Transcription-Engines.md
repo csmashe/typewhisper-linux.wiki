@@ -208,6 +208,10 @@ xAI receives [[Dictionary]] terms as `keyterm` values in batch and live dictatio
 - **Cohere**, **Gemini** and **Cloudflare ASR**'s base Whisper model reported 0 seconds of audio for file transcriptions, **Google Cloud STT** reported billed time rounded up to whole seconds, and local **whisper.cpp** reported where the last speech ended. All of them now report the measured length of the audio.
 - **Parakeet CTC Vocabulary** refuses to activate when a `ModelDirectory` override has no `model.int8.onnx`, instead of reporting ready and failing on the first request.
 
+## AssemblyAI model after saving settings (v0.19.3)
+
+Saving AssemblyAI's plugin settings could switch dictation to Universal-3.5 Pro while Settings, `/v1/status` and the Default model still said Universal-2, because the open settings panel kept the model from when it was opened. The Plugins page now re-reads the open plugin's settings when shown (unsaved edits are kept), and the next dictation reloads the active model if a plugin changed its selection. The local whisper.cpp and sherpa-onnx provider names and Speechmatics' language choices now follow the interface language.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -259,3 +263,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-10-19 | v0.18.0: local engines in a recoverable worker process, quiet-audio recovery for Parakeet, dictionary terms for more cloud engines, AssemblyAI Universal-3.5 Pro and speaker labels, Speechmatics Standard/regions/automatic language, Cloudflare Whisper Turbo, and confirmed live completion for Gemini, Gladia, Soniox, Meta and xAI. |
 | 2026-10-25 | v0.19.0: added Qwen3-ASR, whisper.cpp language lists and Vulkan, Cohere Transcribe, and dictionary terms for xAI and Reson8. |
 | 2026-11-07 | v0.19.2: Smallest AI automatic language, Qwen3 STT markers, Gladia job cleanup, real durations for Cohere/Gemini/Cloudflare/Google Cloud STT/whisper.cpp, Parakeet CTC activation check. |
+| 2026-11-17 | v0.19.3: AssemblyAI keeps the selected model after saving its settings; localized local provider names. |

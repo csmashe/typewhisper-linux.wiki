@@ -95,6 +95,13 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 - A search or app filter that hides every entry says "No matching recordings." instead of "No recordings yet.".
 - When the speech provider refuses **Read aloud**, the row says "Could not read aloud. Check the speech provider and voice in Advanced." with the provider's error, instead of silently going back to idle.
 
+## Correction learning fixes (v0.19.3)
+
+- A fix typed right after dictating in native-Wayland Firefox is learned even when the trailing space lands after TypeWhisper reads the field.
+- Clicking **Undo** on the learned-correction toast no longer takes AT-SPI focus, so the next dictation still learns.
+- The toast stays on its monitor after Undo, and for `GDK_SCALE=2` GTK apps on X11 it anchors to the window's real frame instead of GTK's scaled field position.
+- Records store the profile id, so **Retry** finds the profile after it is renamed.
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -118,3 +125,4 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 | 2026-09-13 | v0.15.1: documented failure entries, Retry, clipboard delivery, and the new 30-day recovery-audio default. |
 | 2026-10-04 | v0.16.0: documented Read aloud / Stop reading, the read-last-transcription shortcut, and selection mode with select-all, export and bulk delete. |
 | 2026-11-07 | v0.19.2: export failures show an error dialog, "No matching recordings." for empty searches, and Read aloud failures are explained. |
+| 2026-11-17 | v0.19.3: correction learning after a late trailing space or Undo, toast placement, and retry by profile id. |

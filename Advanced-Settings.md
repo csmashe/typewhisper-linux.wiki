@@ -108,6 +108,10 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 
 **Use on-screen text** and **Use clipboard text** give Medium and High cleanup a short snippet of the focused field and nearby labels, or your clipboard text, as spelling reference for names and identifiers. Both are off by default; password fields are never read, and with a cloud provider the text is sent to it. Profiles can override each one. See [[Text Cleanup|Text-Cleanup]] for the limits and how the text is framed.
 
+## Spoken feedback provider (v0.19.3)
+
+With no system voice installed (espeak-ng, espeak or speech-dispatcher), the **Spoken feedback** provider picker was greyed out, so you couldn't switch to a working provider such as Supertonic. The picker is now enabled whenever there is more than one provider. The on/off switch and the voice picker still depend on the selected provider being usable, and they update as soon as you choose one.
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -128,3 +132,4 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 | 2026-10-19 | v0.18.0: documented the opt-in local diagnostic log. |
 | 2026-10-25 | v0.19.0: noted the Smallest AI voice and translated system voice name. |
 | 2026-11-07 | v0.19.2: added the Reference context switches. |
+| 2026-11-17 | v0.19.3: the spoken feedback provider can be changed when the system voice is unavailable. |

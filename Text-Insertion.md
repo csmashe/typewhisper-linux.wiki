@@ -85,6 +85,14 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 - **Recent Transcriptions on KDE.** After the palette closed, KWin focused TypeWhisper's main window and the pick was only copied. TypeWhisper now asks KWin to re-activate the window the palette was opened over, and falls back to the clipboard if that window can't be confirmed.
 - **Clipboard restore.** Plain text copied from a native GTK app on KDE (which lists `SAVE_TARGETS`) or from an Xwayland app on GNOME (which lists `TARGETS`) is restored after a paste again. HTML, images and file lists still block the restore.
 
+## Hyprland XWayland, non-ASCII Direct typing and rich clipboards (v0.19.3)
+
+- **XWayland apps on Hyprland.** XWayland ignores the keymap `wtype` uploads, so dictating into an XWayland window (GTK3, GTK4, JetBrains IDEs and others) typed garbage such as `123452678` or nothing, and History still said Typed or Pasted. Before trying `wtype`, TypeWhisper now asks `hyprctl activewindow -j` whether the focused window is XWayland. If it is, `wtype` is skipped and `ydotool` types or pastes. With `wtype` as the only backend, Auto copies the text to the clipboard and suggests setting up `ydotool`, and Direct typing fails instead of typing garbage. Native Wayland windows still use `wtype`.
+- **Paste shortcut through ydotool first.** GTK3 native-Wayland windows drop `wtype`'s Ctrl+V while `wtype` exits 0, so Auto reported Pasted with an empty field. When `ydotool` is usable, the paste shortcut now goes through it first; `wtype` stays the fallback for pasting and stays first for typing.
+- **Direct typing with only ydotool.** `ydotool` types only the US keymap and drops accents, dashes and CJK while reporting success. Under an explicit **Direct typing** choice, such text no longer goes to `ydotool`. If `wtype` (or `xdotool` on X11) can't type it either, TypeWhisper types nothing, copies the full text to the clipboard without pasting, and the notice suggests Ctrl+V or switching the app to Auto or Clipboard paste. History records CopiedToClipboard. Spoken commands on such a chain insert the finished result instead of streaming it.
+- **Rich clipboard kept on X11.** Auto and Clipboard paste used to leave only the dictated text on the clipboard when you had copied formatted text (for example HTML from a browser). On X11 TypeWhisper now captures every format (up to 16 MB) before pasting and restores them all afterwards. The restored clipboard is owned by TypeWhisper until something else is copied or the app quits, unless a clipboard manager keeps it. Wayland (`wl-copy`) serves one type only and is unchanged.
+- **Prompt hotkey results.** Running a saved prompt from its hotkey and clicking into another window while the LLM worked pasted the result into that window. The hotkey now records the compositor's window and checks it again before pasting, as dictation does; if focus moved, the result is copied to the clipboard with a warning.
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — typing backend selection and Wayland setup.
@@ -105,3 +113,4 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 | 2026-10-19 | v0.18.0: insertions are serialized, and the recent-transcriptions palette follows per-app rules. |
 | 2026-10-30 | v0.19.1: the ydotool probe-failure advice points at setup, and GTK plain-text clipboards are restored after a Wayland paste. |
 | 2026-11-07 | v0.19.2: Unicode-safe Auto typing and streamed commands with ydotool and xdotool, focus-moved checks, the KDE recent-palette focus return, and the SAVE_TARGETS/TARGETS clipboard restore. |
+| 2026-11-17 | v0.19.3: wtype skipped for Hyprland XWayland windows, ydotool-first paste, non-ASCII Direct typing on ydotool-only chains, the X11 rich clipboard restore and the prompt hotkey focus check. |

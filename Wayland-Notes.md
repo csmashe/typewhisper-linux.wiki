@@ -83,6 +83,11 @@ gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
 
 If `gnome-extensions enable` reports that the extension does not exist right after installation, log out and back in so GNOME Shell reloads system extensions, then run the enable command again. Restart TypeWhisper after the extension is loaded. See [[Desktop integration|Desktop-Integration]] for more on the tray.
 
+## Hyprland changes (v0.19.3)
+
+- `wtype` is skipped for XWayland windows, detected with `hyprctl activewindow -j`, because XWayland ignores its keymap. See [[Text Insertion|Text-Insertion]].
+- The global hotkey comes back after unlocking hyprlock, which never reports its lock state to logind. See [[Global Hotkeys|Global-Hotkeys]].
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — activation modes and the evdev backend.
@@ -101,3 +106,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | 2026-06-23 | v0.10.0: global-hotkey keyboard access is now granted by a keyboard-scoped `uaccess` udev rule (immediate, no logout) instead of `input`-group membership. |
 | 2026-09-07 | v0.13.1: `xdotool` is no longer part of the Wayland typing chain (XTEST reaches only XWayland and can report false success), and the X11-only rows are labelled as such. |
 | 2026-11-07 | v0.19.2: the Window Calls link points at extension 4724; Window Calls Extended lacks the geometry the toast uses. |
+| 2026-11-17 | v0.19.3: Hyprland XWayland typing and the hyprlock hotkey fix. |

@@ -127,6 +127,10 @@ See [[Prompts & AI Actions|Prompts]] for **Default LLM (cleanup and prompts)**. 
 
 With no saved OpenCode credential, the OpenCode Zen provider said "Login status cannot be checked safely". It now says there is no saved OpenCode Zen credential and that keyless free use doesn't accept TypeWhisper's tool-free requests (OpenCode's free tier refuses requests that deny every tool, which TypeWhisper needs for isolation). Save a credential with `opencode auth login` to use it.
 
+## Gemma 4 model download (v0.19.3)
+
+Choosing a Gemma 4 model that wasn't downloaded yet and clicking **Save** failed with "Settings could not be saved": Save waited for the multi-gigabyte download, hit the host's 5-second limit for settings calls, and left a partial file. **Save** now only records the model you picked. Click **Download and load model** to download (or resume) the selected model, verify it and load it; it shows progress and can be cancelled, and a cancelled download resumes next time. A model that is already downloaded still loads on first use after Save.
+
 ## Related pages
 
 - [[Prompts]] — prompt actions, provider overrides, and the prompt palette that LLM providers drive.
@@ -199,3 +203,4 @@ Changes in v0.17.0:
 | 2026-10-25 | v0.19.0: added GitHub Copilot, the new ChatGPT sign-in, Mistral text, OpenRouter refresh and the Default LLM pointer. |
 | 2026-10-30 | v0.19.1: Codex 0.147+ requirement and the settings-rejected message, current OpenCode login names, Copilot hiding the gh login. |
 | 2026-11-07 | v0.19.2: GitHub Copilot accepts enabled models again; OpenCode explains a missing credential. |
+| 2026-11-17 | v0.19.3: Gemma 4 downloads moved to a Download and load model button. |

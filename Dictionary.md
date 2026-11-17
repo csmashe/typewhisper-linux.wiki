@@ -121,6 +121,10 @@ xAI and Reson8 now receive dictionary terms during dictation; see [[Transcriptio
 
 The Dictionary page scrolls like the other settings pages, so the Original / Replacement boxes and **+ Add** are reachable in a 1280×800 window. The entry list keeps its own scrolling. In a narrow window (800×600) each entry row stacks its name, badges and actions, so **Delete** stays reachable.
 
+## Localized badges (v0.19.3)
+
+The type and priority badges on each entry follow the interface language: German shows **Begriff** / **Korrektur** and **Priorität 2** instead of Term / Correction and Priority 2.
+
 ## Related pages
 
 - [[History]] — where correction suggestions are generated and auto-learned into the dictionary.
@@ -147,3 +151,4 @@ The Dictionary page scrolls like the other settings pages, so the Original / Rep
 | 2026-10-19 | v0.18.0: whole dictionary terms for OpenAI, Gemini, Gladia, Speechmatics, Cloudflare Turbo, and opt-in ElevenLabs and AssemblyAI, with each engine's limits. |
 | 2026-10-25 | v0.19.0: added Suggest aliases, Handy and Wispr Flow import, and terms for xAI and Reson8. |
 | 2026-11-07 | v0.19.2: the page scrolls so the add form is reachable, and entry rows stack in a narrow window. |
+| 2026-11-17 | v0.19.3: entry badges follow the interface language. |

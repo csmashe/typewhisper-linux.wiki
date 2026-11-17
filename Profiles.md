@@ -126,6 +126,12 @@ The input-language override can carry an ordered list of language hints instead 
 - **Partial browser setup is reported.** If **Enable browser URL detection** can't write a Firefox profile's `user.js`, the panel names the profile and says to fix the folder's permissions and click the button again. A `user.js` with a UTF-8 BOM comes back byte for byte after setup and removal, and a file that isn't UTF-8 is left alone and listed as not reverted.
 - **Small windows.** The browser-setup buttons and **Install Window Calls extension** wrap inside an 800×600 window instead of running off the edge.
 
+## Browser URL setup messages (v0.19.3)
+
+- If a Firefox profile's `user.js` isn't UTF-8 (for example UTF-16), **Enable browser URL detection** now says the file was left unchanged and needs to be saved as UTF-8, instead of telling you to check that the folder is writable. A UTF-16 `user.js` is no longer counted as enabled, since Firefox can't read it.
+- The status after Enable or Revert, the confirmation dialogs' step lists, and the revert summary (removed launchers, cleaned and skipped Firefox profiles) are shown in the interface language, and a shown result rewords itself when you switch language. File and profile names stay literal.
+- Built-in profile names follow the interface language unless you renamed them. History records store the profile id, so retrying a dictation still uses its profile after a rename.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -147,3 +153,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-10-25 | v0.19.0: the editor stacks each setting's value under its label so it fits narrow windows and longer languages; new screenshots. |
 | 2026-10-30 | v0.19.1: the Task and Language overrides show labels, Activation shows its state once, and Revert browser URL detection shows its result. |
 | 2026-11-07 | v0.19.2: reference context overrides, Unicode/punycode matching, packaged Firefox/Fedora Chromium/localhost URLs, per-tab URLs, partial browser-setup reporting and wrapping setup buttons. |
+| 2026-11-17 | v0.19.3: non-UTF-8 user.js message, localized browser setup and revert results, localized built-in profile names. |

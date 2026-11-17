@@ -34,6 +34,10 @@ Recordings can also be started and stopped from the [[HTTP API|HTTP-API#recorder
 
 > Pausing media playback while you record is a **dictation** setting, not a Recorder control — see [[Dictation]].
 
+## Status while saving (v0.19.3)
+
+When a session stops (including at the one-hour cap) or pauses, the Recorder now reports `saving` (or `paused`) as soon as the stop is accepted, with the duration frozen, instead of `recording` for the 10–45 seconds it takes to write an hour of audio. The real length replaces the frozen value once the WAV is ready, and the Record button switches back at the same moment. A pause that fails to finalize now ends the session as failed and releases the microphone ("Could not save recording."), instead of later saving a "completed" recording with that segment missing.
+
 ## Related pages
 
 - [[File transcription|File-Transcription]] — import existing audio files instead of recording new ones.
@@ -52,3 +56,4 @@ Recordings can also be started and stopped from the [[HTTP API|HTTP-API#recorder
 | 2026-07-27 | v0.13.0: noted collision-safe atomic capture writes and the new save-failure statuses. |
 | 2026-09-07 | v0.13.1: separated the "no transcript" and "transcription failed" statuses and noted the owner-only recordings directory. |
 | 2026-10-04 | v0.16.0: documented pause/resume (paused time excluded from the timer and the 60-minute limit), in-app playback, and the recorder API routes. |
+| 2026-11-17 | v0.19.3: saving and paused states reported as soon as a stop or pause is accepted; failed pauses end the session. |

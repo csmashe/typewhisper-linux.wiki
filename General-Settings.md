@@ -66,6 +66,10 @@ The interface, and every bundled plugin, is available in **日本語** and **简
 
 A language change now also updates status lines that were worked out once (the CLI install status and the **Local API** status on this page, the browser status on [[Profiles]], the Plugins summary and cards, the spoken-feedback provider on [[Advanced Settings|Advanced-Settings]]) and plugin settings and descriptions, without a restart. The Local API status is translated too.
 
+## Switching the interface language (v0.19.3)
+
+Switching the language now also updates text that used to stay in the old language: generated names, wizard choices, vocabulary pack headings, plugin settings editors, setup and status messages, microphone test results, the Automatic microphone label, backup and export results, file-picker titles, helper windows and accessibility labels. Unsaved plugin settings and prompt or profile drafts survive the switch. Built-in prompt and profile names follow the language unless you renamed them, including the prompt names spoken commands match. The desktop file dialog itself follows the system locale.
+
 ## Related pages
 
 - [[HTTP API|HTTP-API]] — endpoints, request fields, and limitations.
@@ -84,3 +88,4 @@ A language change now also updates status lines that were worked out once (the C
 | 2026-06-19 | Interface Language now ships and live-switches (Auto/English/Deutsch/Español/Русский) — updated the Language section for v0.9.0. |
 | 2026-09-07 | v0.13.1: renamed the CLI client to `typewhisper-cli`, noted that it now ships on `PATH` in the `.deb`/`.rpm` and that Install refuses foreign launchers, and added the owner-only Unix socket alongside the loopback TCP endpoint. |
 | 2026-10-25 | v0.19.0: added 日本語 and 简体中文, the Traditional Chinese fallback on Auto, the CJK font note, and live updating of status lines and plugin text. |
+| 2026-11-17 | v0.19.3: a language switch updates generated names, status messages and plugin settings. |

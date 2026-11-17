@@ -43,6 +43,11 @@ The desktop install script publishes the app, installs it under the user profile
 
 The tray check used to run only at startup. If the tray host went away later (a panel restart, or the StatusNotifier watcher exiting), closing the window still hid it, leaving no tray icon and no taskbar entry. The tray is now checked again when you close the window: with a tray, the window hides as before; without one, the app quits. The tray hint on [[General Settings|General-Settings]] follows the change too.
 
+## Openbox workspaces and SIGTERM (v0.19.3)
+
+- On Openbox and other X11 window managers without `_NET_WM_STATE_STICKY`, the recording overlay, live text window and learned-correction toast stayed on the first workspace. They now also ask for all desktops through `_NET_WM_DESKTOP`.
+- Stopping TypeWhisper with SIGTERM (`kill`, logout) in Automatic microphone mode left a `pactl subscribe` process behind each time. A SIGTERM handler now stops it.
+
 ## Related pages
 
 - [[Installation]] — install formats and the desktop install script.
@@ -60,3 +65,4 @@ The tray check used to run only at startup. If the tray host went away later (a 
 | 2026-10-19 | v0.18.0: tray Paste/Copy Last Transcription, and the `TYPEWHISPER_TRANSCRIPTION_WORKER` variable. |
 | 2026-10-25 | v0.19.0: added typewhisper --page. |
 | 2026-11-07 | v0.19.2: close to tray quits when the tray host has gone away. |
+| 2026-11-17 | v0.19.3: overlay windows on every Openbox workspace; no leftover pactl after SIGTERM. |

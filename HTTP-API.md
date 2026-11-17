@@ -267,6 +267,22 @@ The API's history listing includes successful results; failed recovery entries a
 
 Switching **Enable local API** off used to freeze the window, with the switch stuck on On. Starting and stopping the API now runs in the background, one change at a time, so the window stays responsive even while a request is still running; changing the port works the same way. The `/docs` page now uses `typewhisper-cli` in its examples, points at **Settings → General → Services**, and explains how `language` and language hints combine for each request type.
 
+## Translate refusals and provider failures (v0.19.3)
+
+- `POST /v1/transcribe` and `/v1/transcribe/local-file` with `task=translate` on an engine that can't translate now return `400 {"reason":"translation_unsupported"}` before any audio is uploaded. Before, Smallest AI, Reson8, Cloudflare, Cohere and Gladia returned 500, and Deepgram, Speechmatics, AssemblyAI, ElevenLabs and Google STT quietly returned an untranslated transcription. A model's own `supports_translation` still takes priority.
+- A transcription provider failure on those routes returns the provider's message with a `reason` instead of `500 Internal server error`:
+
+| Provider failure | Response |
+| --- | --- |
+| Unreachable, timed out, provider 5xx | `503` `provider_unavailable` |
+| Rate limited | `503` `provider_rate_limited` |
+| Not configured | `503` `provider_not_configured` |
+| 401 / 403 | `502` `provider_authentication_failed` |
+| 400 / 413 | `502` `provider_rejected_request` |
+| Anything else | `502` `provider_failed` |
+
+- `GET /v1/recorder/status` reports `saving` as soon as a stop is accepted, with the duration frozen, instead of `recording` while the WAV is written. See [[Recorder]].
+
 ## Related pages
 
 - [[General settings|General-Settings]] — enable the API, set the port, and configure the bearer token.
@@ -290,3 +306,4 @@ Switching **Enable local API** off used to freeze the window, with the switch st
 | 2026-10-07 | v0.16.1: `supports_translation` on `/v1/models` and the `translation_unsupported` refusal. |
 | 2026-10-25 | v0.19.0: added POST /v1/text/process. |
 | 2026-11-07 | v0.19.2: turning the API off no longer freezes the window; /docs corrected. |
+| 2026-11-17 | v0.19.3: translation_unsupported for engines that can't translate, provider failure codes, and the recorder saving state. |

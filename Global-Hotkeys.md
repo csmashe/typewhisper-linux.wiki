@@ -125,6 +125,10 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 - A dictation hotkey saved as **Ctrl+Shift+F9** is kept at startup. Before, startup took it for the old upstream default and reset it to Ctrl+Shift+Space. A blank hotkey still gets Ctrl+Shift+Space.
 - When the wizard changes the dictation hotkey, **Shortcuts** shows the new chord straight away, without overwriting a chord you typed but haven't applied.
 
+## Hotkey after unlocking hyprlock (v0.19.3)
+
+On Hyprland, locking with hyprlock and unlocking again left the global hotkey dead until TypeWhisper restarted. hyprlock never sets logind's `LockedHint` or calls `unlock-session`, so the lock signal blocked input for good. TypeWhisper still blocks input as soon as a lock is requested, then re-reads `LockedHint` about 3 seconds later. If the locker hasn't confirmed the lock, input comes back, which means the hotkey works again while the screen is still locked. Lockers that set `LockedHint` (GNOME, KDE) keep the hotkey blocked for the whole lock. Every block and re-enable is logged. On older builds, `on_unlock_cmd = loginctl unlock-session` in `hypridle.conf` works around it.
+
 ## Related pages
 
 - [[Dictation]] — activation modes for the main dictation hotkey.
@@ -149,3 +153,4 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 | 2026-10-19 | v0.18.0: the Paste last transcription shortcut. |
 | 2026-10-25 | v0.19.0: added the shortcut recorder. |
 | 2026-11-07 | v0.19.2: Ctrl+Alt+F1–F12 refused, collision messages, Ctrl+Shift+F9 kept at startup, and Shortcuts follows the wizard. |
+| 2026-11-17 | v0.19.3: the hotkey comes back after unlocking hyprlock. |

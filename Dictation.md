@@ -179,6 +179,13 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 - **Audio ducking.** A ducked stream that ends during dictation no longer logs three restore errors with pactl 16 on PipeWire.
 - **A failed capture stop.** If stopping the microphone capture failed, the session never finished, the [[HTTP API|HTTP-API]] reported `in_progress` forever and History recovery stayed blocked. The dictation now ends as failed with the usual failure feedback, and the next one works.
 
+## Microphone and audio fixes (v0.19.3)
+
+- **Microphone removed mid-recording.** Unplugging a USB mic, a Bluetooth headset dropping, or a setup with `node.dont-fallback` left TypeWhisper stuck in Recording with the window and CLI unresponsive. The capture stream is now aborted instead of stopped, which returns immediately and keeps the partial recording.
+- **Automatic microphone preview.** With **Automatic (follow system default)**, the live preview kept closing and reopening its own stream several times a second, because its own stream changes triggered the default-device watcher. Only default-source changes and devices being added or removed reopen it now.
+- **Reduce other audio while recording.** After a PulseAudio or PipeWire restart during dictation, a new stream from another app could get a ducked stream's id and receive its old volume. Ducking now records the audio server's cookie and drops saved volumes that belong to an earlier server.
+- **Transform Selection with no speech.** whisper.cpp could hear quiet or very short command audio as `[BLANK_AUDIO]` or `[Music]`, and that marker was sent to the LLM as the command. A command made only of bracketed non-speech markers is now treated as empty: you get "The transform command returned no text." and the selection is unchanged.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -209,3 +216,4 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 | 2026-10-25 | v0.19.0: added local model cards, the full per-engine language list, and live cleanup while recording. |
 | 2026-10-30 | v0.19.1: media pause works per player instance. |
 | 2026-11-07 | v0.19.2: the KDE overlay drag is saved, the learned-correction toast keeps focus away and follows your monitor on GNOME, a new default microphone is picked up during the preview, ducking restore errors, and a failed capture stop ends the session. |
+| 2026-11-17 | v0.19.3: microphone removal no longer freezes the recorder, the Automatic preview stops reopening, ducking ignores streams from a restarted audio server, and Transform Selection ignores [BLANK_AUDIO]. |

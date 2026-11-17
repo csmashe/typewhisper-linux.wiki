@@ -155,6 +155,18 @@ Update to v0.19.2. Switching **Enable local API** off deadlocked the window; the
 
 Ctrl+Alt+F1–F12 switch the Linux virtual terminal; press Ctrl+Alt+F1, F2 or F7 (depending on your distribution) to get back to the desktop. Since v0.19.2 TypeWhisper refuses these chords as shortcuts and stops binding saved ones. See [[Global Hotkeys|Global-Hotkeys]].
 
+## The hotkey stops working after unlocking hyprlock
+
+Update to v0.19.3: the hotkey comes back about 3 seconds after a hyprlock lock request. On older builds, add `on_unlock_cmd = loginctl unlock-session` to `hypridle.conf`. See [[Global Hotkeys|Global-Hotkeys]].
+
+## TypeWhisper freezes after the microphone is unplugged
+
+Update to v0.19.3. Removing the only microphone mid-recording left the app stuck in Recording; the partial recording is now kept and the app stays responsive. See [[Dictation]].
+
+## Garbage or nothing appears in XWayland apps on Hyprland
+
+`wtype` can't type into XWayland windows. Update to v0.19.3 and set up `ydotool`; TypeWhisper skips `wtype` for those windows. See [[Text Insertion|Text-Insertion]].
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — the Wayland-specific causes behind most of these symptoms.
@@ -181,3 +193,4 @@ Ctrl+Alt+F1–F12 switch the Linux virtual terminal; press Ctrl+Alt+F1, F2 or F7
 | 2026-10-19 | v0.18.0: worker CPU fallback and pause, the microphone test, the umask fix for Authenticated CLIs, and the support report and diagnostic log for issues. |
 | 2026-10-30 | v0.19.1: Authenticated CLIs showing Ready but failing every request. |
 | 2026-11-07 | v0.19.2: missing non-ASCII characters with ydotool or xdotool, the local API switch freeze, and Ctrl+Alt+F-key shortcuts. |
+| 2026-11-17 | v0.19.3: the hyprlock hotkey, the mic-removal freeze, and wtype in Hyprland XWayland apps. |

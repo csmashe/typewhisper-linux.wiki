@@ -131,6 +131,11 @@ Picking another provider for a prompt whose saved provider is gone (shown as "(u
 
 When a provider refuses a prompt action with HTTP 402 (credits used up) or an authentication or permission error, the app no longer retries the same request as a batch request; the error shows right away, and on GNOME the warning opens on top of the app you were in instead of behind it.
 
+## Prompt hotkeys and language (v0.19.3)
+
+- A result from a prompt hotkey is copied to the clipboard, with a warning, when focus moved to another window while the LLM worked, instead of being pasted there. See [[Text Insertion|Text-Insertion]].
+- Built-in prompt names follow the interface language unless you renamed them, including the names spoken commands match.
+
 ## Related pages
 
 - [[LLM providers|LLM-Providers]] — the providers prompt actions and cleanup run against.
@@ -156,3 +161,4 @@ When a provider refuses a prompt action with HTTP 402 (credits used up) or an au
 | 2026-10-07 | v0.16.1: a selected model the provider no longer offers is reported by name. |
 | 2026-10-25 | v0.19.0: added Default LLM. |
 | 2026-11-07 | v0.19.2: replacing an unavailable provider no longer crashes; credit refusals are not sent twice. |
+| 2026-11-17 | v0.19.3: prompt hotkey focus check and localized built-in prompt names. |
