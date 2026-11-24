@@ -102,6 +102,11 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 - The toast stays on its monitor after Undo, and for `GDK_SCALE=2` GTK apps on X11 it anchors to the window's real frame instead of GTK's scaled field position.
 - Records store the profile id, so **Retry** finds the profile after it is renamed.
 
+## Retention and reference flags (v0.19.4)
+
+- A kept entry no longer loses its recording when retention purges an older entry that shared the same audio file. See [[Advanced settings|Advanced-Settings]].
+- The screen and clipboard reference flags (`ScreenContextApplied`, `ClipboardContextApplied`) are set only when a cleanup request carrying them reached the provider. Before, turning off the LLM provider mid-recording made cleanup fall back to Light without a request, yet the entry still said the references were applied. See [[Text Cleanup|Text-Cleanup]].
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -126,3 +131,4 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 | 2026-10-04 | v0.16.0: documented Read aloud / Stop reading, the read-last-transcription shortcut, and selection mode with select-all, export and bulk delete. |
 | 2026-11-07 | v0.19.2: export failures show an error dialog, "No matching recordings." for empty searches, and Read aloud failures are explained. |
 | 2026-11-17 | v0.19.3: correction learning after a late trailing space or Undo, toast placement, and retry by profile id. |
+| 2026-11-24 | v0.19.4: shared recordings survive retention, and the reference flags reflect what cleanup actually sent. |

@@ -93,6 +93,11 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 - **Rich clipboard kept on X11.** Auto and Clipboard paste used to leave only the dictated text on the clipboard when you had copied formatted text (for example HTML from a browser). On X11 TypeWhisper now captures every format (up to 16 MB) before pasting and restores them all afterwards. The restored clipboard is owned by TypeWhisper until something else is copied or the app quits, unless a clipboard manager keeps it. Wayland (`wl-copy`) serves one type only and is unchanged.
 - **Prompt hotkey results.** Running a saved prompt from its hotkey and clicking into another window while the LLM worked pasted the result into that window. The hotkey now records the compositor's window and checks it again before pasting, as dictation does; if focus moved, the result is copied to the clipboard with a warning.
 
+## COMPOUND_TEXT clipboards and wtype on Sway (v0.19.4)
+
+- **Clipboards offered only as COMPOUND_TEXT.** Text copied from some X11 apps read as empty, so after a Clipboard Paste or Auto dictation the clipboard held the dictated text instead of what you had copied. TypeWhisper now reads and decodes COMPOUND_TEXT (ISO 8859, GB2312, JIS X0208, KS C 5601 and UTF-8 segments) and restores it after the paste. On GNOME and Hyprland Wayland, where such an owner is bridged without a text type, `wl-paste` reads that come back empty or aren't valid text trigger the same fallback. Data the decoder doesn't understand still reads as empty.
+- **wtype and GTK3 apps on Sway.** GTK3 widgets ignore the modifier on `wtype`'s chords, so with `wtype` as the only tool, dictating into gedit or another native GTK3 app recorded Pasted while nothing arrived. On Sway, the paste chord now skips `wtype` when the focused native-Wayland window is a GTK3 app (found with `swaymsg -t get_tree` and the process's `/proc/<pid>/maps`). Without `ydotool`, the text stays on the clipboard, History records CopiedToClipboard, and the notice suggests setting up `ydotool` from **Settings → Text insertion**. Firefox, Chromium, Electron and Qt apps still get the `wtype` paste. A target whose process can't be inspected is treated as GTK3. Typing through `wtype` is unchanged.
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — typing backend selection and Wayland setup.
@@ -114,3 +119,4 @@ Dictation, the prompt palette, prompt actions, transforms and paste-last used to
 | 2026-10-30 | v0.19.1: the ydotool probe-failure advice points at setup, and GTK plain-text clipboards are restored after a Wayland paste. |
 | 2026-11-07 | v0.19.2: Unicode-safe Auto typing and streamed commands with ydotool and xdotool, focus-moved checks, the KDE recent-palette focus return, and the SAVE_TARGETS/TARGETS clipboard restore. |
 | 2026-11-17 | v0.19.3: wtype skipped for Hyprland XWayland windows, ydotool-first paste, non-ASCII Direct typing on ydotool-only chains, the X11 rich clipboard restore and the prompt hotkey focus check. |
+| 2026-11-24 | v0.19.4: COMPOUND_TEXT clipboard restore on X11, GNOME and Hyprland, and the Sway GTK3 paste fallback. |

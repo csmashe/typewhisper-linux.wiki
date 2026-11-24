@@ -70,6 +70,10 @@ The Settings Backup card has an **All Data** section with **Export All Data**. S
 
 **Delete All Data…** removes everything TypeWhisper stores on this computer after a confirmation; **Also delete downloaded models and GPU runtimes** extends it to those. Confirming stops dictation and other work, then restarts TypeWhisper, which deletes the data as it starts and opens setup like a new installation; a deletion that is interrupted finishes at the following start. Installed plugins, the command line tool, the autostart entry, shortcuts TypeWhisper set up, and a model folder you chose outside the data folder stay. Consider **Export All Data** first.
 
+## Long paths wrap (v0.19.4)
+
+A long data folder (for example a deep `XDG_DATA_HOME`) or AppImage path no longer runs past the edge of its box at the compact 960×640 window size. Both path rows wrap.
+
 ## Related pages
 
 - [[Roadmap]] — planned work, including in-place self-update.
@@ -88,3 +92,4 @@ The Settings Backup card has an **All Data** section with **Export All Data**. S
 | 2026-09-11 | v0.14.1: documented project/support links and opening the install location. |
 | 2026-10-19 | v0.18.0: documented the Support Report export and the Export All Data entry point. |
 | 2026-10-25 | v0.19.0: added Delete All Data. |
+| 2026-11-24 | v0.19.4: long install and data paths wrap. |

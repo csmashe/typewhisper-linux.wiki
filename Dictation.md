@@ -186,6 +186,10 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 - **Reduce other audio while recording.** After a PulseAudio or PipeWire restart during dictation, a new stream from another app could get a ducked stream's id and receive its old volume. Ducking now records the audio server's cookie and drops saved volumes that belong to an earlier server.
 - **Transform Selection with no speech.** whisper.cpp could hear quiet or very short command audio as `[BLANK_AUDIO]` or `[Music]`, and that marker was sent to the LLM as the command. A command made only of bracketed non-speech markers is now treated as empty: you get "The transform command returned no text." and the selection is unchanged.
 
+## Audio restored after SIGTERM (v0.19.4)
+
+If TypeWhisper got SIGTERM (logout, `kill`) while you were dictating, the media it had paused stayed paused and the apps it had turned down stayed quiet. The first SIGTERM now quits the app the same way tray Exit does, which resumes the players it paused and puts the ducked volumes back. A duck or pause command that is still running when the quit starts is waited for (up to 2.5 s), so the restore always comes after the last change. See [[Desktop Integration|Desktop-Integration]] for the exit codes.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -217,3 +221,4 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 | 2026-10-30 | v0.19.1: media pause works per player instance. |
 | 2026-11-07 | v0.19.2: the KDE overlay drag is saved, the learned-correction toast keeps focus away and follows your monitor on GNOME, a new default microphone is picked up during the preview, ducking restore errors, and a failed capture stop ends the session. |
 | 2026-11-17 | v0.19.3: microphone removal no longer freezes the recorder, the Automatic preview stops reopening, ducking ignores streams from a restarted audio server, and Transform Selection ignores [BLANK_AUDIO]. |
+| 2026-11-24 | v0.19.4: paused media and ducked volumes are restored when SIGTERM ends a dictation. |

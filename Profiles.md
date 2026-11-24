@@ -132,6 +132,11 @@ The input-language override can carry an ordered list of language hints instead 
 - The status after Enable or Revert, the confirmation dialogs' step lists, and the revert summary (removed launchers, cleaned and skipped Firefox profiles) are shown in the interface language, and a shown result rewords itself when you switch language. File and profile names stay literal.
 - Built-in profile names follow the interface language unless you renamed them. History records store the profile id, so retrying a dictation still uses its profile after a rename.
 
+## Browser instances and intranet URLs (v0.19.4)
+
+- **The focused browser instance's URL only.** With two Firefox instances on the same window title and only one of them on the accessibility bus, focusing the other one used the first instance's URL, website profile and reference consent. The active-window snapshot now records the window's PID (X11, Hyprland, Sway, GNOME and KDE), and the URL lookup and screen-context harvest skip an app that belongs to a different instance of the same program. When the focused instance can't be tied to an app on the bus, the URL is unavailable, and no URL is guessed from the window title. On KDE, a window whose `kdotool getwindowpid` lookup fails or times out gets no URL and no screen context. Flatpak browsers still get their URL.
+- **Chromium intranet addresses.** Chromium shows `http://qa-intranet:19837/page` as `qa-intranet:19837/page`, and a host without a dot was rejected, so URL rules for it never matched. A single-label host is now accepted when it has a port or a path. A bare word like `weather` is still treated as search text.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -154,3 +159,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-10-30 | v0.19.1: the Task and Language overrides show labels, Activation shows its state once, and Revert browser URL detection shows its result. |
 | 2026-11-07 | v0.19.2: reference context overrides, Unicode/punycode matching, packaged Firefox/Fedora Chromium/localhost URLs, per-tab URLs, partial browser-setup reporting and wrapping setup buttons. |
 | 2026-11-17 | v0.19.3: non-UTF-8 user.js message, localized browser setup and revert results, localized built-in profile names. |
+| 2026-11-24 | v0.19.4: URLs only from the focused browser instance, and Chromium single-label intranet hosts. |

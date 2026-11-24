@@ -48,6 +48,12 @@ The tray check used to run only at startup. If the tray host went away later (a 
 - On Openbox and other X11 window managers without `_NET_WM_STATE_STICKY`, the recording overlay, live text window and learned-correction toast stayed on the first workspace. They now also ask for all desktops through `_NET_WM_DESKTOP`.
 - Stopping TypeWhisper with SIGTERM (`kill`, logout) in Automatic microphone mode left a `pactl subscribe` process behind each time. A SIGTERM handler now stops it.
 
+## SIGTERM quits like tray Exit (v0.19.4)
+
+- The first SIGTERM (logout, `kill`) runs the same quit as tray **Exit**, so paused media and ducked volumes are restored (see [[Dictation]]). The app exits with status 0 when the quit finishes.
+- If the quit hasn't finished after 15 seconds, the app restores audio and media itself and exits with status 143 (128 + SIGTERM). A second SIGTERM still ends it right away. SIGINT and SIGHUP are unchanged.
+- An idle SIGTERM no longer leaves the Automatic microphone watcher's `pactl subscribe` behind.
+
 ## Related pages
 
 - [[Installation]] — install formats and the desktop install script.
@@ -66,3 +72,4 @@ The tray check used to run only at startup. If the tray host went away later (a 
 | 2026-10-25 | v0.19.0: added typewhisper --page. |
 | 2026-11-07 | v0.19.2: close to tray quits when the tray host has gone away. |
 | 2026-11-17 | v0.19.3: overlay windows on every Openbox workspace; no leftover pactl after SIGTERM. |
+| 2026-11-24 | v0.19.4: SIGTERM runs the tray Exit quit, with a 15-second fallback and exit codes 0/143. |

@@ -167,6 +167,18 @@ Update to v0.19.3. Removing the only microphone mid-recording left the app stuck
 
 `wtype` can't type into XWayland windows. Update to v0.19.3 and set up `ydotool`; TypeWhisper skips `wtype` for those windows. See [[Text Insertion|Text-Insertion]].
 
+## Music stays paused or apps stay quiet after logging out mid-dictation
+
+Update to v0.19.4. SIGTERM now quits the app like tray Exit, which resumes paused players and restores ducked volumes. See [[Dictation]].
+
+## On Sway, History says Pasted but nothing appeared in a GTK3 app
+
+`wtype`'s Ctrl+V doesn't reach GTK3 widgets. Update to v0.19.4 and set up `ydotool`; without it the text is left on the clipboard. See [[Text Insertion|Text-Insertion]].
+
+## A dictation used another Firefox window's website profile
+
+Update to v0.19.4. The URL is now read only from the focused browser instance. If that instance isn't on the accessibility bus, no URL is used; enable browser URL detection for that profile. See [[Profiles]].
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — the Wayland-specific causes behind most of these symptoms.
@@ -194,3 +206,4 @@ Update to v0.19.3. Removing the only microphone mid-recording left the app stuck
 | 2026-10-30 | v0.19.1: Authenticated CLIs showing Ready but failing every request. |
 | 2026-11-07 | v0.19.2: missing non-ASCII characters with ydotool or xdotool, the local API switch freeze, and Ctrl+Alt+F-key shortcuts. |
 | 2026-11-17 | v0.19.3: the hyprlock hotkey, the mic-removal freeze, and wtype in Hyprland XWayland apps. |
+| 2026-11-24 | v0.19.4: audio after SIGTERM, the Sway GTK3 paste, and another Firefox instance's profile. |

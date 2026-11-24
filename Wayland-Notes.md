@@ -88,6 +88,12 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 - `wtype` is skipped for XWayland windows, detected with `hyprctl activewindow -j`, because XWayland ignores its keymap. See [[Text Insertion|Text-Insertion]].
 - The global hotkey comes back after unlocking hyprlock, which never reports its lock state to logind. See [[Global Hotkeys|Global-Hotkeys]].
 
+## Sway and clipboard changes (v0.19.4)
+
+- On Sway, `wtype`'s paste shortcut is skipped for native GTK3 windows, which ignore its modifiers. Set up `ydotool` to get auto-paste there; without it the text is left on the clipboard. See [[Text Insertion|Text-Insertion]].
+- On GNOME and Hyprland, a clipboard owned by an XWayland app that only offers COMPOUND_TEXT is read and restored after a paste.
+- The active-window snapshot now carries the window's PID on Hyprland, Sway, GNOME and KDE, so a browser URL is only read from the focused instance. See [[Profiles]].
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — activation modes and the evdev backend.
@@ -107,3 +113,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | 2026-09-07 | v0.13.1: `xdotool` is no longer part of the Wayland typing chain (XTEST reaches only XWayland and can report false success), and the X11-only rows are labelled as such. |
 | 2026-11-07 | v0.19.2: the Window Calls link points at extension 4724; Window Calls Extended lacks the geometry the toast uses. |
 | 2026-11-17 | v0.19.3: Hyprland XWayland typing and the hyprlock hotkey fix. |
+| 2026-11-24 | v0.19.4: Sway GTK3 paste, COMPOUND_TEXT clipboards, and window PIDs for browser URLs. |

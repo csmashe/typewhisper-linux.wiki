@@ -112,6 +112,10 @@ Recovery audio retention is a separate local-data setting under **Dictation → 
 
 With no system voice installed (espeak-ng, espeak or speech-dispatcher), the **Spoken feedback** provider picker was greyed out, so you couldn't switch to a working provider such as Supertonic. The picker is now enabled whenever there is more than one provider. The on/off switch and the voice picker still depend on the selected provider being usable, and they update as soon as you choose one.
 
+## Retention keeps shared recordings (v0.19.4)
+
+When an expired history record and a kept one pointed at the same recording, the startup retention purge deleted the file along with the expired record, and the kept entry lost its audio. Retention now uses the same reference check as **Delete** and **Clear all**: a recording is deleted only once no remaining record uses it. Recordings used only by expired records are still deleted.
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -133,3 +137,4 @@ With no system voice installed (espeak-ng, espeak or speech-dispatcher), the **S
 | 2026-10-25 | v0.19.0: noted the Smallest AI voice and translated system voice name. |
 | 2026-11-07 | v0.19.2: added the Reference context switches. |
 | 2026-11-17 | v0.19.3: the spoken feedback provider can be changed when the system voice is unavailable. |
+| 2026-11-24 | v0.19.4: history retention no longer deletes a recording a kept entry still uses. |

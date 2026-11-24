@@ -147,6 +147,10 @@ Medium and High cleanup can look at what you see. Under **Advanced → Reference
 
 With **Use on-screen text** on, dictating into an ordinary Firefox textarea sent no screen text, because the focused-field lookup used a match rule at-spi2-atk never matches and the fallback walk ran out of nodes in the browser chrome. The focused textarea is now found in one call.
 
+## Reference flags follow the request (v0.19.4)
+
+History marks the screen and clipboard references as applied only after a cleanup request carrying them reached the provider. A request that reached the provider but failed (for example with HTTP 400) still counts, because the text left the app. A request that never connected (refused, DNS, TLS, proxy) doesn't, and neither does a fallback to Light cleanup with no request at all.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — prompt actions, provider overrides, and the prompt palette.
@@ -169,3 +173,4 @@ With **Use on-screen text** on, dictating into an ordinary Firefox textarea sent
 | 2026-09-13 | v0.15.1: clarified bounded retries, selected-provider refusal, and optional Light fallback. |
 | 2026-11-07 | v0.19.2: added screen and clipboard reference context for Medium and High cleanup. |
 | 2026-11-17 | v0.19.3: screen reference works in Firefox textareas. |
+| 2026-11-24 | v0.19.4: reference flags are set only when a cleanup request carried them. |
