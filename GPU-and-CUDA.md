@@ -46,13 +46,22 @@ Once a runtime is cached, the Dictation page shows a **Clear GPU runtime** butto
 
 ## Scope
 
-CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canary) engines. Other bundled local engines stay on CPU.
+CUDA applies to the bundled **whisper.cpp** and **sherpa-onnx** (Parakeet, Canary) engines. Vulkan applies to whisper.cpp and, since v0.20.0, the Parakeet models. Other bundled local engines, including GigaAM, stay on CPU.
 
 Since v0.18.0 both engines transcribe in a separate worker process. A GPU driver abort or out-of-memory kill during transcription no longer closes the app. The request is retried, and after two crashes in a row on the GPU the engine switches to the CPU until you change the acceleration choice. See [[Transcription Engines|Transcription-Engines#local-engines-run-in-a-worker-process-v0180]].
 
 ## Vulkan for whisper.cpp (v0.19.0)
 
-**Local model acceleration** adds **Vulkan** for whisper.cpp on GPUs with Vulkan drivers (AMD, Intel and NVIDIA). The runtime ships with the plugin. Settings show whether Vulkan is available before a model loads and the active backend after; when Vulkan is unavailable, whisper.cpp falls back to the CPU. As with CUDA, switching backends needs a restart. Sherpa-ONNX uses CUDA or the CPU.
+**Local model acceleration** adds **Vulkan** for whisper.cpp on GPUs with Vulkan drivers (AMD, Intel and NVIDIA). The runtime ships with the plugin. Settings show whether Vulkan is available before a model loads and the active backend after; when Vulkan is unavailable, whisper.cpp falls back to the CPU. As with CUDA, switching backends needs a restart. Sherpa-ONNX uses CUDA or the CPU (since v0.20.0 its Parakeet models can use Vulkan too; see below).
+
+## Parakeet on Vulkan (v0.20.0)
+
+With **Vulkan** selected, **Parakeet TDT 0.6B** and **Parakeet Ultra** run on AMD, Intel and NVIDIA graphics cards through transcribe.cpp 0.3.1, as a Q8_0 GGUF model. The first Vulkan load downloads the pinned transcribe.cpp runtime (about 22 MB) and the model's GGUF file (about 740 MB), each checked against its pinned size and SHA-256. When Vulkan is ready the status reads "Vulkan is ready for whisper.cpp and Parakeet models. Other local models use CPU."
+
+- Chunking, quiet-audio handling and [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] work as on the CPU. Canary and Qwen3-ASR stay on the CPU.
+- If Vulkan fails to load, Parakeet uses the CPU for that load and the acceleration status says why. A decode error on the graphics card releases it and transcribes the whole recording again on the CPU; a cancelled recording is not retried.
+- If transcribe.cpp finds no Vulkan device when it starts, TypeWhisper asks for a restart. A cached runtime that no longer validates is reinstalled, and a GGUF file is deleted only when its size, header or SHA-256 proves it bad.
+- **NVIDIA CUDA** is still available for Parakeet, and **Auto** still means CUDA when available, otherwise the CPU.
 
 ## Related pages
 
@@ -73,3 +82,4 @@ Since v0.18.0 both engines transcribe in a separate worker process. A GPU driver
 | 2026-09-07 | v0.13.1: added the **Remove CUDA path** action in the CUDA environment section, and noted that the shared CUDA cache now honours the configured asset-storage location. |
 | 2026-10-19 | v0.18.0: GPU crashes are retried in a new worker and fall back to the CPU after two in a row. |
 | 2026-10-25 | v0.19.0: added Vulkan for whisper.cpp. |
+| 2026-12-09 | v0.20.0: Parakeet TDT and Ultra on Vulkan through transcribe.cpp, with CPU fallback. |

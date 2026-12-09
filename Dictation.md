@@ -126,11 +126,11 @@ The **Additional languages** list supplies ordered hints after the main spoken l
 
 You can also choose US/UK English or Swiss German spelling and turn off **Keep punctuation in short utterances** to remove model-added greeting commas and final punctuation from one- or two-word utterances. Defaults preserve the transcribed spelling and keep punctuation.
 
-**Lock paste to the initial text field** is off by default. It restores the field focused when dictation began before pasting; if restoration fails, the text remains on the clipboard. It needs the running accessibility listener provided by **Learn corrections from other apps**. Turning on that prerequisite also enables correction learning. See [[Text insertion|Text-Insertion]].
+**Lock paste to the initial text field** is off by default. It restores the field focused when dictation began before pasting; if restoration fails, the text remains on the clipboard. It needs the running accessibility listener provided by **Learn corrections from other apps**. Turning on that prerequisite also enables correction learning. Since v0.20.0 an app that exposes no text field is locked to the window dictation started in instead. See [[Text insertion|Text-Insertion#clipboard-cursor-context-and-paste-lock-v0200]].
 
 ## Auto-detect-only models and a saved language (v0.16.0)
 
-Parakeet TDT and Cloudflare ASR detect the language themselves and cannot be told one. Before 0.16.0, switching to such a model with a language still saved from another engine failed every dictation, file transcription and API call with "does not support explicit language selection" until you picked **Auto**. The saved language now simply degrades to automatic detection on those models (and is kept out of the language hints that translation and number formatting use); the Dictation page shows a note saying the saved language is not used. Models with no language detection at all still report the error.
+Parakeet TDT and Cloudflare ASR detect the language themselves and cannot be told one. Before 0.16.0, switching to such a model with a language still saved from another engine failed every dictation, file transcription and API call with "does not support explicit language selection" until you picked **Auto**. The saved language now simply degrades to automatic detection on those models (and is kept out of the language hints that translation and number formatting use); the Dictation page shows a note saying the saved language is not used. Models with no language detection at all still report the error. Since v0.20.0 such models offer every language as the spoken language; see below.
 
 ## Recovery recordings (v0.15.1)
 
@@ -190,6 +190,14 @@ If the recovery WAV for a dictation cannot be written (a full disk, for example)
 
 If TypeWhisper got SIGTERM (logout, `kill`) while you were dictating, the media it had paused stayed paused and the apps it had turned down stayed quiet. The first SIGTERM now quits the app the same way tray Exit does, which resumes the players it paused and puts the ducked volumes back. A duck or pause command that is still running when the quit starts is waited for (up to 2.5 s), so the restore always comes after the last change. See [[Desktop Integration|Desktop-Integration]] for the exit codes.
 
+## Languages, searchable lists and ducking (v0.20.0)
+
+- **Spoken language for models that detect it themselves.** Parakeet and Cloudflare ASR's base Whisper model detect the language and list none, so **Spoken language** offered only Auto and a saved language was dropped before post-processing; localized spoken commands and number words never ran. Such a model now offers every language, with the note "Used for spoken commands and formatting; the model still detects the language itself." The engine still never receives the choice. A model that lists languages but can't take one keeps the old behaviour.
+- **Searchable drop-downs.** A drop-down with ten or more choices, such as **Spoken language**, opens with a search field. Matching ignores case and accents, and language lists also match the language code and its English or interface-language name, so "ger" finds Deutsch. Enter takes the best match, the arrow keys move between the field and the list, and typing on a list row continues the search. Shorter lists keep type-ahead.
+- **Reduce other audio while recording** is more reliable. Every lowered volume is first written to `Data/audio-ducking.json` (nothing is lowered if that write fails). If a ducked app's stream ended during the recording, or TypeWhisper crashed, the app's next stream at the ducked level gets its original volume back, at the next start or as soon as the stream appears; before, PipeWire and PulseAudio remembered the ducked level for good. Apps that start playing during a recording are lowered too (TypeWhisper's own sounds are left alone), a volume you change while ducked is kept at restore, and a restore that fails is retried a few seconds later.
+- **Microphone start-up timing.** Each recording writes one log line with the time from the start request until the input stream was ready and until the first audio arrived, and how much silent (all-zero) audio led the recording. A Bluetooth headset that clips your first word can be diagnosed from these numbers.
+- **Clipboard and cursor-context settings.** **Preserve clipboard content**, **Fit dictation to the text around the cursor** and **Strip final period from standalone values** are new under **Settings**; see [[Text insertion|Text-Insertion#clipboard-cursor-context-and-paste-lock-v0200]].
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — assign and register the dictation hotkey.
@@ -222,3 +230,4 @@ If TypeWhisper got SIGTERM (logout, `kill`) while you were dictating, the media 
 | 2026-11-07 | v0.19.2: the KDE overlay drag is saved, the learned-correction toast keeps focus away and follows your monitor on GNOME, a new default microphone is picked up during the preview, ducking restore errors, and a failed capture stop ends the session. |
 | 2026-11-17 | v0.19.3: microphone removal no longer freezes the recorder, the Automatic preview stops reopening, ducking ignores streams from a restarted audio server, and Transform Selection ignores [BLANK_AUDIO]. |
 | 2026-11-24 | v0.19.4: paused media and ducked volumes are restored when SIGTERM ends a dictation. |
+| 2026-12-09 | v0.20.0: every spoken language for auto-detect-only models, searchable drop-downs, the ducking journal and crash recovery, microphone start-up timing, and pointers to the new clipboard and cursor-context settings. |

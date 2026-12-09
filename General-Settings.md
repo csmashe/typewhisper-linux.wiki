@@ -70,6 +70,16 @@ A language change now also updates status lines that were worked out once (the C
 
 Switching the language now also updates text that used to stay in the old language: generated names, wizard choices, vocabulary pack headings, plugin settings editors, setup and status messages, microphone test results, the Automatic microphone label, backup and export results, file-picker titles, helper windows and accessibility labels. Unsaved plugin settings and prompt or profile drafts survive the switch. Built-in prompt and profile names follow the language unless you renamed them, including the prompt names spoken commands match. The desktop file dialog itself follows the system locale.
 
+## Browser extension, CLI examples and tab completion (v0.20.0)
+
+- **Integrations → Browser extension** has **Chrome Web Store** and **Firefox Add-ons** buttons that open the TypeWhisper browser extension's listing. The extension lets you dictate into text fields in Chrome and Firefox and tells website [[Profiles]] which page you are on; it needs the local API running. Under **Services**, a hint says to enter this page's port and paste the bearer token in the extension's settings. See [[HTTP API|HTTP-API#browser-extension-v0200]].
+- Each `typewhisper-cli` example in **Command line** now has a caption and a **Copy** button, with new examples for `--help`, `--language`, `--json`, and piping a transcript to `wl-copy` or `xclip`. The `curl` examples have a Copy button too.
+- **Install** also sets up tab completion for bash and fish. For zsh, add `source <(typewhisper-cli completions zsh)` to `~/.zshrc` after `compinit`. The `.deb` and `.rpm` packages set up all three shells. See [[CLI|CLI#tab-completion-v0200]].
+
+## Update reminders (v0.20.0)
+
+The update check now repeats daily while TypeWhisper runs, so a release that ships after you started the app is still found. The banner offers **Release notes**, **Later** (hide it for a day) and **Skip this version** (no reminder until a newer version is out). See [[About|About#update-reminders-v0200]].
+
 ## Related pages
 
 - [[HTTP API|HTTP-API]] — endpoints, request fields, and limitations.
@@ -89,3 +99,4 @@ Switching the language now also updates text that used to stay in the old langua
 | 2026-09-07 | v0.13.1: renamed the CLI client to `typewhisper-cli`, noted that it now ships on `PATH` in the `.deb`/`.rpm` and that Install refuses foreign launchers, and added the owner-only Unix socket alongside the loopback TCP endpoint. |
 | 2026-10-25 | v0.19.0: added 日本語 and 简体中文, the Traditional Chinese fallback on Auto, the CJK font note, and live updating of status lines and plugin text. |
 | 2026-11-17 | v0.19.3: a language switch updates generated names, status messages and plugin settings. |
+| 2026-12-09 | v0.20.0: the Integrations card with the browser extension links, captioned CLI examples with Copy buttons, tab completion from Install, and the update reminder pointer. |

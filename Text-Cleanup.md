@@ -40,6 +40,8 @@ Separately from the cleanup levels above, a deterministic post-processing step c
 
 It is controlled by **Normalize spoken numbers to digits** in **Settings → [[Dictation]]** and is **on by default**. Parsers ship for **English, German, and Spanish** only; other transcription languages pass through unchanged. When no language is reported at all — the sherpa-onnx Parakeet models report none, and **Auto** counts as no information — the English parser is used (since v0.13.2; earlier releases skipped the text). A known language without a parser still passes through untouched, so set the language explicitly when you dictate German or Spanish through an engine that reports none.
 
+Since v0.20.0 long dictations without punctuation stay fast: 4,000 English words took about 770 ms and now take about 9 ms, with the same output.
+
 The parser is deliberately conservative — it won't rewrite text that is already adjacent to digits, and it leaves bare scale words alone — so ordinary prose isn't mangled. Because it runs as its own stable-ordered pipeline step, it applies at every cleanup level, including `None`, and to file-transcription and recorder output as well as dictation.
 
 ## Translation
@@ -80,7 +82,7 @@ These voice commands are parsed at the end of a dictation and carried out:
 
 | Suffix | Effect |
 | --- | --- |
-| `press enter` | Sends Enter after the text. |
+| `press enter` | Sends Enter after the text. Since v0.20.0 a profile's **Press Enter after inserting** can turn this off or send Enter after every dictation; see [[Profiles|Profiles#press-enter-and-the-browser-extension-v0200]]. |
 | `new paragraph` | Starts a new paragraph. |
 | `new line` | Starts a new line. |
 | `cancel` | Cancels the dictation. |
@@ -126,7 +128,7 @@ Output spelling defaults to **As transcribed**. English supports US and UK varia
 
 **Keep punctuation in short utterances** is on by default. Turning it off strips model-added greeting commas and final punctuation from one- or two-word utterances.
 
-For a separately configurable local filler filter, enable the **Filler Words** plugin; see [[Other plugins|Other-Plugins]].
+For a separately configurable local filler filter, enable the **Filler Words** plugin; see [[Other plugins|Other-Plugins]]. Since v0.20.0 it also collapses words repeated three or more times and keeps a removed filler's capital.
 
 ## Provider failures and retries (v0.15.1)
 
@@ -174,3 +176,4 @@ History marks the screen and clipboard references as applied only after a cleanu
 | 2026-11-07 | v0.19.2: added screen and clipboard reference context for Medium and High cleanup. |
 | 2026-11-17 | v0.19.3: screen reference works in Firefox textareas. |
 | 2026-11-24 | v0.19.4: reference flags are set only when a cleanup request carried them. |
+| 2026-12-09 | v0.20.0: per-profile Press Enter after inserting, Filler Words repeated-word collapse, and faster spoken-number conversion. |

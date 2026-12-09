@@ -59,6 +59,7 @@ The client talks to the API over a **Unix domain socket only**. While the API is
 | `typewhisper-cli dictation start` / `stop` / `status` | Control dictation (v0.15.2). `start` prints `started: <sessionId>`. |
 | `typewhisper-cli dictation result <sessionId>` | Print a session's transcription, or its state (`in_progress`, `not_found`) while it is not ready (v0.15.2). A failed session exits with code 3. |
 | `typewhisper-cli transcribe [file\|-]` | Transcribe an audio file. Use `-`, or omit the operand while piping, to read audio bytes from stdin. |
+| `typewhisper-cli completions bash\|zsh\|fish` | Print a shell completion script (v0.20.0). Works without the app running. See [Tab completion](#tab-completion-v0200). |
 
 Quick commands run under a **10-second** request budget and report `The API did not respond within 10 seconds.` if it expires; `models load` gets 15 minutes (the server may download and load the model) and `dictation stop` 5 minutes (it waits for the transcription), matching `transcribe`. `Ctrl+C` interrupts any command cleanly, including a stalled stdin pipe (v0.15.2: previously only `status` and `models`); a second `Ctrl+C` terminates immediately. (Before v0.13.1 they could hang for five minutes and then crash on the timeout.)
 
@@ -120,6 +121,22 @@ typewhisper-cli dictation result 7 --json
 typewhisper-cli models load --engine whisper-cpp --model base --await-download
 ```
 
+### Tab completion (v0.20.0)
+
+`typewhisper-cli` completes commands, subcommands and options in bash, zsh and fish, offering each only where it is valid. `--task` and `--response-format` offer their values, audio file operands complete paths, and `--engine` and `--model` complete the IDs the running app reports. If the app doesn't answer within 1.5 seconds, those two complete nothing and the shell shows no error.
+
+| Install | What sets it up |
+| --- | --- |
+| `.deb` / `.rpm` | The package installs scripts for all three shells: `/usr/share/bash-completion/completions/typewhisper-cli`, `/usr/share/fish/vendor_completions.d/typewhisper-cli.fish`, and `_typewhisper-cli` in `/usr/share/zsh/vendor-completions` (Debian) or `/usr/share/zsh/site-functions` (Fedora). Removing the package removes them. |
+| Per-user **Install** (for AppImage and tarball users) | **Install** in [[General settings|General-Settings]] writes the bash script to `~/.local/share/bash-completion/completions/typewhisper-cli` and the fish script to `~/.config/fish/completions/typewhisper-cli.fish` (following `XDG_DATA_HOME`, `XDG_CONFIG_HOME` and `BASH_COMPLETION_USER_DIR`). For zsh, add `source <(typewhisper-cli completions zsh)` to `~/.zshrc` after `compinit`. |
+
+To set up bash by hand:
+
+```bash
+mkdir -p ~/.local/share/bash-completion/completions
+typewhisper-cli completions bash > ~/.local/share/bash-completion/completions/typewhisper-cli
+```
+
 ## Provider CLIs versus this client (v0.15.1)
 
 `typewhisper-cli` is TypeWhisper's bundled client for controlling the desktop app and its local API. The new **Authenticated CLIs** plugin serves a different purpose: it runs separately installed, signed-in `codex`, `claude`, and `opencode` executables as LLM providers for text processing. Configure those in **Plugins**, then select the provider for your prompt action. See [[LLM Providers|LLM-Providers]] for setup and privacy details.
@@ -144,3 +161,4 @@ typewhisper-cli models load --engine whisper-cpp --model base --await-download
 | 2026-09-17 | v0.15.2 (upstream port batch B): exit codes 0/1/2/3, `Ctrl+C` on every command, `history`/`last`, `dictation` commands, `models load|unload|delete`, `--no-corrections`, `text`/`srt`/`vtt` response formats, implicit stdin. |
 | 2026-10-04 | v0.16.0: `typewhisper-cli transcribe` with the Sherpa engine no longer fails on every file (API-side streaming WAV fix); a saved explicit language degrades to automatic detection on Parakeet instead of a 400. |
 | 2026-10-30 | v0.19.1: `--minimized` falls back to the taskbar when no tray host appears. |
+| 2026-12-09 | v0.20.0: `completions bash\|zsh\|fish` and tab completion, installed by the `.deb`/`.rpm` and by Install in General settings. |

@@ -15,7 +15,7 @@ The About page reports the installed version of TypeWhisper. The license is show
 The app checks GitHub Releases for a newer version. There are two ways an update surfaces:
 
 - The **Check for Updates** button on the About page.
-- A once-per-day check at startup that surfaces a non-obtrusive banner when an update is available.
+- A daily background check that surfaces a non-obtrusive banner when an update is available (before v0.20.0 it ran only at startup; see [below](#update-reminders-v0200)).
 
 _The **Check for Updates** button is shown above (reporting "You're on the latest version"); the non-obtrusive banner appears only when a newer GitHub release is available._
 
@@ -74,6 +74,17 @@ The Settings Backup card has an **All Data** section with **Export All Data**. S
 
 A long data folder (for example a deep `XDG_DATA_HOME`) or AppImage path no longer runs past the edge of its box at the compact 960×640 window size. Both path rows wrap.
 
+## Update reminders (v0.20.0)
+
+The update check used to run once per launch, so an app left in the tray for days never heard about a newer release, and the banner could only be dismissed for good.
+
+- The check now repeats daily for as long as TypeWhisper runs. It waits while you are recording, retries a failed check after an hour, and falls back to the last release it found when a refresh fails.
+- The banner ("Update available — v…") has **Release notes**, **Later** (hides the reminder for a day) and **Skip this version** (no reminder until a newer version is out).
+- Each new version also raises one desktop notification, "TypeWhisper … is available", for tray-only users. If the notification can't be shown, it is tried again on the next check.
+- In a narrow window the banner's buttons wrap onto another line and the version stays visible.
+
+Installing is still a manual download.
+
 ## Related pages
 
 - [[Roadmap]] — planned work, including in-place self-update.
@@ -93,3 +104,4 @@ A long data folder (for example a deep `XDG_DATA_HOME`) or AppImage path no long
 | 2026-10-19 | v0.18.0: documented the Support Report export and the Export All Data entry point. |
 | 2026-10-25 | v0.19.0: added Delete All Data. |
 | 2026-11-24 | v0.19.4: long install and data paths wrap. |
+| 2026-12-09 | v0.20.0: daily update checks while running, the Release notes / Later / Skip this version banner, the desktop notification, and the wrapping banner. |

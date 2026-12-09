@@ -129,6 +129,10 @@ For more on Wayland-specific behavior and setup, see [[Wayland notes|Wayland-Not
 
 On Hyprland, locking with hyprlock and unlocking again left the global hotkey dead until TypeWhisper restarted. hyprlock never sets logind's `LockedHint` or calls `unlock-session`, so the lock signal blocked input for good. TypeWhisper still blocks input as soon as a lock is requested, then re-reads `LockedHint` about 3 seconds later. If the locker hasn't confirmed the lock, input comes back, which means the hotkey works again while the screen is still locked. Lockers that set `LockedHint` (GNOME, KDE) keep the hotkey blocked for the whole lock. Every block and re-enable is logged. On older builds, `on_unlock_cmd = loginctl unlock-session` in `hypridle.conf` works around it.
 
+## Lone typing keys need a modifier (v0.20.0)
+
+The hotkey backends listen passively, so a shortcut such as `Space` or `A` alone still typed into the focused app every time it fired. **Record keys** now refuses a lone letter, digit, editing or navigation key and says: "This key types or moves the cursor, so it needs a modifier such as Ctrl, Alt, Shift or Meta. Function keys and a single modifier work alone." Shortcuts saved before this keep loading.
+
 ## Related pages
 
 - [[Dictation]] — activation modes for the main dictation hotkey.
@@ -154,3 +158,4 @@ On Hyprland, locking with hyprlock and unlocking again left the global hotkey de
 | 2026-10-25 | v0.19.0: added the shortcut recorder. |
 | 2026-11-07 | v0.19.2: Ctrl+Alt+F1–F12 refused, collision messages, Ctrl+Shift+F9 kept at startup, and Shortcuts follows the wizard. |
 | 2026-11-17 | v0.19.3: the hotkey comes back after unlocking hyprlock. |
+| 2026-12-09 | v0.20.0: the shortcut recorder refuses a lone typing key. |

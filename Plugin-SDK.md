@@ -291,6 +291,19 @@ All additions are optional; plugins built against the previous SDK keep loading.
 - `PluginSettingOption` and `PluginCollectionTemplate` `ToString()` return their label, so screen readers announce it instead of the type name. Binary compatible; no host floor.
 - `minHostVersion`: every bundled plugin declares 0.19.0. A plugin references the SDK assembly version it was built against, and an older host can't load it, so set `minHostVersion` to at least the release whose SDK you build with, not only the release that added the members you use.
 
+## Additions in v0.20.0
+
+All additions are default-implemented interface members; plugins built against the previous SDK keep loading.
+
+- **`ITranscriptionEngineRole.SupportsStreamingForPrompt(string? prompt)`** (default: `SupportsStreaming`): whether a streaming session opened with this dictation prompt keeps everything in it, so the stream may supply the final text. The host asks at recording start, only when `SupportsStreaming` is true.
+- **`ITranscriptionEngineRole.SupportsStreamingPreviewForPrompt(string? prompt)`** (default `false`): whether the host may still stream a dictation whose prompt `SupportsStreamingForPrompt` rejects, for live preview only. The host then opens the stream without the prompt, closes it without finals at stop, and transcribes the complete recording with the prompt for the final text. With `false`, such a dictation gets no streaming session. ElevenLabs and AssemblyAI use the pair so dictionary terms reach the final text.
+- **`ITranscriptionEngineRole.SupportsHostRetry`** (default `true`): whether the host may send a whole batch transcription again after a transient failure (rate limit, server error, network error). Return `false` when the engine creates a remote job and polls it, since a replay would create and bill a second job. AssemblyAI, Gladia, Soniox, Speechmatics and Google Cloud STT return `false`.
+- **`ITranscriptionEngineRole.SupportsHostSplitting`** (default `true`): whether the host may split a recording the provider rejected as too large (HTTP 413), transcribe the chunks separately and join their text. Return `false` while the output depends on the whole recording, for example speaker labels each request numbers afresh. AssemblyAI, Meta and Microsoft AI return `false` while speaker labels are on.
+- **`ILlmProviderRole.ResolveSavedModelId(string modelId)`** (default `null`): the `SupportedModels` entry a saved model ID now names, for a provider whose list replaced aliases or retired models; `null` when nothing listed matches. The host uses it for the saved default, spoken-command and prompt-action models. Voxtral implements it.
+- The host retries transient failures and honours a `Retry-After` of up to 10 seconds; a longer one fails at once. This applies to transcription and LLM requests.
+- Plugin settings failures (building the card, reading or saving settings, validation, catalog refresh, settings actions, collection item tests, boundary timeouts) are recorded in the opt-in diagnostic log as the plugin id, a fixed stage and action name and the outcome, never messages or setting keys.
+- Plugin discovery and `ActivateAsync` now run on the thread pool during startup instead of the UI thread. Don't assume `ActivateAsync` runs on the UI thread; a `NotifyCapabilitiesChanged()` raised during the startup pass is applied once after it.
+
 ## Related pages
 
 - [[Plugins]] — plugin categories, loading, deployment, and known gaps.
@@ -317,3 +330,4 @@ All additions are optional; plugins built against the previous SDK keep loading.
 | 2026-10-12 | v0.17.0: documented `IPluginSettingsActions`, host progress for `IPluginSettingsActivity`, `LocalModelIdleTimeout` and its older-host fallback, and structured dictionary terms. |
 | 2026-10-19 | v0.18.0: IStreamingSessionFinalizeTimeout, IWebSocketCloseAwareAdapter, PluginCollectionDefinition.IsSearchable, owner-only plugin data folders, and the new minHostVersion floors. |
 | 2026-10-25 | v0.19.0: documented the collection templates and tester, LLM endpoint locality and Vulkan members. |
+| 2026-12-09 | v0.20.0: SupportsStreamingForPrompt, SupportsStreamingPreviewForPrompt, SupportsHostRetry, SupportsHostSplitting, ILlmProviderRole.ResolveSavedModelId, the Retry-After rule, settings-failure diagnostics and off-UI-thread activation. |

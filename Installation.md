@@ -21,6 +21,8 @@ Every release format bundles the self-contained .NET runtime and the Linux plugi
 
 Since v0.13.1 every format also bundles the **`typewhisper-cli`** API client. The `.deb` and `.rpm` put it on your `PATH`; in the AppImage and tarball it sits inside the app payload at `<install root>/Cli/typewhisper-cli`, and General settings can install a per-user launcher. See [[CLI]].
 
+Since v0.20.0 the `.deb` and `.rpm` also install `typewhisper-cli` tab completion for bash, zsh and fish. AppImage and tarball users get bash and fish completion from the **Install** button in General settings. See [[CLI|CLI#tab-completion-v0200]].
+
 Bundling the CLI would have added 70 MB of duplicated .NET runtime; trimming brings it to 17 MB. Measured across the v0.13.1 beta builds, that took the installed footprint from about 342 MB to 286 MB and the `.rpm` from 102 MB to 83 MB — a before/after within this release's own packaging work, not a comparison against v0.13.0, which bundled no CLI at all.
 
 The `.deb` and `.rpm` now **declare** ALSA and JACK (`libasound2`, and `libjack-jackd2-0 | libjack0 | pipewire-jack` — the RPM matches by soname, so `pipewire-jack` or `jack-audio-connection-kit` both satisfy it). The bundled PortAudio links against both; a normal desktop already has them through PipeWire, but a minimal install did not, and the app aborted at startup instead of reporting the problem. Audio enumeration and playback now degrade with an explanation if the libraries really are missing.
@@ -113,3 +115,4 @@ The `.deb` and `.rpm` packages now depend on the system SQLite library (`libsqli
 | 2026-07-27 | v0.12.1: documented that uninstall and in-place reinstall preserve user data by default, with `--purge` to remove it. |
 | 2026-09-07 | v0.13.1: `typewhisper-cli` now ships in every format (on `PATH` for `.deb`/`.rpm`); documented the ALSA/JACK package dependencies and the smaller installed footprint. |
 | 2026-10-25 | v0.19.0: noted the SQLite dependency and the suggested CJK font. |
+| 2026-12-09 | v0.20.0: the `.deb` and `.rpm` install CLI tab completion for bash, zsh and fish. |

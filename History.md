@@ -107,6 +107,16 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 - A kept entry no longer loses its recording when retention purges an older entry that shared the same audio file. See [[Advanced settings|Advanced-Settings]].
 - The screen and clipboard reference flags (`ScreenContextApplied`, `ClipboardContextApplied`) are set only when a cleanup request carrying them reached the provider. Before, turning off the LLM provider mid-recording made cleanup fall back to Light without a request, yet the entry still said the references were applied. See [[Text Cleanup|Text-Cleanup]].
 
+## Processing times and opening from the Dashboard (v0.20.0)
+
+An expanded entry now shows rows for **Engine** (engine and model), **Transcription time**, **LLM** (provider and model) and **LLM time**. Older entries leave out the rows they have no data for.
+
+- **Transcription time** runs from the moment the microphone stopped until the transcript was ready, including a model load. A History **Retry** records its own time, measured from the start of the retry.
+- **LLM** and **LLM time** appear when cleanup, a prompt action or translation ran an LLM. The time runs until the first non-empty reply, so a streamed reply leaves out the time spent typing it, and a failed or empty call names the LLM but records no time. A retry keeps the LLM details of a final text it keeps.
+- These details are saved whenever history is; the prompts and replies themselves are still saved only with **Capture LLM prompt provenance** on.
+
+Clicking a recent transcription on the [[Dashboard]] opens it here: a search or app filter is cleared only if it would hide the entry, more entries are loaded until it is listed, and it is expanded, scrolled into view and focused. An entry that is already open keeps its unsaved edit.
+
 ## Related pages
 
 - [[Advanced settings|Advanced-Settings]] — history retention modes, the save-to-history toggle, and the LLM-provenance capture setting.
@@ -132,3 +142,4 @@ A **selection mode** adds a checkbox per entry, **select all shown**, **export t
 | 2026-11-07 | v0.19.2: export failures show an error dialog, "No matching recordings." for empty searches, and Read aloud failures are explained. |
 | 2026-11-17 | v0.19.3: correction learning after a late trailing space or Undo, toast placement, and retry by profile id. |
 | 2026-11-24 | v0.19.4: shared recordings survive retention, and the reference flags reflect what cleanup actually sent. |
+| 2026-12-09 | v0.20.0: Engine, Transcription time, LLM and LLM time rows, and opening an entry from the Dashboard. |

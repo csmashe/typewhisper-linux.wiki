@@ -53,6 +53,13 @@ A file transcription with the translate task on a whisper.cpp model that cannot 
 
 Picking `Case.wav` and `case.wav` together queues both files. SRT and VTT exports list cues in start-time order even when a provider returns segments out of order. Cohere, Gemini and Cloudflare's base Whisper model report the real audio length instead of 0.0 s, Google Cloud STT the measured length instead of billed whole seconds, and local whisper.cpp the file's length instead of where the last speech ended. Clearing **Folder to watch** while the watch folder runs now stops it; before, it kept transcribing new files in the old folder.
 
+## Subtitles, dictionary terms and retries (v0.20.0)
+
+- **ElevenLabs** files come back in sentence-sized segments instead of one segment per word, so SRT and VTT exports get readable cues of at most 30 seconds. **Reson8** recordings now return word timings as sentence segments, so they can be exported as subtitles too.
+- Local **whisper.cpp** uses your [[Dictionary]] terms on files, and a file with only silence or noise comes back empty instead of `[BLANK_AUDIO]`.
+- **AssemblyAI** files with Universal-3.5 Pro try its Sync API first, which usually answers in about a second. **Soniox** files report the spoken language.
+- Cloud transcriptions are retried after a brief provider outage, and a file a provider rejects as too large is split and joined. See [[Transcription Engines|Transcription-Engines#cloud-retries-and-oversized-uploads-v0200]].
+
 ## Related pages
 
 - [[Recorder]] — record longer WAV sessions and transcribe them after recording stops.
@@ -74,3 +81,4 @@ Picking `Case.wav` and `case.wav` together queues both files. SRT and VTT export
 | 2026-10-07 | v0.16.1: noted the translation refusal for Whisper models that cannot translate. |
 | 2026-10-30 | v0.19.1: drops from other apps work on X11; subtitle cues never start below zero or end before they start. |
 | 2026-11-07 | v0.19.2: case-distinct files, subtitle cue order, real durations, watch folder stops when its path is cleared. |
+| 2026-12-09 | v0.20.0: sentence segments for ElevenLabs and Reson8, whisper.cpp dictionary terms and empty silence, AssemblyAI Sync, Soniox language, cloud retries and splitting. |

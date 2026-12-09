@@ -47,7 +47,7 @@ Without the extension, GNOME Wayland users can still use URL-only profile rules 
 
 ## Browser URL detection for profile rules
 
-URL-based profile rules (`mail.google.com`, `*.github.com`, etc.) need TypeWhisper to read the browser's address bar. On Wayland synthetic-input shortcuts are blocked by the compositor, so TypeWhisper walks the browser's AT-SPI accessibility tree — which only works if the browser is exposing it.
+URL-based profile rules (`mail.google.com`, `*.github.com`, etc.) need TypeWhisper to know the current page address. Since v0.20.0 the TypeWhisper browser extension can report it, with no accessibility setup (see [[Profiles|Profiles#press-enter-and-the-browser-extension-v0200]]). Without the extension, TypeWhisper reads the browser's address bar. On Wayland synthetic-input shortcuts are blocked by the compositor, so TypeWhisper walks the browser's AT-SPI accessibility tree — which only works if the browser is exposing it.
 
 The [[Profiles]] section has an **Enable browser URL detection** button that:
 
@@ -94,6 +94,13 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 - On GNOME and Hyprland, a clipboard owned by an XWayland app that only offers COMPOUND_TEXT is read and restored after a paste.
 - The active-window snapshot now carries the window's PID on Hyprland, Sway, GNOME and KDE, so a browser URL is only read from the focused instance. See [[Profiles]].
 
+## Clipboard, wtype and focus changes (v0.20.0)
+
+- **Rich clipboards are restored** after Auto and Clipboard paste on compositors with a data-control protocol (`ext_data_control_v1` or wlroots data-control): every format is read with `wl-paste` and served back by TypeWhisper until another app copies something. GNOME has no data-control, so there the restore is still skipped. See [[Text Insertion|Text-Insertion#clipboard-cursor-context-and-paste-lock-v0200]].
+- **`wtype` in Chromium and Electron** no longer types punctuation on keycodes Chromium reads as Escape or Backspace, which could delete the letter before a period.
+- **Paste lock to a window.** Wayland can't re-activate a window, so a dictation locked to the window it started in pastes only while that window still has focus; otherwise the text stays on the clipboard.
+- **KDE with several monitors.** Closing the Recent Transcriptions palette on a monitor with no other window now gives focus back to the original window instead of leaving the pick on the clipboard.
+
 ## Related pages
 
 - [[Global hotkeys|Global-Hotkeys]] — activation modes and the evdev backend.
@@ -114,3 +121,4 @@ If `gnome-extensions enable` reports that the extension does not exist right aft
 | 2026-11-07 | v0.19.2: the Window Calls link points at extension 4724; Window Calls Extended lacks the geometry the toast uses. |
 | 2026-11-17 | v0.19.3: Hyprland XWayland typing and the hyprlock hotkey fix. |
 | 2026-11-24 | v0.19.4: Sway GTK3 paste, COMPOUND_TEXT clipboards, and window PIDs for browser URLs. |
+| 2026-12-09 | v0.20.0: rich clipboard restore over data-control, the wtype Chromium keycode fix, the window-only paste lock, the KDE multi-monitor palette fix, and the browser extension as a URL source. |

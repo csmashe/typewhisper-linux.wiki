@@ -125,6 +125,13 @@ The Dictionary page scrolls like the other settings pages, so the Original / Rep
 
 The type and priority badges on each entry follow the interface language: German shows **Begriff** / **Korrektur** and **Priorität 2** instead of Term / Correction and Priority 2.
 
+## More engines and large dictionaries (v0.20.0)
+
+- **Local whisper.cpp** receives your enabled terms as its initial prompt during dictation, live preview, retry and [[File Transcription|File-Transcription]], not only through the API. Whole terms are kept in dictionary order within Whisper's 224-byte prompt window; terms that don't fit are left out.
+- **Soniox** receives your terms, with its optional **Transcription context**, for live text and recordings. **Voxtral** sends each term as its own `context_bias` entry. In both, a term with a comma stays whole.
+- **Live streams that can't carry your terms** (ElevenLabs real-time, and AssemblyAI streams that would drop terms) now give only the live preview; the final text comes from transcribing the whole recording with your terms. See [[Transcription Engines|Transcription-Engines#dictionary-terms-while-streaming-and-in-local-whisper-v0200]].
+- Vocabulary boosting with a large dictionary is much faster: a 2,000-term dictionary on a 200-word dictation took about 205 ms and now about 51 ms, with the same output.
+
 ## Related pages
 
 - [[History]] — where correction suggestions are generated and auto-learned into the dictionary.
@@ -152,3 +159,4 @@ The type and priority badges on each entry follow the interface language: German
 | 2026-10-25 | v0.19.0: added Suggest aliases, Handy and Wispr Flow import, and terms for xAI and Reson8. |
 | 2026-11-07 | v0.19.2: the page scrolls so the add form is reachable, and entry rows stack in a narrow window. |
 | 2026-11-17 | v0.19.3: entry badges follow the interface language. |
+| 2026-12-09 | v0.20.0: terms for whisper.cpp, Soniox and Voxtral, preview-only streams that keep terms in the final text, and faster boosting on large dictionaries. |

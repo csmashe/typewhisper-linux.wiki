@@ -14,7 +14,8 @@ Everything below is relative to that base path unless otherwise noted.
 
 | Path | Contents |
 | --- | --- |
-| `settings.json` | Your app settings (the JSON document edited through the settings UI). |
+| `settings.json` | Your app settings (the JSON document edited through the settings UI). Since v0.20.0 keys this build doesn't know, for example ones a newer beta wrote, are kept when it saves, so going back to an older build and upgrading again keeps those settings. |
+| `Data/audio-ducking.json` | Since v0.20.0, the volumes **Reduce other audio while recording** lowered, written before each change so they can be put back after a crash. See [[Dictation]]. |
 | `history.json` | Retained transcription history. |
 | `usage-statistics.json` | Daily aggregate usage counts and breakdowns (v0.14.1). History deletion or retention changes do not remove these aggregates. |
 | `Logs/` | Application log files. Since v0.18.0 also `diagnostics.jsonl`, the opt-in [[local diagnostic log|Advanced-Settings#local-diagnostic-log-v0180]] (mode `0600`, not part of settings backups, deleted when you turn it off). |
@@ -97,3 +98,4 @@ The whisper.cpp and Sherpa-ONNX worker processes talk to the app over Unix socke
 | 2026-09-11 | v0.14.1: added the aggregate usage-statistics file and corrected the history storage path. |
 | 2026-09-13 | v0.15.1: updated recovery audio retention and explained Sentry reporting has no offline cache. |
 | 2026-10-19 | v0.18.0: the diagnostic log file, owner-only plugin folders, Export All Data, and the transcription worker sockets. |
+| 2026-12-09 | v0.20.0: `settings.json` keeps keys from newer builds, and the `Data/audio-ducking.json` journal. |

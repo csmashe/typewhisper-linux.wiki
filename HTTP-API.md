@@ -73,6 +73,7 @@ If the bearer token cannot be protected on disk (see [[Backup & restore|Backup-a
 | `/v1/dictation/stop` | POST | Stop recording |
 | `/v1/dictation/status` | GET | Check dictation state |
 | `/v1/dictation/transcription` | GET | Poll the result of a dictation session (see below) |
+| `/v1/browser/context` | PUT | Report the active browser tab for website profiles (see [Browser extension](#browser-extension-v0200), v0.20.0) |
 
 Unknown paths return `404`. A known path with the wrong method returns `405` with an `Allow` header listing the supported methods (v0.15.2; earlier versions answered `404`). Every route except `GET /docs` requires the bearer token.
 
@@ -85,21 +86,24 @@ Unknown paths return `404`. A known path with the wrong method returns `405` wit
 | `status` | `ready` when an engine is loaded, otherwise `no_model`. |
 | `engine` | Active engine provider id. |
 | `model` | Active model id (engine-local). |
-| `activeModel` | Fully qualified plugin model id. |
-| `apiVersion` | API version string (`1.0`). |
-| `supportsStreaming` | Whether the active engine streams. |
-| `supportsTranslation` | Whether the active engine can translate. |
+| `active_model` | Fully qualified plugin model id. |
+| `api_version` | API version string (`1.0`). |
+| `supports_streaming` | Whether the active engine streams. |
+| `supports_translation` | Whether the active engine can translate. |
+| `supports_browser_context` | `true` when `PUT /v1/browser/context` is available (v0.20.0; also in `/v1/capabilities`). |
 | `acceleration` | Acceleration object, or `null` when the engine reports no status (see below). |
+
+Response field names are `snake_case`; earlier versions of this table showed them in camelCase.
 
 The `acceleration` object reports the local-model backend (see [[GPU & CUDA|GPU-and-CUDA]]):
 
 | Field | Description |
 | --- | --- |
-| `preference` | Configured preference (`auto` / `cpu` / `cuda`). |
-| `activeBackend` | The backend actually loaded: `nvidia-cuda` or `cpu`. |
-| `displayText` | Human-readable status (e.g. `Using NVIDIA CUDA`). |
+| `preference` | Configured preference (`auto` / `cpu` / `nvidia-cuda` / `vulkan`). |
+| `active_backend` | The backend actually loaded: `nvidia-cuda`, `vulkan` or `cpu`. |
+| `display_text` | Human-readable status (e.g. `Using NVIDIA CUDA`). |
 | `detail` | Extra detail, when present. |
-| `requiresRestart` | `true` when the preference differs from the loaded backend and an app restart is needed to switch. |
+| `requires_restart` | `true` when the preference differs from the loaded backend and an app restart is needed to switch. |
 
 ## Transcribing audio
 
@@ -169,6 +173,7 @@ The path must exist, be a **regular file**, and be a supported audio format:
 | Extension is not a recognized audio format | `400` `unsupported_audio_format` |
 | Format cannot be determined within the probe budget | `503` `audio_probe_timeout` |
 | `ffmpeg` is not installed, for an otherwise recognized file | `503` `audio_importer_unavailable` — transcription converts through `ffmpeg`, so it is required even for a recognized file |
+| `ffmpeg` cannot decode the file (for example a `.wav` whose bytes are not audio) | `400` `audio_decode_failed` (v0.20.0; was `500`). Also returned by `POST /v1/transcribe`. |
 
 The response shape matches `/v1/transcribe`.
 
@@ -283,6 +288,28 @@ Switching **Enable local API** off used to freeze the window, with the switch st
 
 - `GET /v1/recorder/status` reports `saving` as soon as a stop is accepted, with the duration frozen, instead of `recording` while the WAV is written. See [[Recorder]].
 
+## Browser extension (v0.20.0)
+
+The TypeWhisper browser extension for Chrome and Firefox uses this API to start and stop dictation and to tell website [[Profiles]] which page is open, also where TypeWhisper can't read the address bar. In the extension's settings, set the port to TypeWhisper's (the extension defaults to `8978`) and paste the bearer token. Requests from Chromium and Firefox extension origins (`chrome-extension://`, `moz-extension://`) are now allowed and still need the token; requests from web pages stay blocked.
+
+`PUT /v1/browser/context` takes JSON:
+
+| Field | Description |
+| --- | --- |
+| `client_id` | Required, 1 to 128 characters. |
+| `focused` | Required boolean. `false` clears only that client's report. |
+| `url` | Optional. Only `http`, `https` and `file` URLs count; new tabs and browser pages mean no website. |
+| `title` | Optional tab title. |
+
+Other or repeated fields, and malformed escapes, return `400`. A focused report belongs to the window in front when it arrives, and website profiles then use its URL instead of reading the address bar. Reports are kept in memory only and expire after three minutes, so the extension repeats them every minute. The response has `status` — `active`, `ignored` (TypeWhisper or no identifiable window in front) or `cleared` — with `process_name` and `url`. `GET /v1/status` and `GET /v1/capabilities` report `supports_browser_context`.
+
+## Error responses and empty transcripts (v0.20.0)
+
+- `POST /v1/transcribe` and `/v1/transcribe/local-file` answer `400 {"error":"Audio could not be decoded","reason":"audio_decode_failed"}` when `ffmpeg` rejects the input, instead of `500`. `ffmpeg`'s own message stays in the server log because it names a temporary file.
+- A cloud engine without credentials (for example Cloudflare ASR with no API token) on the transcribe routes and `POST /v1/models/load` now answers `503` with reason `provider_not_configured`, naming the provider. Before, it was treated as a missing download: `503 Model is not downloaded`, then "No model loaded", or `500` with `await_download`.
+- Local whisper.cpp no longer returns `[BLANK_AUDIO]` or other non-speech markers as the transcript: a result made only of markers is empty. Before, 5 seconds of silence came back as HTTP 200 with text `[BLANK_AUDIO]`.
+- Cloud transcriptions are retried after brief provider outages and split when the provider rejects them as too large; see [[Transcription Engines|Transcription-Engines#cloud-retries-and-oversized-uploads-v0200]]. A provider that is still failing after that keeps the error codes listed above.
+
 ## Related pages
 
 - [[General settings|General-Settings]] — enable the API, set the port, and configure the bearer token.
@@ -307,3 +334,4 @@ Switching **Enable local API** off used to freeze the window, with the switch st
 | 2026-10-25 | v0.19.0: added POST /v1/text/process. |
 | 2026-11-07 | v0.19.2: turning the API off no longer freezes the window; /docs corrected. |
 | 2026-11-17 | v0.19.3: translation_unsupported for engines that can't translate, provider failure codes, and the recorder saving state. |
+| 2026-12-09 | v0.20.0: `PUT /v1/browser/context`, `supports_browser_context`, extension origins allowed, `400 audio_decode_failed`, `503 provider_not_configured` for unconfigured cloud engines, empty text for whisper.cpp non-speech markers; corrected the `/v1/status` field names to `snake_case` and added `vulkan`. |

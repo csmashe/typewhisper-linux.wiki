@@ -46,6 +46,7 @@ When a profile matches, it can override any of these for the dictation:
 | Memory Recall (v0.18.0) | Which memory source this profile's prompt actions use: the global setting, Off, or one specific source. |
 | On-screen Context Override (v0.19.2) | Use global default, Enabled or Disabled for on-screen text as cleanup reference. See [[Text Cleanup|Text-Cleanup]]. |
 | Clipboard Context Override (v0.19.2) | Use global default, Enabled or Disabled for clipboard text as cleanup reference. |
+| Press Enter after inserting (v0.20.0) | **When I say “press enter”** (default), **Never** or **Always**. See [below](#press-enter-and-the-browser-extension-v0200). |
 
 ![Additional per-profile controls: Developer Formatting Override, Priority, a per-profile Profile Hotkey, and the Activation toggle](images/profiles-advanced.png)
 
@@ -92,7 +93,7 @@ On GNOME, the Profiles section has an **Install Window Calls extension** button 
 
 ### URL-pattern rules
 
-URL-pattern rules need browser-side AT-SPI accessibility enabled. The Profiles section has an **Enable browser URL detection** button that patches the relevant launchers and writes the environment file. Firefox additionally needs the `accessibility.force_disabled` flip in `about:config` (set it from `0` to `-1`, then restart Firefox). See [[Wayland notes|Wayland-Notes]] for the complete walkthrough.
+URL-pattern rules need the current page address. Since v0.20.0 the TypeWhisper browser extension can report it (see [below](#press-enter-and-the-browser-extension-v0200)); otherwise they need browser-side AT-SPI accessibility enabled. The Profiles section has an **Enable browser URL detection** button that patches the relevant launchers and writes the environment file. Firefox additionally needs the `accessibility.force_disabled` flip in `about:config` (set it from `0` to `-1`, then restart Firefox). See [[Wayland notes|Wayland-Notes]] for the complete walkthrough.
 
 ## Diagnostics
 
@@ -137,6 +138,20 @@ The input-language override can carry an ordered list of language hints instead 
 - **The focused browser instance's URL only.** With two Firefox instances on the same window title and only one of them on the accessibility bus, focusing the other one used the first instance's URL, website profile and reference consent. The active-window snapshot now records the window's PID (X11, Hyprland, Sway, GNOME and KDE), and the URL lookup and screen-context harvest skip an app that belongs to a different instance of the same program. When the focused instance can't be tied to an app on the bus, the URL is unavailable, and no URL is guessed from the window title. On KDE, a window whose `kdotool getwindowpid` lookup fails or times out gets no URL and no screen context. Flatpak browsers still get their URL.
 - **Chromium intranet addresses.** Chromium shows `http://qa-intranet:19837/page` as `qa-intranet:19837/page`, and a host without a dot was rejected, so URL rules for it never matched. A single-label host is now accepted when it has a port or a path. A bare word like `weather` is still treated as search text.
 
+## Press Enter and the browser extension (v0.20.0)
+
+**Press Enter after inserting** sets when a profile's dictations are submitted:
+
+| Choice | Behavior |
+| --- | --- |
+| When I say “press enter” | The default and the previous behaviour: Enter is sent only when the dictation ends with a spoken "press enter". |
+| Never | A spoken "press enter" stays in the text as words. |
+| Always | Enter follows every dictation that inserted text, for example in a chat or terminal. A spoken "press enter" still submits. |
+
+**Always** skips Enter after empty text, after a failed post-processing step, and after Medium or High cleanup fell back to Light, so a provider outage can't send uncleaned text into a chat or run it in a terminal. Enter still waits for the paste to land and checks that focus hasn't moved. Text processing and [[History]] retry follow the profile's choice.
+
+**Browser extension.** The TypeWhisper browser extension for Chrome and Firefox can report the active tab through the [[HTTP API|HTTP-API#browser-extension-v0200]]. While a current report exists, website profiles use its URL instead of reading the address bar, also in browsers the address-bar read doesn't know, and on Wayland without browser accessibility. Install it from **Settings → General → Integrations → Browser extension** (see [[General settings|General-Settings]]). The **URL Patterns** field is now always shown, and the browser status says the page address can come from the extension or from browser accessibility; before, the field was hidden until accessibility was set up.
+
 ## Related pages
 
 - [[Prompts & AI actions|Prompts]] — the prompt actions a profile can bind as an override.
@@ -160,3 +175,4 @@ The input-language override can carry an ordered list of language hints instead 
 | 2026-11-07 | v0.19.2: reference context overrides, Unicode/punycode matching, packaged Firefox/Fedora Chromium/localhost URLs, per-tab URLs, partial browser-setup reporting and wrapping setup buttons. |
 | 2026-11-17 | v0.19.3: non-UTF-8 user.js message, localized browser setup and revert results, localized built-in profile names. |
 | 2026-11-24 | v0.19.4: URLs only from the focused browser instance, and Chromium single-label intranet hosts. |
+| 2026-12-09 | v0.20.0: the Press Enter after inserting setting, website profiles from the browser extension, and the always-visible URL patterns field. |

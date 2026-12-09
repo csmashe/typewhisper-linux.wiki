@@ -11,11 +11,11 @@ Local engines run on your own hardware and do not require an API key.
 | Engine | Notes |
 | --- | --- |
 | `WhisperCpp` | Bundled whisper.cpp engine. Catalog includes the Large V3 models — `large-v3` (f16, ~3.1 GB) and `large-v3-q5_0` (~1.1 GB) — alongside the `large-v3-turbo` variants; the full models run the 32-layer decoder (more accurate, heavier) versus turbo's distilled 4-layer decoder, a good fit when you have GPU headroom. Has a configurable `noSpeechThreshold` for filtering silent segments to reduce hallucinated phrases. CUDA-capable. |
-| `SherpaOnnx` | Local engine. Offers the Parakeet Ultra 0.6B (recommended, since v0.17.0), Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable. The two Parakeet models report per-word timings, which [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] needs; they are the only models that can use the Parakeet CTC Vocabulary plugin. |
+| `SherpaOnnx` | Local engine. Offers the Parakeet Ultra 0.6B (recommended, since v0.17.0), Parakeet TDT 0.6B and Canary 180M Flash models, and is CUDA-capable; since v0.20.0 the Parakeet models can also run on Vulkan. The two Parakeet models report per-word timings, which [[acoustic dictionary boosting|Dictionary#acoustic-dictionary-boosting-v0160]] needs; they are the only models that can use the Parakeet CTC Vocabulary plugin. |
+| `GigaAm` | Local Russian engine, GigaAM v3 (since v0.20.0). CPU only. See [GigaAM](#gigaam-v0200). |
 | `Qwen3Stt` | Local engine. |
-| `Voxtral` | Local engine. Transcription only — it does not support translation. |
 
-CUDA acceleration applies to the bundled whisper.cpp and sherpa-onnx engines; other bundled local engines stay on CPU. See [[GPU & CUDA|GPU-and-CUDA]] for setup and requirements.
+CUDA acceleration applies to the bundled whisper.cpp and sherpa-onnx engines, and Vulkan to whisper.cpp and the Parakeet models; other bundled local engines stay on CPU. See [[GPU & CUDA|GPU-and-CUDA]] for setup and requirements.
 
 ## Cloud engines
 
@@ -40,6 +40,7 @@ Cloud engines send audio to an external provider and require an API key.
 | `MicrosoftAi` | No (Azure Speech fast transcription) |
 | `Meta` | Yes (Muse Voice) |
 | `Gemini` | Yes (Gemini Live) |
+| `Voxtral` | No (Mistral). Transcription only — it does not support translation. |
 
 ### Real-time streaming
 
@@ -212,6 +213,37 @@ xAI receives [[Dictionary]] terms as `keyterm` values in batch and live dictatio
 
 Saving AssemblyAI's plugin settings could switch dictation to Universal-3.5 Pro while Settings, `/v1/status` and the Default model still said Universal-2, because the open settings panel kept the model from when it was opened. The Plugins page now re-reads the open plugin's settings when shown (unsaved edits are kept), and the next dictation reloads the active model if a plugin changed its selection. The local whisper.cpp and sherpa-onnx provider names and Speechmatics' language choices now follow the interface language.
 
+## GigaAM (v0.20.0)
+
+The bundled **GigaAM** plugin runs **GigaAM v3 (Russian, with punctuation)**, Sber's end-to-end RNN-T model, for offline Russian dictation; it adds punctuation and capitalization itself. As a local plugin it is enabled by default. The model (four files, about 216 MB) downloads on first use from a pinned Hugging Face revision, resumes after an interruption, and each file is used only once its SHA-256 matches; the model folder follows your model storage location. It runs on the CPU with ONNX Runtime in the transcription worker, and recordings over 20 seconds are cut at quiet points. The language picker offers Auto or Russian; another explicit language is refused, and speech in another language is transcribed as Russian.
+
+## Parakeet on Vulkan (v0.20.0)
+
+With **Local model acceleration** set to **Vulkan**, Parakeet TDT 0.6B and Parakeet Ultra run on AMD, Intel and NVIDIA graphics cards through transcribe.cpp. Chunking, quiet-audio handling and acoustic dictionary boosting work as on the CPU. Canary and Qwen3-ASR stay on the CPU. See [[GPU & CUDA|GPU-and-CUDA#parakeet-on-vulkan-v0200]].
+
+## Cloud retries and oversized uploads (v0.20.0)
+
+- A 429, 502, 503 or 504 answer or a network error from a cloud provider used to fail the dictation. Batch transcription is now retried up to twice, after 1 second and then 2 seconds, or after the provider's `Retry-After` when that is 10 seconds or less. A timeout on an upload longer than about 32 seconds of audio is not retried.
+- A recording the provider rejects with HTTP 413 (too large) is split at a quiet point into two halves, and again if needed, and the texts are joined.
+- AssemblyAI, Gladia, Soniox and Speechmatics, which run remote jobs, and Google Cloud STT, which sends several billed requests, are not retried this way. AssemblyAI, Meta and Microsoft AI are not split while speaker labels are on.
+
+## Dictionary terms while streaming and in local Whisper (v0.20.0)
+
+- **Streams that can't carry your terms.** ElevenLabs real-time ignores the prompt and AssemblyAI streams fewer keyterms than its recording API, yet a clean stream supplied the final text, so [[Dictionary]] terms silently dropped out. Such a stream now provides only the live preview, and the complete recording is transcribed with the dictionary for the final text. ElevenLabs does this whenever its REST request would send keyterms, AssemblyAI when the stream would drop terms the recording request keeps.
+- **whisper.cpp** now gets your dictionary terms as its initial prompt during dictation, live preview, retry and file transcription; before, only the HTTP API sent them, comma-joined, which could overflow Whisper's prompt window and push out the first terms. Whole terms are kept in dictionary order within 224 bytes, after an API caller's prompt text. Over silence Whisper tends to echo its prompt, so a transcript that only resembles the terms, or holds only markers such as `[BLANK_AUDIO]`, is decoded again without the terms, and the prompted text is kept only when that pass hears confident speech.
+- **Non-speech markers.** A whisper.cpp transcript made only of markers such as `[BLANK_AUDIO]` or `[SOUND]` is now empty instead of being returned as text.
+
+## Provider updates (v0.20.0)
+
+- **Soniox** moves to v6 before v5 is retired on 15 December 2026. The plugin reads the region's model list from Soniox and uses the newest real-time and recording models, skipping previews. The list comes from the key test, the new **Refresh models** button, or a background refresh when it is missing or a day old; without one, `stt-rt-v6` and `stt-async-v6` are used. The new **Model** setting is **Automatic (currently …)** or a version to stay on for both modes. Recordings now report the spoken language like live dictation does.
+- **Soniox** also receives your dictionary terms and a new optional **Transcription context** (up to 4,000 characters, for example the topic and names) as Soniox `context`, for live text and recordings. The whole context is capped at 8,000 characters, terms sharing what the text leaves. A term such as `Washington, D.C.` stays one term.
+- **Voxtral** transcribes with **Voxtral Mini Transcribe 3** by default, with **Voxtral Small Transcribe 3** as the other choice. Saved selections of older IDs (`voxtral-mini-latest`, `mistral-whisper` and others) move to Mini Transcribe 3 in the plugin, the app's model settings and profile overrides. Dictionary terms go to Mistral as separate `context_bias` entries, so commas stay inside a term, and the language list is the 58 Transcribe 3 languages. For the Mistral text models and **Reasoning effort**, see [[LLM Providers|LLM-Providers#mistral-models-and-reasoning-effort-v0200]].
+- **Reson8:** **Validate** also loads Reson8's own model list, so **Rumble-2-Flash** and the other listed models can be picked next to your custom models. Rumble-2-Flash transcribes recordings only and takes no dictionary terms, custom model or filler setting. New settings: **Filler words** (**Natural**, the default, **Clean** or **Verbatim**) and **Bias strength** (how strongly dictionary terms and custom models steer recognition; default 0.45, sent only with terms or a custom model). Recordings get sentence segments for subtitles, and errors name Reson8's reason.
+- **AssemblyAI:** a new **Transcription** setting picks **Live (streams while you speak)** (default), **Sync (lower cost)** or **Async (lowest cost, slower)**. Universal-3.5 Pro recordings, files and dictations that don't stream try AssemblyAI's Sync API first, which usually returns the text in under a second, and fall back to the async API when Sync can't take them or fails. Universal-2, speaker labels, more than 100 dictionary terms, recordings over 20 minutes, languages Sync doesn't support, and **Auto** language always use the async API.
+- **ElevenLabs:** file transcription groups Scribe's word timings into sentence-sized segments (closed at a sentence end with at least three words, a pause over a second, or 30 seconds), so SRT/VTT exports and the HTTP API get readable cues. **Scribe v2 Medical** is offered for clinical vocabulary; it has no live mode, so dictation waits for the complete recording. A saved retired model such as `scribe_v1` becomes Scribe v2. The language list now matches what the API honours (`jw`, `haw`, `vo` and `ln` removed; `jv`, `ast`, `ga`, `ig`, `ku`, `ky`, `lg`, `nso`, `or`, `wo`, `xh` and `zu` added). A rejected key now says whether its credit quota is used up, it lacks the Speech to Text permission, or ElevenLabs rejected it.
+- **Canary:** a failed language switch (for example CUDA out of memory) left no working recognizer, so the next dictation failed. The current recognizer is now kept until its replacement exists.
+- **Transcription worker:** a plugin's code could be unloaded while the worker still used it, failing later requests with "An operation is not legal in the current state". The worker now keeps the plugin loaded for the whole session.
+
 ## Related pages
 
 - [[Dictation]] — choosing and using a transcription engine while dictating.
@@ -264,3 +296,4 @@ To translate with whisper.cpp, pick a multilingual non-Turbo model such as `smal
 | 2026-10-25 | v0.19.0: added Qwen3-ASR, whisper.cpp language lists and Vulkan, Cohere Transcribe, and dictionary terms for xAI and Reson8. |
 | 2026-11-07 | v0.19.2: Smallest AI automatic language, Qwen3 STT markers, Gladia job cleanup, real durations for Cohere/Gemini/Cloudflare/Google Cloud STT/whisper.cpp, Parakeet CTC activation check. |
 | 2026-11-17 | v0.19.3: AssemblyAI keeps the selected model after saving its settings; localized local provider names. |
+| 2026-12-09 | v0.20.0: GigaAM, Parakeet on Vulkan, cloud retries and 413 splitting, dictionary terms for whisper.cpp and preview-only streams, Soniox v6/Model/Transcription context, Voxtral Transcribe 3, Reson8 models/Filler words/Bias strength, AssemblyAI Sync, ElevenLabs Scribe updates, the Canary and worker fixes; moved Voxtral to the cloud engines table. |

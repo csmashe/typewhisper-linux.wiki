@@ -26,9 +26,17 @@ Post-processing plugins transform text after transcription.
 
 Enable **Filler Words** from [[Plugins]] to apply a configurable local filler filter after transcription. Edit the word list in its settings and use Reset to restore the defaults. Language-scoped entries use lines such as `en: um, uh` and `de: äh, ähm`; unscoped entries apply across languages. The built-in lists cover English, German, Spanish, and Russian. This configuration is independent of provider-side filler cleanup, such as ElevenLabs' option.
 
+### Filler Words: capitals, repeated words and language (v0.20.0)
+
+- A removed filler that opens a sentence hands its capital to the next plain lower-case word: "Um, hello" becomes "Hello". Handles, addresses, mixed-case names and words on the next line keep their casing.
+- **Collapse repeated words** (on by default) shortens a word said three or more times in a row, such as "I I I", to one, also when the repeats are comma-separated as Parakeet writes them. Spoken digits are left alone, so number normalization still sees "zero zero zero five".
+- When a dictation reports no language, the filler list is picked for the language the text clearly shows, so Parakeet on **Auto** no longer removes nothing. A language the engine reports still wins over the guess.
+
 ### Parakeet CTC Vocabulary (v0.16.0)
 
 `com.typewhisper.parakeet-ctc` is a utility plugin that gives the Dictionary its [[acoustic boosting|Dictionary#acoustic-dictionary-boosting-v0160]]: after a local Parakeet TDT transcription it scores misheard words against the audio with a small English CTC model and replaces them with a dictionary term only when the recording supports it. It is **disabled by default**; enabling it downloads the model (~126 MB, from GitHub and Hugging Face) once into its plugin data folder and verifies it by checksum. The model loads on first use and unloads after ten idle minutes. It does nothing unless the Parakeet TDT 0.6B engine is active and the Dictionary holds active terms, and it never sends audio or text anywhere.
+
+Since v0.20.0 the 131 MB model is no longer hashed at every launch: once it has been verified, its size and modification time are recorded, and a model whose stamp still matches is not read again. If the model fails to load, the stamp is dropped so the next activation verifies and repairs it. The dictionary search also takes about half as long on large dictionaries.
 
 ## Memory storage plugins
 
@@ -127,3 +135,4 @@ The Smallest AI plugin (formerly Smallest AI Pulse) adds a voice for **Spoken fe
 | 2026-10-12 | v0.17.0: Supertonic works again and has Download / Remove model files buttons with verified, resumable downloads. |
 | 2026-10-19 | v0.18.0: Webhook delivery budget, retries, test message and explicit profile filter; Linear authentication fix, full team/project discovery and duplicate-safe issue creation; the File Memory editor and action. |
 | 2026-10-25 | v0.19.0: added Script Runner templates and test run, and Smallest AI Lightning text-to-speech. |
+| 2026-12-09 | v0.20.0: Filler Words keeps a removed filler's capital, Collapse repeated words, and the language guess; Parakeet CTC Vocabulary skips the launch-time hash. |

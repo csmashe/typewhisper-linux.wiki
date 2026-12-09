@@ -16,7 +16,7 @@ LLM providers power prompt-based text processing, transcription cleanup, and mem
 | `Meta` | Muse Spark cloud LLMs with configurable reasoning effort. |
 | `AuthenticatedCli` | Signed-in Codex, Claude Code, and OpenCode CLIs; see setup below. |
 | `GemmaLocal` | Local option. |
-| `Groq` | Cloud provider. Qwen models are asked to hide their reasoning (v0.13.2). |
+| `Groq` | Cloud provider. Qwen models are asked to hide their reasoning (v0.13.2). Default model GPT-OSS 120B since v0.20.0. |
 | `Cerebras` | Cloud provider. **Validate** loads your account's models (since v0.18.0). |
 | `Cohere` | Cloud provider. |
 | `Fireworks` | Cloud provider. **Validate** loads your account's chat models (since v0.18.0). |
@@ -74,7 +74,7 @@ Enable **Meta**, enter its API key, and use **Validate** to refresh the model ca
 
 An explicitly selected provider is required. If it is missing, disabled, signed out, or unconfigured, TypeWhisper names the unavailable provider instead of choosing a different one. Correct the provider's settings or explicitly select another provider. Required prompt actions fail; optional Medium/High cleanup can still return the Light result.
 
-Transient network, timeout, rate-limit, and server errors can be retried up to twice, with provider-suggested delays capped at five seconds. Once streamed output begins, it is not restarted. Before output begins, eligible stream failures can use a batch compatibility attempt; authentication, permission, configuration, and explicitly non-retryable server errors do not trigger that fallback.
+Transient network, timeout, rate-limit, and server errors can be retried up to twice, with provider-suggested delays capped at five seconds (since v0.20.0: a `Retry-After` of up to 10 seconds is honoured, and a longer one reports the error at once). Once streamed output begins, it is not restarted. Before output begins, eligible stream failures can use a batch compatibility attempt; authentication, permission, configuration, and explicitly non-retryable server errors do not trigger that fallback.
 
 ## Claude model discovery (v0.16.1)
 
@@ -130,6 +130,18 @@ With no saved OpenCode credential, the OpenCode Zen provider said "Login status 
 ## Gemma 4 model download (v0.19.3)
 
 Choosing a Gemma 4 model that wasn't downloaded yet and clicking **Save** failed with "Settings could not be saved": Save waited for the multi-gigabyte download, hit the host's 5-second limit for settings calls, and left a partial file. **Save** now only records the model you picked. Click **Download and load model** to download (or resume) the selected model, verify it and load it; it shows progress and can be cancelled, and a cancelled download resumes next time. A model that is already downloaded still loads on first use after Save.
+
+## Groq default models (v0.20.0)
+
+Groq retired Llama 3.3 70B, Llama 3.1 8B and Kimi K2 for free and developer accounts, but they were still the Groq fallback list, and Llama 3.3 70B was the default cleanup model. The fallback list is now **GPT-OSS 120B** (default), **GPT-OSS 20B** and **Qwen 3.8 27B**, and GPT-OSS 120B is put first in a fetched list. A saved model the current list no longer offers falls back to the default but stays saved, so it applies again once a list offers it. The fetched list reloads in the background once it is a day old (at activation, after a key change, and on LLM requests); **Validate** still refetches it. A refresh that returns no usable models keeps the current list.
+
+## Mistral models and reasoning effort (v0.20.0)
+
+The Voxtral plugin's Mistral text models start from the current lineup: **Mistral Small 4** (default), **Mistral Medium 3.5**, **Mistral Large 4** and **Ministral 3 14B**, **8B** and **3B**. Validating the key groups Mistral's aliases into one entry per model, leaves out code-completion, Labs, audio and speech models, and hides retired models whose successor is listed. Prompt actions and saved selections that name an alias or a retired model are sent to the listed model. Mistral error replies are reduced to their message.
+
+The new **Reasoning effort** setting is **Fastest (recommended)**, each model's quickest level (low for Large 4, off for Small 4 and Medium 3.5), or **High**, which thinks longer. Models without documented levels get no reasoning parameter.
+
+When a provider now lists a saved model under another ID, the saved **Default LLM**, spoken-command and prompt-action selections still resolve to it. The default and spoken-command selections are rewritten to the listed ID; the prompt editor shows a renamed override as its model without changing the saved action.
 
 ## Related pages
 
@@ -204,3 +216,4 @@ Changes in v0.17.0:
 | 2026-10-30 | v0.19.1: Codex 0.147+ requirement and the settings-rejected message, current OpenCode login names, Copilot hiding the gh login. |
 | 2026-11-07 | v0.19.2: GitHub Copilot accepts enabled models again; OpenCode explains a missing credential. |
 | 2026-11-17 | v0.19.3: Gemma 4 downloads moved to a Download and load model button. |
+| 2026-12-09 | v0.20.0: Groq's new default models and daily list refresh, the current Mistral lineup and Reasoning effort, saved models resolved across renames, and the 10-second Retry-After rule. |

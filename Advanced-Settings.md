@@ -116,6 +116,10 @@ With no system voice installed (espeak-ng, espeak or speech-dispatcher), the **S
 
 When an expired history record and a kept one pointed at the same recording, the startup retention purge deleted the file along with the expired record, and the kept entry lost its audio. Retention now uses the same reference check as **Delete** and **Clear all**: a recording is deleted only once no remaining record uses it. Recordings used only by expired records are still deleted.
 
+## Plugin settings failures in the diagnostic log (v0.20.0)
+
+The local diagnostic log, and Sentry when it is on, now also record plugin settings failures: building a plugin's settings card, reading or saving its settings, validation, model list refresh, settings actions, collection item tests and timeouts. Each entry holds only the plugin id, a fixed stage name, the action name and the outcome; messages and setting keys are never recorded. A failed plugin disable is recorded too, and error entries carry the innermost error code (on Linux, the `errno` when a plugin's helper program can't start).
+
 ## Related pages
 
 - [[History]] — searching and managing stored transcriptions, and the Inspect panel the provenance capture feeds.
@@ -138,3 +142,4 @@ When an expired history record and a kept one pointed at the same recording, the
 | 2026-11-07 | v0.19.2: added the Reference context switches. |
 | 2026-11-17 | v0.19.3: the spoken feedback provider can be changed when the system voice is unavailable. |
 | 2026-11-24 | v0.19.4: history retention no longer deletes a recording a kept entry still uses. |
+| 2026-12-09 | v0.20.0: plugin settings failures are recorded in the diagnostic log and Sentry. |

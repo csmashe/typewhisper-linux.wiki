@@ -114,6 +114,14 @@ See [[Transcription Engines|Transcription-Engines]] and [[LLM Providers|LLM-Prov
 
 After **Validate**, a settings panel no longer shows every control twice (for example two API-key boxes), and a failed validation keeps its error on screen instead of reverting to "Edit the values below and click Save.".
 
+## Changed in v0.20.0
+
+- New bundled plugin: **GigaAM**, a local Russian transcription engine. Like other local plugins it is enabled by default; its model downloads on first use. See [[Transcription Engines|Transcription-Engines#gigaam-v0200]].
+- Plugins now load and activate off the UI thread at startup, so the window no longer freezes for about a third of a second while they load. Enabling a plugin in Settings during that pass shares the same activation.
+- At shutdown, a plugin that hangs no longer stops later plugins from getting time to finish: each gets a short grace period.
+- Plugin settings failures are recorded in the opt-in [[local diagnostic log|Advanced-Settings#plugin-settings-failures-in-the-diagnostic-log-v0200]].
+- Drop-downs with ten or more choices, including plugin settings, can be searched by typing; see [[Dictation|Dictation#languages-searchable-lists-and-ducking-v0200]].
+
 ## Related pages
 
 - [[Transcription engines|Transcription-Engines]] — the bundled local and cloud speech-to-text engines.
@@ -141,3 +149,4 @@ After **Validate**, a settings panel no longer shows every control twice (for ex
 | 2026-10-25 | v0.19.0: added --page plugin:<id> and GitHub Copilot. |
 | 2026-10-30 | v0.19.1: the online plugin registry is removed; plugins ship bundled only. |
 | 2026-11-07 | v0.19.2: no duplicate controls after Validate; validation errors stay visible. |
+| 2026-12-09 | v0.20.0: the GigaAM plugin, plugin loading off the UI thread, shutdown grace, settings-failure diagnostics, and searchable drop-downs. |

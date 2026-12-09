@@ -179,6 +179,18 @@ Update to v0.19.4. SIGTERM now quits the app like tray Exit, which resumes pause
 
 Update to v0.19.4. The URL is now read only from the focused browser instance. If that instance isn't on the accessibility bus, no URL is used; enable browser URL detection for that profile. See [[Profiles]].
 
+## An app stayed quiet after TypeWhisper crashed mid-recording
+
+PipeWire and PulseAudio remember an app's last stream volume, so an app ducked during a crash came back at the lowered level. Update to v0.20.0: TypeWhisper journals each lowered volume in `Data/audio-ducking.json` and restores it on the next start, or as soon as that app plays again. Volumes from before v0.20.0 were not journaled; raise them once by hand. See [[Dictation|Dictation#languages-searchable-lists-and-ducking-v0200]].
+
+## A period deleted the letter before it in Chrome or an Electron app
+
+With `wtype`, Chromium could read the keycode `wtype` used for punctuation as Backspace or Escape, while History still said Typed. Update to v0.20.0. See [[Text Insertion|Text-Insertion#clipboard-cursor-context-and-paste-lock-v0200]].
+
+## A browser dictation was pasted into a field in another window
+
+With **Lock paste to the initial text field** on, Chromium without renderer accessibility could lock the paste to a field you had last used in another window. Update to v0.20.0: a field is locked only when it reports holding focus; otherwise the paste is locked to the window you started in, and the result goes to the clipboard if you moved away. See [[Text Insertion|Text-Insertion#clipboard-cursor-context-and-paste-lock-v0200]].
+
 ## Related pages
 
 - [[Wayland notes|Wayland-Notes]] — the Wayland-specific causes behind most of these symptoms.
@@ -207,3 +219,4 @@ Update to v0.19.4. The URL is now read only from the focused browser instance. I
 | 2026-11-07 | v0.19.2: missing non-ASCII characters with ydotool or xdotool, the local API switch freeze, and Ctrl+Alt+F-key shortcuts. |
 | 2026-11-17 | v0.19.3: the hyprlock hotkey, the mic-removal freeze, and wtype in Hyprland XWayland apps. |
 | 2026-11-24 | v0.19.4: audio after SIGTERM, the Sway GTK3 paste, and another Firefox instance's profile. |
+| 2026-12-09 | v0.20.0: ducked apps after a crash, wtype punctuation in Chromium, and paste lock to another window's field. |

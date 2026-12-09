@@ -65,6 +65,8 @@ The applications you dictate into most often, each with its dictation and word c
 
 A list of your most recent transcriptions in the period, each showing a preview, the time, and the target app.
 
+Since v0.20.0 each row is a button: clicking it opens the entry in [[History]], expanded and scrolled into view. Right-click a row for **Copy**, which copies the transcription and shows a short confirmation next to the **Activity** heading (announced to screen readers), and **Open in History**.
+
 ## Open Wizard
 
 A card at the bottom re-runs the [[Setup Wizard|Setup-Wizard]] to reconfigure your model, microphone, and hotkeys.
@@ -95,3 +97,4 @@ Recent activity, insertion reliability, and writing-assist details still depend 
 | 2026-06-17 | Removed the Origin column from the tiles table. |
 | 2026-06-17 | Corrected the insertion-reliability definition to the success-rate formula; documented the time-range selector, the Words headline tile, the four insertion sub-metrics, the writing-assist counters, the Activity list, the Open-Wizard card, and the 40-WPM time-saved calculation. |
 | 2026-09-11 | v0.14.1: documented persistent aggregate totals, calendar views, and the distinction from retained-history details. |
+| 2026-12-09 | v0.20.0: Activity rows open the entry in History, with a Copy / Open in History menu. |
